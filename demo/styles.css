@@ -2711,3 +2711,64 @@ html[dir="rtl"] .save-ribbon::after {
   font-size: 12px;
   color: #a9a0b8;
 }
+
+/* ---------- Brands Marquee Under Products ---------- */
+.brands-marquee-section {
+  background: var(--stage);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0 22px;
+  margin: 8px 0 24px;
+  overflow: hidden;
+}
+
+.brands-marquee__label {
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ayo-purple);
+  margin-bottom: 12px;
+}
+
+.brands-marquee {
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+.brands-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: ayoBrandScroll 26s linear infinite;
+}
+
+.brands-marquee:hover .brands-marquee__track {
+  animation-play-state: paused;
+}
+
+.brands-marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-inline-end: 28px;
+}
+
+.brand-word {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.brand-sep {
+  font-size: 11px;
+  color: var(--ayo-purple);
+}
+
+@keyframes ayoBrandScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
