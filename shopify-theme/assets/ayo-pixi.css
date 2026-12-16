@@ -763,3 +763,49 @@ html[dir="rtl"] .ayo-step-arrow {
   font-weight: 700;
   cursor: pointer;
 }
+
+/* ---------- Trust Guarantees Marquee (After Banner) ---------- */
+.ayo-trust-marquee {
+  background: var(--ayo-sand-soft);
+  border-bottom: 1px solid var(--ayo-border);
+  padding: 10px 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+.ayo-trust-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: ayoTrustScroll 22s linear infinite;
+}
+
+.ayo-trust-marquee:hover .ayo-trust-marquee__track {
+  animation-play-state: paused;
+}
+
+.ayo-trust-marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+}
+
+.ayo-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ayo-ink);
+  white-space: nowrap;
+}
+
+.ayo-trust-pill svg {
+  color: var(--ayo-purple);
+  flex-shrink: 0;
+}
+
+@keyframes ayoTrustScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
