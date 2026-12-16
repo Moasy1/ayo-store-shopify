@@ -1,7 +1,7 @@
 {% comment %}
-  AYO Store — TikTok-Style Mobile Reel Feed + Desktop 3-Column Autoplay Hero Videos
-  - Desktop: 3-column 9:16 video grid, all autoplay muted, individual sound toggle
-  - Mobile: TikTok-style vertical snap reel feed with right-side sound/like/shop controls
+  AYO Store — Dynamic TikTok Mobile Reel Feed + Desktop 3-Column Autoplay Hero Videos
+  Includes: Live progress bar, double-tap heart burst, tap play/pause, sound EQ toggle,
+  creator handle, spinning disc, Shop-This-Look product anchor, and Fullscreen TikTok Mode.
 {% endcomment %}
 
 {%- liquid
@@ -12,86 +12,155 @@
 -%}
 
 <section class="ayo-tiktok-hero" id="ayo-tiktok-hero-{{ section.id }}" aria-label="Campaign Video Showcase">
-  <div class="ayo-tiktok-grid" data-ayo-video-grid>
-    {%- for block in section.blocks -%}
-      {%- assign vid_url = block.settings.video_url -%}
-      <article class="ayo-reel-card" data-ayo-reel {{ block.shopify_attributes }}>
-        {%- if block.settings.video != blank -%}
-          {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: 'ayo-reel-video' }}
-        {%- elsif vid_url != blank -%}
-          <video
-            class="ayo-reel-video"
-            src="{{ vid_url }}"
-            {% if block.settings.poster != blank %}poster="{{ block.settings.poster | image_url: width: 720 }}"{% endif %}
-            autoplay
-            loop
-            muted
-            playsinline
-            preload="metadata"
-          ></video>
-        {%- endif -%}
+  <div class="ayo-tiktok-wrap" data-ayo-tiktok-wrap>
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:0 4px 10px;">
+      <span style="font-size:12px; font-weight:700;">&#9679; @ayostoreegypt</span>
+      <button type="button" data-ayo-tiktok-fs style="background:#16141a;color:#fff;border:none;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;">
+        {%- if is_ar -%}وضع تيك توك الكامل{%- else -%}Full-Screen TikTok{%- endif -%}
+      </button>
+    </div>
 
-        <div class="ayo-reel-scrim"></div>
-
-        <div class="ayo-reel-top">
-          <span class="ayo-reel-badge">{{ block.settings.badge | default: 'AYO CAMPAIGN' }}</span>
-          <button
-            type="button"
-            class="ayo-reel-mute"
-            data-ayo-mute-toggle
-            aria-label="{% if is_ar %}تبديل الصوت{% else %}Toggle video sound{% endif %}"
-            aria-pressed="false"
-          >
-            <span class="ayo-mute-icon is-muted">&#128263;</span>
-            <span class="ayo-mute-label">{% if is_ar %}تشغيل الصوت{% else %}Sound Off{% endif %}</span>
-          </button>
-        </div>
-
-        <div class="ayo-reel-bottom">
-          <p class="ayo-reel-caption">{{ block.settings.caption }}</p>
-          {%- if block.settings.cta_link != blank -%}
-            <a href="{{ block.settings.cta_link }}" class="ayo-reel-cta">
-              {{ block.settings.cta_label | default: 'Shop This Look' }}
-            </a>
+    <div class="ayo-tiktok-grid" data-ayo-video-grid>
+      {%- for block in section.blocks -%}
+        {%- assign vid_url = block.settings.video_url -%}
+        {%- assign feat_product = block.settings.product -%}
+        <article class="ayo-reel-card" data-ayo-reel {{ block.shopify_attributes }}>
+          {%- if block.settings.video != blank -%}
+            {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: 'ayo-reel-video' }}
+          {%- elsif vid_url != blank -%}
+            <video
+              class="ayo-reel-video"
+              src="{{ vid_url }}"
+              {% if block.settings.poster != blank %}poster="{{ block.settings.poster | image_url: width: 720 }}"{% endif %}
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
           {%- endif -%}
-        </div>
-      </article>
-    {%- endfor -%}
+
+          <div class="ayo-reel-scrim"></div>
+          <div class="ayo-reel-pause" aria-hidden="true">&#9654;</div>
+
+          <div class="ayo-reel-top">
+            <span class="ayo-reel-badge">{{ forloop.index }} / {{ section.blocks.size }}</span>
+            <button
+              type="button"
+              class="ayo-reel-mute"
+              data-ayo-mute-toggle
+              aria-label="{% if is_ar %}تبديل الصوت{% else %}Toggle video sound{% endif %}"
+              aria-pressed="false"
+            >
+              <span class="ayo-mute-icon">&#128263;</span>
+              <span class="ayo-mute-label">{% if is_ar %}تشغيل الصوت{% else %}Sound Off{% endif %}</span>
+            </button>
+          </div>
+
+          <div class="ayo-reel-bottom">
+            {%- if feat_product != blank -%}
+              <a href="{{ feat_product.url }}" class="ayo-reel-cta" style="display:flex;align-items:center;gap:8px;flex:1;">
+                {%- if feat_product.featured_image != blank -%}
+                  <img src="{{ feat_product.featured_image | image_url: width: 100 }}" alt="{{ feat_product.title | escape }}" style="width:32px;height:32px;object-fit:contain;border-radius:4px;">
+                {%- endif -%}
+                <span style="overflow:hidden;text-overflow:ellipsis;">{{ feat_product.title }}</span>
+              </a>
+            {%- elsif block.settings.cta_link != blank -%}
+              <a href="{{ block.settings.cta_link }}" class="ayo-reel-cta">
+                {{ block.settings.cta_label | default: 'Shop This Look' }}
+              </a>
+            {%- endif -%}
+          </div>
+
+          <div class="ayo-reel-progress"><div class="ayo-reel-progress__fill"></div></div>
+        </article>
+      {%- endfor -%}
+    </div>
   </div>
 </section>
 
 <script>
   (function () {
-    const grid = document.querySelector('#ayo-tiktok-hero-{{ section.id }} [data-ayo-video-grid]');
+    const root = document.getElementById('ayo-tiktok-hero-{{ section.id }}');
+    const wrap = root?.querySelector('[data-ayo-tiktok-wrap]');
+    const grid = root?.querySelector('[data-ayo-video-grid]');
+    const fsBtn = root?.querySelector('[data-ayo-tiktok-fs]');
     if (!grid) return;
+
+    grid.querySelectorAll('[data-ayo-reel]').forEach((card) => {
+      const vid = card.querySelector('video');
+      const fill = card.querySelector('.ayo-reel-progress__fill');
+      if (!vid || !fill) return;
+      vid.addEventListener('timeupdate', () => {
+        if (vid.duration) fill.style.width = `${(vid.currentTime / vid.duration) * 100}%`;
+      });
+    });
 
     grid.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-ayo-mute-toggle]');
-      if (!btn) return;
-      const card = btn.closest('[data-ayo-reel]');
-      const video = card?.querySelector('video');
-      if (!video) return;
+      if (btn) {
+        const card = btn.closest('[data-ayo-reel]');
+        const video = card?.querySelector('video');
+        if (!video) return;
 
-      const willUnmute = video.muted;
-      // Mute all other videos first so audio never overlaps
-      grid.querySelectorAll('[data-ayo-reel]').forEach((otherCard) => {
-        const otherVid = otherCard.querySelector('video');
-        const otherBtn = otherCard.querySelector('[data-ayo-mute-toggle]');
-        if (otherVid) otherVid.muted = true;
-        if (otherBtn) {
-          otherBtn.setAttribute('aria-pressed', 'false');
-          otherBtn.querySelector('.ayo-mute-icon').innerHTML = '&#128263;';
-          otherBtn.querySelector('.ayo-mute-label').textContent = document.documentElement.lang === 'ar' ? 'تشغيل الصوت' : 'Sound Off';
+        const willUnmute = video.muted;
+        grid.querySelectorAll('[data-ayo-reel]').forEach((c) => {
+          c.classList.remove('is-unmuted');
+          const v = c.querySelector('video');
+          const b = c.querySelector('[data-ayo-mute-toggle]');
+          if (v) v.muted = true;
+          if (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.querySelector('.ayo-mute-icon').innerHTML = '&#128263;';
+            b.querySelector('.ayo-mute-label').textContent = document.documentElement.lang === 'ar' ? 'تشغيل الصوت' : 'Sound Off';
+          }
+        });
+
+        if (willUnmute) {
+          card.classList.add('is-unmuted');
+          video.muted = false;
+          video.play().catch(() => {});
+          btn.setAttribute('aria-pressed', 'true');
+          btn.querySelector('.ayo-mute-icon').innerHTML = '&#128266;';
+          btn.querySelector('.ayo-mute-label').textContent = document.documentElement.lang === 'ar' ? 'كتم الصوت' : 'Sound On';
         }
-      });
-
-      if (willUnmute) {
-        video.muted = false;
-        video.play().catch(() => {});
-        btn.setAttribute('aria-pressed', 'true');
-        btn.querySelector('.ayo-mute-icon').innerHTML = '&#128266;';
-        btn.querySelector('.ayo-mute-label').textContent = document.documentElement.lang === 'ar' ? 'كتم الصوت' : 'Sound On';
+        return;
       }
+
+      const videoEl = e.target.closest('video');
+      if (videoEl) {
+        const card = videoEl.closest('[data-ayo-reel]');
+        const now = Date.now();
+        const last = Number(card.dataset.lastTap || 0);
+        card.dataset.lastTap = String(now);
+        if (now - last < 290) {
+          const rect = card.getBoundingClientRect();
+          const h = document.createElement('span');
+          h.className = 'ayo-reel-heart-burst';
+          h.innerHTML = '&hearts;';
+          h.style.left = `${e.clientX - rect.left}px`;
+          h.style.top = `${e.clientY - rect.top}px`;
+          card.appendChild(h);
+          setTimeout(() => h.remove(), 750);
+          if (videoEl.paused) {
+            videoEl.play().catch(() => {});
+            card.classList.remove('is-paused');
+          }
+        } else {
+          if (videoEl.paused) {
+            videoEl.play().catch(() => {});
+            card.classList.remove('is-paused');
+          } else {
+            videoEl.pause();
+            card.classList.add('is-paused');
+          }
+        }
+      }
+    });
+
+    fsBtn?.addEventListener('click', () => {
+      const on = wrap.classList.toggle('is-fullscreen');
+      document.body.style.overflow = on ? 'hidden' : '';
     });
   })();
 </script>
@@ -106,55 +175,19 @@
       "type": "reel",
       "name": "Campaign Video Reel",
       "settings": [
-        {
-          "type": "video",
-          "id": "video",
-          "label": "Shopify Hosted Video (9:16)"
-        },
-        {
-          "type": "url",
-          "id": "video_url",
-          "label": "Fallback MP4 Video URL"
-        },
-        {
-          "type": "image_picker",
-          "id": "poster",
-          "label": "Poster Image"
-        },
-        {
-          "type": "text",
-          "id": "badge",
-          "label": "Badge Label",
-          "default": "5 DAYS ONLY"
-        },
-        {
-          "type": "text",
-          "id": "caption",
-          "label": "Caption",
-          "default": "Pair Selected Sneakers + Any Bag & Save 1,000 EGP"
-        },
-        {
-          "type": "text",
-          "id": "cta_label",
-          "label": "Button Label",
-          "default": "Shop This Bundle"
-        },
-        {
-          "type": "url",
-          "id": "cta_link",
-          "label": "Button Link"
-        }
+        { "type": "video", "id": "video", "label": "Shopify Hosted Video (9:16)" },
+        { "type": "url", "id": "video_url", "label": "Fallback MP4 Video URL" },
+        { "type": "image_picker", "id": "poster", "label": "Poster Image" },
+        { "type": "product", "id": "product", "label": "Featured Product Anchor" },
+        { "type": "text", "id": "cta_label", "label": "Fallback Button Label", "default": "Shop This Bundle" },
+        { "type": "url", "id": "cta_link", "label": "Fallback Button Link" }
       ]
     }
   ],
   "presets": [
     {
       "name": "AYO TikTok Hero Videos",
-      "blocks": [
-        { "type": "reel" },
-        { "type": "reel" },
-        { "type": "reel" }
-      ]
+      "blocks": [{ "type": "reel" }, { "type": "reel" }, { "type": "reel" }]
     }
   ]
 }

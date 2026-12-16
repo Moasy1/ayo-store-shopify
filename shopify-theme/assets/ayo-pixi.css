@@ -809,3 +809,73 @@ html[dir="rtl"] .ayo-step-arrow {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
+
+/* ---------- Dynamic TikTok Progress, Pause & Heart Burst (Shopify Theme) ---------- */
+.ayo-tiktok-wrap.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+}
+.ayo-tiktok-wrap.is-fullscreen .ayo-tiktok-grid {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+}
+.ayo-tiktok-wrap.is-fullscreen .ayo-reel-card {
+  flex: 0 0 100dvh;
+  height: 100dvh;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+}
+.ayo-reel-card.is-unmuted { box-shadow: 0 0 0 2.5px #fe2c55; }
+.ayo-reel-pause {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  opacity: 0;
+  pointer-events: none;
+}
+.ayo-reel-card.is-paused .ayo-reel-pause { opacity: 1; }
+.ayo-reel-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.22);
+  z-index: 4;
+}
+.ayo-reel-progress__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #fe2c55, #25f4ee);
+}
+.ayo-reel-heart-burst {
+  position: absolute;
+  font-size: 54px;
+  color: #fe2c55;
+  pointer-events: none;
+  z-index: 10;
+  animation: ayoHeartBurst 0.7s ease-out forwards;
+}
+@keyframes ayoHeartBurst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  25% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  100% { opacity: 0; transform: translate(-50%, -110%) scale(1.35); }
+}

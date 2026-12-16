@@ -307,95 +307,213 @@
         </div>
       </section>
 
-      <!-- 3. HERO CAMPAIGN VIDEOS (TikTok Mobile / 3-Col Desktop Grid) -->
+      <!-- 3. HERO CAMPAIGN VIDEOS (Dynamic TikTok Feed on Mobile / 3-Col Grid on Desktop + Fullscreen Mode) -->
       <section class="tiktok-section" id="campaignVideosSection" aria-label="AYO Campaign Reels">
         <div class="collection-header" style="padding-bottom: 10px;">
           <span class="collection-header__step" data-i18n="reelsEyebrow">WATCH IN ACTION</span>
           <h2 class="collection-header__title" data-i18n="reelsTitle">CAMPAIGN REELS</h2>
-          <p class="collection-header__desc" data-i18n="reelsDesc">Autoplay muted for speed — tap sound on any reel to hear the offer breakdown</p>
+          <p class="collection-header__desc" data-i18n="reelsDesc">Double-tap to like, tap sound to listen, or expand full-screen TikTok mode</p>
         </div>
 
-        <div class="tiktok-feed-wrap">
+        <div class="tiktok-feed-wrap" id="tiktokFeedWrap">
+          <div class="tiktok-top-bar">
+            <span class="tiktok-live-pill">
+              <span class="tiktok-live-dot"></span>
+              <span>@ayostoreegypt</span>
+            </span>
+            <button type="button" class="tiktok-expand-btn" id="toggleFullscreenReelsBtn" aria-label="Toggle TikTok Fullscreen">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+              <span id="fullscreenBtnLabel" data-i18n="expandTikTok">Full-Screen TikTok</span>
+            </button>
+          </div>
+
           <div class="tiktok-grid" id="tiktokGrid">
-            <article class="reel-card" data-reel-idx="0">
+            <!-- Reel 1 -->
+            <article class="reel-card" data-reel-idx="0" data-reel-product="bag-mini-01">
               <video class="reel-video" src="./assets/videos/campaign-1.mp4" poster="./assets/videos/poster-1.jpg" autoplay loop muted playsinline preload="metadata"></video>
               <div class="reel-scrim"></div>
+              <div class="reel-pause-indicator" aria-hidden="true">&#9654;</div>
+
               <div class="reel-top">
                 <span class="reel-counter">1 / 3</span>
-                <button type="button" class="reel-mute-btn" data-mute-reel="0" aria-pressed="false">
-                  <span class="reel-mute-icon" aria-hidden="true">&#128263;</span>
-                  <span class="reel-mute-text" data-i18n="soundOff">Sound Off</span>
-                </button>
+                <div class="reel-top-right">
+                  <button type="button" class="reel-mute-btn" data-mute-reel="0" aria-pressed="false">
+                    <span class="reel-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="reel-mute-icon" aria-hidden="true">&#128263;</span>
+                    <span class="reel-mute-text" data-i18n="soundOff">Sound Off</span>
+                  </button>
+                </div>
               </div>
+
               <div class="reel-side-actions">
+                <div class="reel-avatar-wrap">
+                  <img src="./assets/ayo-logo.png" alt="AYO" class="reel-avatar" />
+                  <span class="reel-follow-plus">+</span>
+                </div>
                 <button type="button" class="reel-side-btn" data-like-reel="0" aria-label="Like reel">
                   <span class="reel-side-circle">&hearts;</span>
-                  <span class="reel-like-count">1.4K</span>
+                  <span class="reel-like-count" data-base-likes="1420">1.4K</span>
+                </button>
+                <button type="button" class="reel-side-btn" data-share-reel="0" aria-label="Share reel">
+                  <span class="reel-side-circle">&#8618;</span>
+                  <span data-i18n="shareReel">Share</span>
                 </button>
                 <button type="button" class="reel-side-btn" data-next-reel="1" aria-label="Next reel">
                   <span class="reel-side-circle">&darr;</span>
                   <span data-i18n="nextReel">Next</span>
                 </button>
+                <div class="reel-vinyl is-spinning" aria-hidden="true">
+                  <img src="./assets/bag-plum.jpg" alt="" />
+                </div>
               </div>
-              <div class="reel-bottom">
-                <span class="reel-tag" data-i18n="reel1Tag">BAGS FROM 200 EGP</span>
-                <button type="button" class="reel-shop-btn" data-scroll-target="bagsSection" data-i18n="shopBagsBtn">Shop Bags &rarr;</button>
+
+              <div class="reel-bottom-stack">
+                <button type="button" class="reel-shop-anchor" data-open-pdp="bag-mini-01">
+                  <img src="./assets/bag-plum.jpg" alt="Mini Baguette" />
+                  <div>
+                    <span class="reel-anchor-tag" data-i18n="reel1Tag">BAGS FROM 200 EGP</span>
+                    <strong class="reel-anchor-name">The AYO Mini Baguette</strong>
+                  </div>
+                  <span class="reel-anchor-arrow">&rsaquo;</span>
+                </button>
+                <div class="reel-meta-line">
+                  <strong>@ayostoreegypt <span class="verified-tick">&#10003;</span></strong>
+                  <div class="reel-audio-ticker">
+                    <span>&#9835;</span>
+                    <span class="reel-audio-marquee" data-i18n="reelAudio1">Original Sound — AYO 5-Day Bag &amp; Sneakers Event</span>
+                  </div>
+                </div>
               </div>
+
+              <div class="reel-progress"><div class="reel-progress__fill"></div></div>
             </article>
 
-            <article class="reel-card" data-reel-idx="1">
+            <!-- Reel 2 -->
+            <article class="reel-card" data-reel-idx="1" data-reel-product="snk-noir-03">
               <video class="reel-video" src="./assets/videos/campaign-2.mp4" poster="./assets/videos/poster-2.jpg" autoplay loop muted playsinline preload="metadata"></video>
               <div class="reel-scrim"></div>
+              <div class="reel-pause-indicator" aria-hidden="true">&#9654;</div>
+
               <div class="reel-top">
                 <span class="reel-counter">2 / 3</span>
-                <button type="button" class="reel-mute-btn" data-mute-reel="1" aria-pressed="false">
-                  <span class="reel-mute-icon" aria-hidden="true">&#128263;</span>
-                  <span class="reel-mute-text" data-i18n="soundOff">Sound Off</span>
-                </button>
+                <div class="reel-top-right">
+                  <button type="button" class="reel-mute-btn" data-mute-reel="1" aria-pressed="false">
+                    <span class="reel-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="reel-mute-icon" aria-hidden="true">&#128263;</span>
+                    <span class="reel-mute-text" data-i18n="soundOff">Sound Off</span>
+                  </button>
+                </div>
               </div>
+
               <div class="reel-side-actions">
+                <div class="reel-avatar-wrap">
+                  <img src="./assets/ayo-logo.png" alt="AYO" class="reel-avatar" />
+                  <span class="reel-follow-plus">+</span>
+                </div>
                 <button type="button" class="reel-side-btn" data-like-reel="1" aria-label="Like reel">
                   <span class="reel-side-circle">&hearts;</span>
-                  <span class="reel-like-count">980</span>
+                  <span class="reel-like-count" data-base-likes="980">980</span>
+                </button>
+                <button type="button" class="reel-side-btn" data-share-reel="1" aria-label="Share reel">
+                  <span class="reel-side-circle">&#8618;</span>
+                  <span data-i18n="shareReel">Share</span>
                 </button>
                 <button type="button" class="reel-side-btn" data-next-reel="2" aria-label="Next reel">
                   <span class="reel-side-circle">&darr;</span>
                   <span data-i18n="nextReel">Next</span>
                 </button>
+                <div class="reel-vinyl is-spinning" aria-hidden="true">
+                  <img src="./assets/sneaker-black.jpg" alt="" />
+                </div>
               </div>
-              <div class="reel-bottom">
-                <span class="reel-tag" data-i18n="reel2Tag">1,000 EGP OFF AUTO</span>
-                <button type="button" class="reel-shop-btn" data-scroll-target="sneakersSection" data-i18n="shopSneakersBtn">Shop Sneakers &rarr;</button>
+
+              <div class="reel-bottom-stack">
+                <button type="button" class="reel-shop-anchor" data-open-pdp="snk-noir-03">
+                  <img src="./assets/sneaker-black.jpg" alt="The Noir Low" />
+                  <div>
+                    <span class="reel-anchor-tag" data-i18n="reel2Tag">1,000 EGP OFF AUTO</span>
+                    <strong class="reel-anchor-name">The Noir Low + Inez Set</strong>
+                  </div>
+                  <span class="reel-anchor-arrow">&rsaquo;</span>
+                </button>
+                <div class="reel-meta-line">
+                  <strong>@ayostoreegypt <span class="verified-tick">&#10003;</span></strong>
+                  <div class="reel-audio-ticker">
+                    <span>&#9835;</span>
+                    <span class="reel-audio-marquee" data-i18n="reelAudio2">Original Sound — Pair Sneakers + Any Bag</span>
+                  </div>
+                </div>
               </div>
+
+              <div class="reel-progress"><div class="reel-progress__fill"></div></div>
             </article>
 
-            <article class="reel-card" data-reel-idx="2">
+            <!-- Reel 3 -->
+            <article class="reel-card" data-reel-idx="2" data-reel-product="snk-court-01">
               <video class="reel-video" src="./assets/videos/campaign-3.mp4" poster="./assets/videos/poster-3.jpg" autoplay loop muted playsinline preload="metadata"></video>
               <div class="reel-scrim"></div>
+              <div class="reel-pause-indicator" aria-hidden="true">&#9654;</div>
+
               <div class="reel-top">
                 <span class="reel-counter">3 / 3</span>
-                <button type="button" class="reel-mute-btn" data-mute-reel="2" aria-pressed="false">
-                  <span class="reel-mute-icon" aria-hidden="true">&#128263;</span>
-                  <span class="reel-mute-text" data-i18n="soundOff">Sound Off</span>
-                </button>
+                <div class="reel-top-right">
+                  <button type="button" class="reel-mute-btn" data-mute-reel="2" aria-pressed="false">
+                    <span class="reel-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="reel-mute-icon" aria-hidden="true">&#128263;</span>
+                    <span class="reel-mute-text" data-i18n="soundOff">Sound Off</span>
+                  </button>
+                </div>
               </div>
+
               <div class="reel-side-actions">
+                <div class="reel-avatar-wrap">
+                  <img src="./assets/ayo-logo.png" alt="AYO" class="reel-avatar" />
+                  <span class="reel-follow-plus">+</span>
+                </div>
                 <button type="button" class="reel-side-btn" data-like-reel="2" aria-label="Like reel">
                   <span class="reel-side-circle">&hearts;</span>
-                  <span class="reel-like-count">2.1K</span>
+                  <span class="reel-like-count" data-base-likes="2140">2.1K</span>
+                </button>
+                <button type="button" class="reel-side-btn" data-share-reel="2" aria-label="Share reel">
+                  <span class="reel-side-circle">&#8618;</span>
+                  <span data-i18n="shareReel">Share</span>
                 </button>
                 <button type="button" class="reel-side-btn" data-next-reel="0" aria-label="Top reel">
                   <span class="reel-side-circle">&uarr;</span>
                   <span data-i18n="topReel">Top</span>
                 </button>
+                <div class="reel-vinyl is-spinning" aria-hidden="true">
+                  <img src="./assets/sneaker-cream.jpg" alt="" />
+                </div>
               </div>
-              <div class="reel-bottom">
-                <span class="reel-tag" data-i18n="reel3Tag">FULL SET UNDER 5K</span>
-                <button type="button" class="reel-shop-btn" data-scroll-target="sneakersSection" data-i18n="buildBundleBtn">Build Your Set &rarr;</button>
+
+              <div class="reel-bottom-stack">
+                <button type="button" class="reel-shop-anchor" data-open-pdp="snk-court-01">
+                  <img src="./assets/sneaker-cream.jpg" alt="The AYO Court" />
+                  <div>
+                    <span class="reel-anchor-tag" data-i18n="reel3Tag">FULL SET UNDER 5K</span>
+                    <strong class="reel-anchor-name">The AYO Court 01-2401</strong>
+                  </div>
+                  <span class="reel-anchor-arrow">&rsaquo;</span>
+                </button>
+                <div class="reel-meta-line">
+                  <strong>@ayostoreegypt <span class="verified-tick">&#10003;</span></strong>
+                  <div class="reel-audio-ticker">
+                    <span>&#9835;</span>
+                    <span class="reel-audio-marquee" data-i18n="reelAudio3">Original Sound — 5,000 EGP Budget Challenge</span>
+                  </div>
+                </div>
               </div>
+
+              <div class="reel-progress"><div class="reel-progress__fill"></div></div>
             </article>
           </div>
-          <div class="tiktok-mobile-hint" data-i18n="swipeReelHint">Swipe up/down on mobile for next video &bull; Tap sound to unmute</div>
+          <div class="tiktok-mobile-hint" data-i18n="swipeReelHint">Swipe up/down like TikTok &bull; Double-tap to heart &bull; Tap product tag to shop</div>
         </div>
       </section>
 

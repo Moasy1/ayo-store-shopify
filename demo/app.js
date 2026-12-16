@@ -65,7 +65,13 @@ const I18N = {
     miniStep2: '02. Bags',
     reelsEyebrow: 'WATCH IN ACTION',
     reelsTitle: 'CAMPAIGN REELS',
-    reelsDesc: 'Autoplay muted for speed — tap sound on any reel to hear the offer breakdown',
+    reelsDesc: 'Double-tap to like, tap sound to listen, or expand full-screen TikTok mode',
+    expandTikTok: 'Full-Screen TikTok',
+    exitTikTok: 'Exit Full-Screen',
+    shareReel: 'Share',
+    reelAudio1: 'Original Sound — AYO 5-Day Bag & Sneakers Event',
+    reelAudio2: 'Original Sound — Pair Sneakers + Any Bag',
+    reelAudio3: 'Original Sound — 5,000 EGP Budget Challenge',
     soundOff: 'Sound Off',
     soundOn: 'Sound On',
     nextReel: 'Next',
@@ -237,7 +243,13 @@ const I18N = {
     miniStep2: '٠٢. الشنط',
     reelsEyebrow: 'شاهدي العرض بالفيديو',
     reelsTitle: 'فيديوهات الحملة',
-    reelsDesc: 'تشغيل تلقائي بدون صوت للسرعة — اضغطي على زر الصوت لسماع التفاصيل',
+    reelsDesc: 'اضغطي مرتين للإعجاب أو شغّلي الصوت أو افتحي وضع تيك توك الكامل',
+    expandTikTok: 'وضع تيك توك الكامل',
+    exitTikTok: 'إغلاق الشاشة الكاملة',
+    shareReel: 'مشاركة',
+    reelAudio1: 'الصوت الأصلي — عرض AYO لـ ٥ أيام فقط',
+    reelAudio2: 'الصوت الأصلي — خصم ١٬٠٠٠ ج.م مع السنيكرز',
+    reelAudio3: 'الصوت الأصلي — تحدي الطقم تحت ٥ آلاف',
     soundOff: 'تشغيل الصوت',
     soundOn: 'كتم الصوت',
     nextReel: 'التالي',
@@ -1397,16 +1409,18 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // TikTok Hero Video Sound Toggle
+  // TikTok Hero Video Sound Toggle (with active glow ring)
   const muteBtn = e.target.closest('[data-mute-reel]');
   if (muteBtn) {
     const idx = Number(muteBtn.dataset.muteReel);
     const cards = document.querySelectorAll('.reel-card');
-    const targetVid = cards[idx]?.querySelector('video');
+    const targetCard = cards[idx];
+    const targetVid = targetCard?.querySelector('video');
     if (!targetVid) return;
 
     const willUnmute = targetVid.muted;
     cards.forEach((c) => {
+      c.classList.remove('is-unmuted');
       const v = c.querySelector('video');
       const b = c.querySelector('.reel-mute-btn');
       if (v) v.muted = true;
@@ -1418,6 +1432,8 @@ document.addEventListener('click', (e) => {
     });
 
     if (willUnmute) {
+      targetCard.classList.add('is-unmuted');
+      targetCard.classList.remove('is-paused');
       targetVid.muted = false;
       targetVid.play().catch(() => {});
       muteBtn.setAttribute('aria-pressed', 'true');
@@ -1427,9 +1443,61 @@ document.addEventListener('click', (e) => {
     return;
   }
 
+  // TikTok Like + Live Counter Increment
   const likeBtn = e.target.closest('[data-like-reel]');
   if (likeBtn) {
-    likeBtn.classList.toggle('is-liked');
+    const liked = likeBtn.classList.toggle('is-liked');
+    const countEl = likeBtn.querySelector('.reel-like-count');
+    const base = Number(countEl?.dataset.baseLikes || 980);
+    if (countEl) {
+      const val = liked ? base + 1 : base;
+      countEl.textContent = val >= 1000 ? `${(val / 1000).toFixed(1)}K` : String(val);
+    }
+    return;
+  }
+
+  if (e.target.closest('[data-share-reel]')) {
+    navigator.clipboard?.writeText(window.location.href).catch(() => {});
+    showToast(state.lang === 'ar' ? 'تم نسخ رابط الفيديو!' : 'Reel link copied!');
+    return;
+  }
+
+  // TikTok Tap-to-Play/Pause + Double-Tap Heart Burst on Video Surface
+  const reelVideo = e.target.closest('.reel-video');
+  if (reelVideo) {
+    const card = reelVideo.closest('.reel-card');
+    const now = Date.now();
+    const lastTap = Number(card.dataset.lastTap || 0);
+    card.dataset.lastTap = String(now);
+
+    if (now - lastTap < 290) {
+      // Double-tap -> floating TikTok heart burst + ensure liked
+      const rect = card.getBoundingClientRect();
+      const heart = document.createElement('span');
+      heart.className = 'reel-heart-burst';
+      heart.innerHTML = '&hearts;';
+      heart.style.left = `${e.clientX - rect.left}px`;
+      heart.style.top = `${e.clientY - rect.top}px`;
+      card.appendChild(heart);
+      setTimeout(() => heart.remove(), 750);
+
+      const likeBtnInCard = card.querySelector('[data-like-reel]');
+      if (likeBtnInCard && !likeBtnInCard.classList.contains('is-liked')) {
+        likeBtnInCard.click();
+      }
+      if (reelVideo.paused) {
+        reelVideo.play().catch(() => {});
+        card.classList.remove('is-paused');
+      }
+    } else {
+      if (reelVideo.paused) {
+        reelVideo.play().catch(() => {});
+        card.classList.remove('is-paused');
+      } else {
+        reelVideo.pause();
+        card.classList.add('is-paused');
+      }
+    }
     return;
   }
 
@@ -1499,9 +1567,15 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // Clicking Card Image or Title opens the dedicated FULL Product Page!
+  // Clicking Card Image, Title, or TikTok Shop Anchor opens the full Product Page!
   const pdpTrigger = e.target.closest('[data-open-pdp]');
   if (pdpTrigger && !e.target.closest('.ayo-size-drawer')) {
+    const fsWrap = document.getElementById('tiktokFeedWrap');
+    if (fsWrap?.classList.contains('is-fullscreen')) {
+      fsWrap.classList.remove('is-fullscreen');
+      document.body.style.overflow = '';
+      document.getElementById('fullscreenBtnLabel').textContent = t('expandTikTok');
+    }
     openProductPage(pdpTrigger.dataset.openPdp);
     return;
   }
@@ -1665,7 +1739,65 @@ setInterval(() => {
   document.getElementById('cdSecs').textContent = String(remainingSeconds % 60).padStart(2, '0');
 }, 1000);
 
+// Dynamic TikTok Video Progress Bars, Active-Reel Observer & Fullscreen Mode
+function initTikTokDynamics() {
+  const feedWrap = document.getElementById('tiktokFeedWrap');
+  const grid = document.getElementById('tiktokGrid');
+  const fsBtn = document.getElementById('toggleFullscreenReelsBtn');
+  const fsLabel = document.getElementById('fullscreenBtnLabel');
+
+  document.querySelectorAll('.reel-card').forEach((card) => {
+    const vid = card.querySelector('.reel-video');
+    const fill = card.querySelector('.reel-progress__fill');
+    if (!vid || !fill) return;
+    vid.addEventListener('timeupdate', () => {
+      if (vid.duration) {
+        fill.style.width = `${(vid.currentTime / vid.duration) * 100}%`;
+      }
+    });
+  });
+
+  if (grid && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        const isMobileOrFs = window.innerWidth < 860 || feedWrap?.classList.contains('is-fullscreen');
+        if (!isMobileOrFs) return;
+        entries.forEach((entry) => {
+          const vid = entry.target.querySelector('.reel-video');
+          if (!vid) return;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+            vid.play().catch(() => {});
+            entry.target.classList.remove('is-paused');
+          } else {
+            vid.pause();
+          }
+        });
+      },
+      { root: grid, threshold: [0.2, 0.65] }
+    );
+    document.querySelectorAll('.reel-card').forEach((card) => io.observe(card));
+  }
+
+  function setFullscreen(on) {
+    if (!feedWrap || !fsLabel) return;
+    feedWrap.classList.toggle('is-fullscreen', on);
+    document.body.style.overflow = on ? 'hidden' : '';
+    fsLabel.textContent = on ? t('exitTikTok') : t('expandTikTok');
+  }
+
+  fsBtn?.addEventListener('click', () => {
+    setFullscreen(!feedWrap.classList.contains('is-fullscreen'));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && feedWrap?.classList.contains('is-fullscreen')) {
+      setFullscreen(false);
+    }
+  });
+}
+
 // Boot & Hash Router
+initTikTokDynamics();
 applyStaticTranslations();
 renderCartAndBundleState();
 if (window.location.hash.includes('sneakers-bag-offer')) {
