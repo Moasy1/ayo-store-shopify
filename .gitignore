@@ -1,0 +1,5 @@
+.vercel/
+demo/.vercel/
+.DS_Store
+Thumbs.db
+campgain/

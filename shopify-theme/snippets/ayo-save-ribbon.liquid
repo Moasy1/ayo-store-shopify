@@ -1,0 +1,43 @@
+{% comment %}
+  AYO Store — Perforated Ticket "Save Ribbon" (Matches Reference Screenshot)
+  Usage:
+  {% render 'ayo-save-ribbon', price: current_variant.price, compare_at_price: current_variant.compare_at_price %}
+{% endcomment %}
+
+{%- liquid
+  assign is_ar = false
+  if request.locale.iso_code == 'ar'
+    assign is_ar = true
+  endif
+  assign p = price | default: 0 | plus: 0
+  assign cmp = compare_at_price | default: 0 | plus: 0
+-%}
+
+{%- if cmp > p and p > 0 -%}
+  {%- assign save_amount = cmp | minus: p -%}
+  {%- assign pct_num = save_amount | times: 100 | divided_by: cmp -%}
+
+  <div class="ayo-save-ribbon" role="status">
+    <div class="ayo-save-ribbon__left">
+      <span class="ayo-save-ribbon__pct">-{{ pct_num }}%</span>
+      <span class="ayo-save-ribbon__off">{%- if is_ar -%}خصم{%- else -%}OFF{%- endif -%}</span>
+    </div>
+    <div class="ayo-save-ribbon__divider" aria-hidden="true"></div>
+    <div class="ayo-save-ribbon__right">
+      <div class="ayo-save-ribbon__headline">
+        {%- if is_ar -%}
+          وفري {{ save_amount | money_without_trailing_zeros }} ج.م
+        {%- else -%}
+          Save LE {{ save_amount | money_without_currency }}
+        {%- endif -%}
+      </div>
+      <div class="ayo-save-ribbon__sub">
+        {%- if is_ar -%}
+          كان {{ cmp | money_without_currency }} ج.م &middot; الآن {{ p | money_without_currency }} ج.م
+        {%- else -%}
+          Was LE {{ cmp | money_without_currency }} &middot; now LE {{ p | money_without_currency }}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}

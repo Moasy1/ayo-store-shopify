@@ -1,0 +1,85 @@
+{% comment %}
+  AYO Store — Smart Cart Drawer + People Also Buy Upsells + Pre-Checkout Auto Discount
+{% endcomment %}
+
+{%- assign is_ar = false -%}
+{%- if request.locale.iso_code == 'ar' -%}{%- assign is_ar = true -%}{%- endif -%}
+{%- assign upsell_col = section.settings.upsell_collection -%}
+
+<aside class="ayo-cart-drawer" id="ayo-cart-drawer" aria-hidden="true" role="dialog" aria-label="Shopping Cart">
+  <div class="ayo-cart-drawer__backdrop" data-ayo-cart-close></div>
+  <div class="ayo-cart-drawer__panel">
+    <header class="ayo-cart-drawer__header">
+      <h2 style="margin:0; font-size:15px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;">
+        {%- if is_ar -%}سلة التسوق{%- else -%}Your Bag{%- endif -%} (<span data-ayo-cart-count>{{ cart.item_count }}</span>)
+      </h2>
+      <button type="button" data-ayo-cart-close aria-label="Close cart" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
+    </header>
+
+    <div class="ayo-cart-drawer__body" style="padding:16px; flex:1; overflow-y:auto;">
+      <div id="ayo-cart-reminder-slot"></div>
+      <div id="ayo-cart-items-slot"></div>
+
+      <!-- People Also Buy (Shopify Recommended / Complementary Collection) -->
+      <div class="ayo-upsell-section" id="ayo-cart-upsells">
+        <h3 class="ayo-upsell-title">
+          {%- if is_ar -%}يشتري العملاء أيضاً{%- else -%}People Also Buy{%- endif -%}
+        </h3>
+        <div class="ayo-upsell-rail" data-ayo-upsell-rail>
+          {%- if upsell_col != blank -%}
+            {%- for p in upsell_col.products limit: 6 -%}
+              {%- assign v = p.selected_or_first_available_variant -%}
+              <div class="ayo-upsell-card" data-upsell-product-id="{{ p.id }}">
+                <img src="{{ p.featured_image | image_url: width: 240 }}" alt="{{ p.title | escape }}" loading="lazy">
+                <div class="ayo-upsell-card__title">{{ p.title }}</div>
+                <div class="ayo-upsell-card__price">LE {{ v.price | money_without_currency }}</div>
+                <button
+                  type="button"
+                  class="ayo-upsell-card__btn"
+                  data-ayo-upsell-add
+                  data-variant-id="{{ v.id }}"
+                  {% unless v.available %}disabled{% endunless %}
+                >
+                  {%- if is_ar -%}+ أضيفي{%- else -%}+ Add{%- endif -%}
+                </button>
+              </div>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <footer class="ayo-cart-drawer__footer" style="padding:16px; border-top:1px solid #e6e6e6; background:#fff;">
+      <div class="ayo-cart-summary" id="ayo-cart-summary-slot"></div>
+
+      <form action="/checkout" method="post" style="margin-top:14px;">
+        <button type="submit" name="checkout" class="ayo-card__atc" style="padding:14px; font-size:14px;">
+          {%- if is_ar -%}إتمام الطلب{%- else -%}Proceed to Checkout{%- endif -%}
+        </button>
+      </form>
+    </footer>
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "AYO Smart Cart Drawer",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "sneakers_collection",
+      "label": "Selected Sneakers Collection"
+    },
+    {
+      "type": "collection",
+      "id": "bags_collection",
+      "label": "Bags Collection"
+    },
+    {
+      "type": "collection",
+      "id": "upsell_collection",
+      "label": "People Also Buy Collection"
+    }
+  ]
+}
+{% endschema %}

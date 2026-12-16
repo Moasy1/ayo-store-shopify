@@ -1,0 +1,124 @@
+{% comment %}
+  AYO Store — Home Top & Ads Landing Page Offer Hero Section
+  Matches Client Brief:
+  1. Main Banner: Sneakers + Bag photo + exact offer copy
+  2. Two buttons directly below banner:
+     - Step 01 — Pick Your Sneakers -> Sneakers Collection
+     - Step 02 — Pick Your Bag -> Bags Collection
+{% endcomment %}
+
+{{ 'ayo-pixi.css' | asset_url | stylesheet_tag }}
+
+<section class="ayo-offer-hero" id="ayo-offer-hero-{{ section.id }}">
+  <div class="ayo-offer-banner">
+    <div class="ayo-offer-banner__media">
+      {%- if section.settings.banner_image != blank -%}
+        <img
+          src="{{ section.settings.banner_image | image_url: width: 1600 }}"
+          srcset="{{ section.settings.banner_image | image_url: width: 640 }} 640w, {{ section.settings.banner_image | image_url: width: 1080 }} 1080w, {{ section.settings.banner_image | image_url: width: 1600 }} 1600w"
+          sizes="(min-width: 860px) 54vw, 100vw"
+          width="1600"
+          height="1000"
+          alt="{{ section.settings.heading | escape }}"
+          loading="eager"
+          fetchpriority="high"
+        >
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+
+    <div class="ayo-offer-banner__content">
+      <span class="ayo-offer-pill ayo-offer-pill--dot">
+        {{ section.settings.urgency_text | default: 'For 5 days only' }}
+      </span>
+
+      <h1 class="ayo-offer-heading">
+        {{ section.settings.heading | default: 'BAGS STARTING FROM 200 EGP' }}
+      </h1>
+
+      <p class="ayo-offer-subheading">
+        {{ section.settings.subheading | default: 'Get <strong>1,000 EGP OFF</strong> any bag with selected sneakers' }}
+      </p>
+
+      <div class="ayo-offer-meta">
+        <span class="ayo-offer-meta__tag">Auto-Applied in Cart • No Code Needed</span>
+        <span>Once per order • Non-stackable</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ayo-offer-steps" role="navigation" aria-label="Bundle Offer Steps">
+    <a
+      href="{{ section.settings.sneakers_url | default: '#sneakers-collection' }}"
+      class="ayo-step-btn ayo-step-btn--primary"
+      data-ayo-step-link="sneakers"
+    >
+      <span class="ayo-step-btn__eyebrow">Step 01 — Pick Your Sneakers</span>
+      <span class="ayo-step-btn__title">
+        <span>Sneakers Collection</span>
+        <span class="ayo-step-arrow" aria-hidden="true">&rarr;</span>
+      </span>
+    </a>
+
+    <a
+      href="{{ section.settings.bags_url | default: '#bags-collection' }}"
+      class="ayo-step-btn"
+      data-ayo-step-link="bags"
+    >
+      <span class="ayo-step-btn__eyebrow">Step 02 — Pick Your Bag</span>
+      <span class="ayo-step-btn__title">
+        <span>Bags Collection</span>
+        <span class="ayo-step-arrow" aria-hidden="true">&rarr;</span>
+      </span>
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "AYO Offer Hero",
+  "tag": "section",
+  "class": "section-ayo-offer-hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Sneakers & Bag Banner Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Offer Headline",
+      "default": "BAGS STARTING FROM 200 EGP"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Offer Subheading",
+      "default": "Get <strong>1,000 EGP OFF</strong> any bag with selected sneakers"
+    },
+    {
+      "type": "text",
+      "id": "urgency_text",
+      "label": "Urgency Label",
+      "default": "For 5 days only"
+    },
+    {
+      "type": "url",
+      "id": "sneakers_url",
+      "label": "Step 01 — Sneakers Collection Link"
+    },
+    {
+      "type": "url",
+      "id": "bags_url",
+      "label": "Step 02 — Bags Collection Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "AYO Offer Hero"
+    }
+  ]
+}
+{% endschema %}

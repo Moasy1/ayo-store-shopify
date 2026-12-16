@@ -1,0 +1,765 @@
+/* ==========================================================================
+   AYO STORE — Bespoke Luxury Theme CSS (RTL-Ready + Inline Sizing + Auto Bundle)
+   ========================================================================== */
+
+:root {
+  --ayo-bg: #ffffff;
+  --ayo-stage: #faf8f5;
+  --ayo-surface: #f5f1eb;
+  --ayo-ink: #16141a;
+  --ayo-ink-muted: #5a5563;
+  --ayo-border: #eae4dc;
+  --ayo-btn-bg: #16141a;
+  --ayo-btn-hover: #472973;
+  --ayo-purple: #5c3a8e;
+  --ayo-purple-soft: #f5f0fb;
+  --ayo-sand: #dfba8d;
+  --ayo-sand-soft: #fbf6ef;
+  --ayo-success: #15623a;
+  --ayo-success-soft: #ecfdf5;
+}
+
+/* ---------- Offer Hero Section (Home Top & Ads Landing Page) ---------- */
+.ayo-offer-hero {
+  background: var(--ayo-bg);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.ayo-offer-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  background: linear-gradient(145deg, #fcfaf7 0%, #f1e9de 100%);
+  overflow: hidden;
+  border-bottom: 1px solid var(--ayo-border);
+}
+
+@media (min-width: 860px) {
+  .ayo-offer-banner {
+    grid-template-columns: 1.08fr 1fr;
+    max-width: 1320px;
+    margin: 0 auto;
+    border-inline: 1px solid var(--ayo-border);
+    align-items: center;
+  }
+}
+
+.ayo-offer-banner__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e6ddd1;
+}
+
+@media (min-width: 860px) {
+  .ayo-offer-banner__media {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 410px;
+  }
+}
+
+.ayo-offer-banner__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ayo-offer-banner__content {
+  padding: 18px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+@media (min-width: 860px) {
+  .ayo-offer-banner__content {
+    padding: 40px 44px;
+    text-align: start;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+.ayo-offer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ayo-purple);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.ayo-offer-pill--dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ayo-sand);
+}
+
+.ayo-offer-heading {
+  margin: 0;
+  font-size: clamp(22px, 5.8vw, 38px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ayo-ink);
+}
+
+.ayo-offer-subheading {
+  margin: 0;
+  font-size: clamp(13.5px, 3.5vw, 17px);
+  font-weight: 500;
+  line-height: 1.45;
+  color: #2f2b36;
+}
+
+.ayo-offer-subheading strong {
+  color: var(--ayo-purple);
+  font-weight: 800;
+}
+
+.ayo-offer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  font-size: 11.5px;
+  color: var(--ayo-ink-muted);
+}
+
+/* ---------- Step 01 & Step 02 Cards Directly Under Banner ---------- */
+.ayo-offer-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--ayo-border);
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+@media (min-width: 860px) {
+  .ayo-offer-steps {
+    gap: 16px;
+    padding: 18px 24px;
+  }
+}
+
+.ayo-step-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1.5px solid var(--ayo-ink);
+  border-radius: 6px;
+  color: var(--ayo-ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+  text-align: start;
+}
+
+.ayo-step-btn:hover,
+.ayo-step-btn--primary {
+  background: var(--ayo-btn-bg);
+  color: #ffffff;
+  border-color: var(--ayo-btn-bg);
+}
+
+.ayo-step-btn__eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ayo-purple);
+}
+
+.ayo-step-btn--primary .ayo-step-btn__eyebrow,
+.ayo-step-btn:hover .ayo-step-btn__eyebrow {
+  color: var(--ayo-sand);
+}
+
+.ayo-step-btn__title {
+  font-size: clamp(13px, 3.2vw, 16px);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+}
+
+html[dir="rtl"] .ayo-step-arrow {
+  transform: scaleX(-1);
+}
+
+/* ---------- Collection Toolbar & Grid ---------- */
+#sneakers-collection,
+#bags-collection {
+  scroll-margin-top: 84px;
+}
+
+.ayo-collection-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ayo-border);
+  font-size: 13px;
+  color: var(--ayo-ink);
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.ayo-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 10px;
+  padding: 16px 10px 30px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+@media (min-width: 860px) {
+  .ayo-product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 18px;
+    padding: 22px 24px 44px;
+  }
+}
+
+/* ---------- Bespoke AYO Product Card ---------- */
+.ayo-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--ayo-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ayo-card:hover {
+  border-color: #d4c8b8;
+  box-shadow: 0 10px 26px rgba(22, 20, 26, 0.06);
+}
+
+.ayo-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
+  background: var(--ayo-stage);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ayo-card__media img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.28s ease;
+}
+
+.ayo-card:hover .ayo-card__media img {
+  transform: scale(1.04);
+}
+
+.ayo-card__wishlist {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid var(--ayo-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  color: var(--ayo-ink);
+}
+
+.ayo-card__badge {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 8px;
+  background: #ffffff;
+  border: 1px solid #e4d9f2;
+  color: var(--ayo-purple);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.ayo-card__badge.is-unlocked {
+  background: var(--ayo-success-soft);
+  border-color: #bbf7d0;
+  color: var(--ayo-success);
+}
+
+/* Inline Size Picker inside Card Stage */
+.ayo-size-drawer {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--ayo-border);
+  padding: 8px;
+  z-index: 4;
+  transform: translateY(102%);
+  transition: transform 0.2s ease;
+}
+
+.ayo-card.is-picking-size .ayo-size-drawer {
+  transform: translateY(0);
+}
+
+.ayo-size-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.ayo-size-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.ayo-size-pill {
+  border: 1px solid var(--ayo-border);
+  background: #ffffff;
+  border-radius: 4px;
+  padding: 6px 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ayo-size-pill:hover:not(:disabled) {
+  background: var(--ayo-purple);
+  border-color: var(--ayo-purple);
+  color: #ffffff;
+}
+
+.ayo-size-pill:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ayo-card__info {
+  padding: 10px 10px 12px;
+  text-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.ayo-card__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ayo-ink);
+  line-height: 1.3;
+}
+
+.ayo-card__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ayo-card__price {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ayo-ink);
+}
+
+.ayo-card__price--strike {
+  font-size: 12px;
+  color: var(--ayo-ink-muted);
+  text-decoration: line-through;
+}
+
+.ayo-card__price--unlocked {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ayo-success);
+}
+
+.ayo-card__price-offer {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ayo-purple);
+}
+
+.ayo-card__swatches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.ayo-swatch {
+  width: 34px;
+  height: 36px;
+  padding: 2px;
+  background: var(--ayo-stage);
+  border: 1px solid var(--ayo-border);
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ayo-swatch.is-active {
+  border: 1.5px solid var(--ayo-purple);
+}
+
+.ayo-swatch.is-oos {
+  opacity: 0.45;
+}
+
+.ayo-swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.ayo-card__atc {
+  margin-top: auto;
+  width: 100%;
+  background: var(--ayo-btn-bg);
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.16s ease;
+}
+
+.ayo-card__atc:hover:not(:disabled) {
+  background: var(--ayo-btn-hover);
+}
+
+/* ---------- Cart Reminder & Pre-Checkout Discount Summary ---------- */
+.ayo-cart-reminder {
+  padding: 12px 14px;
+  border: 1.5px solid var(--ayo-purple);
+  border-radius: 6px;
+  background: var(--ayo-purple-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ayo-cart-reminder--unlocked {
+  border-color: var(--ayo-success);
+  background: var(--ayo-success-soft);
+}
+
+.ayo-cart-reminder__text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ayo-ink);
+  line-height: 1.4;
+}
+
+.ayo-cart-reminder__cta {
+  align-self: flex-start;
+  background: var(--ayo-btn-bg);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ayo-cart-summary {
+  border-top: 1px solid var(--ayo-border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ayo-cart-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  color: #444444;
+}
+
+.ayo-cart-row--discount {
+  color: var(--ayo-success);
+  font-weight: 700;
+}
+
+.ayo-cart-row--total {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ayo-ink);
+  border-top: 1px solid var(--ayo-border);
+  padding-top: 8px;
+}
+
+.ayo-cart-rule-note {
+  font-size: 11px;
+  color: var(--ayo-ink-muted);
+  margin: 2px 0 0;
+}
+
+/* ---------- TikTok Hero Videos (Mobile Vertical Snap / Desktop 3-Col Grid) ---------- */
+.ayo-tiktok-hero {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 12px 12px;
+}
+
+.ayo-tiktok-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 859px) {
+  .ayo-tiktok-grid {
+    height: min(74vh, 560px);
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    border-radius: 12px;
+    background: #0d0c10;
+  }
+
+  .ayo-reel-card {
+    flex: 0 0 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+@media (min-width: 860px) {
+  .ayo-tiktok-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    padding-inline: 12px;
+  }
+
+  .ayo-reel-card {
+    aspect-ratio: 9 / 15.5;
+    border-radius: 10px;
+  }
+}
+
+.ayo-reel-card {
+  position: relative;
+  overflow: hidden;
+  background: #110f15;
+}
+
+.ayo-reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ayo-reel-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, transparent 25%, transparent 65%, rgba(15, 13, 20, 0.84) 100%);
+  pointer-events: none;
+}
+
+.ayo-reel-top {
+  position: absolute;
+  top: 12px;
+  inset-inline: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 3;
+}
+
+.ayo-reel-badge {
+  background: rgba(15, 13, 20, 0.65);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.ayo-reel-mute {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(15, 13, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ayo-reel-mute[aria-pressed="true"] {
+  background: var(--ayo-purple);
+  border-color: var(--ayo-sand);
+}
+
+.ayo-reel-bottom {
+  position: absolute;
+  bottom: 12px;
+  inset-inline: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 3;
+}
+
+.ayo-reel-caption {
+  margin: 0;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.ayo-reel-cta {
+  background: #ffffff;
+  color: var(--ayo-ink);
+  text-decoration: none;
+  border-radius: 5px;
+  padding: 7px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- Perforated Save Ribbon ---------- */
+.ayo-save-ribbon {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  background: #e11d64;
+  color: #ffffff;
+  border-radius: 9px;
+  overflow: hidden;
+  margin: 8px 0 14px;
+}
+
+.ayo-save-ribbon::before,
+.ayo-save-ribbon::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 68px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.ayo-save-ribbon::before { top: -6px; }
+.ayo-save-ribbon::after { bottom: -6px; }
+
+.ayo-save-ribbon__left {
+  width: 74px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  border-inline-end: 1.5px dashed rgba(255, 255, 255, 0.55);
+}
+
+.ayo-save-ribbon__pct { font-size: 17px; font-weight: 800; line-height: 1.1; }
+.ayo-save-ribbon__off { font-size: 10px; font-weight: 700; }
+
+.ayo-save-ribbon__right {
+  flex: 1;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.ayo-save-ribbon__headline { font-size: 13.5px; font-weight: 800; }
+.ayo-save-ribbon__sub { font-size: 11px; opacity: 0.92; }
+
+/* ---------- Cart Drawer People Also Buy Upsell ---------- */
+.ayo-upsell-section { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ayo-border); }
+.ayo-upsell-title { margin: 0 0 10px; font-size: 12.5px; font-weight: 700; text-transform: uppercase; }
+.ayo-upsell-rail { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+.ayo-upsell-card {
+  flex: 0 0 152px;
+  border: 1px solid var(--ayo-border);
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #ffffff;
+}
+.ayo-upsell-card img { width: 100%; height: 88px; object-fit: contain; background: var(--ayo-stage); border-radius: 4px; }
+.ayo-upsell-card__title { font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ayo-upsell-card__price { font-size: 12px; font-weight: 800; color: var(--ayo-purple); }
+.ayo-upsell-card__btn {
+  margin-top: auto;
+  background: var(--ayo-btn-bg);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}

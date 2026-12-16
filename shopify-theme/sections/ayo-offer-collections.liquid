@@ -1,0 +1,106 @@
+{% comment %}
+  AYO Store — Dedicated Offer Collections Section (Used on /pages/sneakers-bag-offer for Ads)
+  Renders Selected Sneakers + Bags Collections in Pixi 2-col mobile grid with swatch switching.
+{% endcomment %}
+
+{%- assign sneakers_col = section.settings.sneakers_collection -%}
+{%- assign bags_col = section.settings.bags_collection -%}
+
+<section
+  class="ayo-offer-collections"
+  id="ayo-offer-collections"
+  data-sneakers-collection="{{ sneakers_col.handle }}"
+  data-bags-collection="{{ bags_col.handle }}"
+>
+  <div id="sneakers-collection" class="ayo-collection-bar">
+    <div>
+      <strong>Step 01 — Sneakers Collection</strong>
+      {%- if sneakers_col != blank -%}
+        <span> ({{ sneakers_col.products_count }} styles)</span>
+      {%- endif -%}
+    </div>
+    <a href="{{ sneakers_col.url | default: '/collections/sneakers' }}" style="color: inherit; font-weight: 600;">
+      View All &rarr;
+    </a>
+  </div>
+
+  <div class="ayo-product-grid">
+    {%- if sneakers_col != blank -%}
+      {%- for product in sneakers_col.products limit: section.settings.products_limit -%}
+        {% render 'ayo-product-card', product: product, offer_role: 'sneaker' %}
+      {%- endfor -%}
+    {%- else -%}
+      <p style="grid-column: 1 / -1; text-align:center; padding: 24px; color:#666;">
+        Select the <strong>Selected Sneakers</strong> collection in Theme Editor.
+      </p>
+    {%- endif -%}
+  </div>
+
+  <div id="bags-collection" class="ayo-collection-bar">
+    <div>
+      <strong>Step 02 — Bags Collection</strong>
+      {%- if bags_col != blank -%}
+        <span> ({{ bags_col.products_count }} styles)</span>
+      {%- endif -%}
+    </div>
+    <a href="{{ bags_col.url | default: '/collections/bags' }}" style="color: inherit; font-weight: 600;">
+      View All &rarr;
+    </a>
+  </div>
+
+  <div class="ayo-product-grid">
+    {%- if bags_col != blank -%}
+      {%- for product in bags_col.products limit: section.settings.products_limit -%}
+        {% render 'ayo-product-card', product: product, offer_role: 'bag' %}
+      {%- endfor -%}
+    {%- else -%}
+      <p style="grid-column: 1 / -1; text-align:center; padding: 24px; color:#666;">
+        Select the <strong>Bags</strong> collection in Theme Editor.
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  window.AYO_OFFER_CONFIG = {
+    discountAmountEgp: 1000,
+    sneakersUrl: {{ sneakers_col.url | default: '/collections/sneakers' | json }},
+    bagsUrl: {{ bags_col.url | default: '/collections/bags' | json }},
+    sneakersProductIds: [{% for p in sneakers_col.products %}{{ p.id }}{% unless forloop.last %},{% endunless %}{% endfor %}],
+    bagsProductIds: [{% for p in bags_col.products %}{{ p.id }}{% unless forloop.last %},{% endunless %}{% endfor %}]
+  };
+</script>
+<script src="{{ 'ayo-pixi.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "AYO Offer Collections",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "sneakers_collection",
+      "label": "Selected Sneakers Collection"
+    },
+    {
+      "type": "collection",
+      "id": "bags_collection",
+      "label": "Bags Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "label": "Products per collection",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "AYO Offer Collections"
+    }
+  ]
+}
+{% endschema %}

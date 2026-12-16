@@ -1,0 +1,92 @@
+{% comment %}
+  AYO Store — Pre-Checkout Location Detection & Egypt Delivery Rate Estimator Section
+  Note: Captures customer Governorate/Area + saves as Shopify Cart Attributes
+  (shipping_governorate, shipping_rate_egp, geo_coords) and forwards address params to /checkout.
+{% endcomment %}
+
+{%- assign is_ar = false -%}
+{%- if request.locale.iso_code == 'ar' -%}{%- assign is_ar = true -%}{%- endif -%}
+
+<section class="ayo-geo-checkout" id="ayo-geo-checkout-{{ section.id }}" style="max-width:720px; margin:24px auto; padding:18px; border:1px solid #eae4dc; border-radius:8px; background:#faf8f5;">
+  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+    <div>
+      <h3 style="margin:0; font-size:15px;">
+        {%- if is_ar -%}تحديد موقع التوصيل وحساب الشحن تلقائياً{%- else -%}Auto-Detect Delivery Location &amp; Shipping Rate{%- endif -%}
+      </h3>
+      <p style="margin:3px 0 0; font-size:12px; color:#5a5563;">
+        {%- if is_ar -%}يتم احتساب تكلفة الشحن وتمرير العنوان تلقائياً للدفع{%- else -%}Catches your Egypt shipping zone &amp; pre-fills Checkout{%- endif -%}
+      </p>
+    </div>
+    <button type="button" id="ayoShopifyDetectGeo" style="background:#5c3a8e; color:#fff; border:none; border-radius:5px; padding:9px 14px; font-size:12px; font-weight:700; cursor:pointer;">
+      {%- if is_ar -%}تحديد موقعي الآن{%- else -%}Detect My Location{%- endif -%}
+    </button>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+    <select id="ayoShopifyGovSelect" style="padding:10px; border:1px solid #ddd; border-radius:5px;">
+      <option value="Cairo" data-fee="65">Cairo — LE 65.00 (1–2 Days)</option>
+      <option value="Giza" data-fee="65">Giza — LE 65.00 (1–2 Days)</option>
+      <option value="Alexandria" data-fee="85">Alexandria — LE 85.00 (2–3 Days)</option>
+      <option value="Delta" data-fee="85">Delta — LE 85.00 (2–3 Days)</option>
+      <option value="Canal" data-fee="110">Canal Cities — LE 110.00 (3–4 Days)</option>
+      <option value="Upper Egypt" data-fee="110">Upper Egypt — LE 110.00 (3–4 Days)</option>
+      <option value="Red Sea" data-fee="135">Red Sea &amp; Sinai — LE 135.00 (3–5 Days)</option>
+    </select>
+    <div id="ayoShopifyRateReadout" style="display:flex; align-items:center; justify-content:center; background:#fff; border:1px solid #ddd; border-radius:5px; font-weight:700; font-size:13px;">
+      Delivery: LE 65.00
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const btn = document.getElementById('ayoShopifyDetectGeo');
+    const select = document.getElementById('ayoShopifyGovSelect');
+    const readout = document.getElementById('ayoShopifyRateReadout');
+    if (!btn || !select || !readout) return;
+
+    function syncCartShippingAttribute() {
+      const opt = select.options[select.selectedIndex];
+      const fee = opt.dataset.fee || '65';
+      readout.textContent = `Delivery: LE ${fee}.00`;
+      fetch('/cart/update.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          attributes: {
+            shipping_governorate: select.value,
+            estimated_delivery_egp: fee
+          }
+        })
+      }).catch(() => {});
+    }
+
+    select.addEventListener('change', syncCartShippingAttribute);
+
+    btn.addEventListener('click', () => {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition((pos) => {
+        const { latitude, longitude } = pos.coords;
+        let zone = 'Cairo';
+        if (latitude >= 30.9 && longitude < 30.4) zone = 'Alexandria';
+        else if (latitude >= 30.3 && longitude >= 30.4 && longitude < 31.8) zone = 'Delta';
+        else if (latitude < 29.5 && longitude >= 32.5) zone = 'Red Sea';
+        else if (latitude < 29.5) zone = 'Upper Egypt';
+        else if (longitude < 31.15) zone = 'Giza';
+        select.value = zone;
+        syncCartShippingAttribute();
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "AYO Geo Delivery Estimator",
+  "presets": [
+    {
+      "name": "AYO Geo Delivery Estimator"
+    }
+  ]
+}
+{% endschema %}

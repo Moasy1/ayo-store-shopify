@@ -1,0 +1,163 @@
+{% comment %}
+  AYO Store — Bespoke Product Card with Thumbnail Swatches & Inline Sneaker Size Selector
+  Usage:
+  {% render 'ayo-product-card', product: product, offer_role: 'sneaker' | 'bag' | '' %}
+{% endcomment %}
+
+{%- liquid
+  assign is_ar = false
+  if request.locale.iso_code == 'ar'
+    assign is_ar = true
+  endif
+  assign current_variant = product.selected_or_first_available_variant
+  assign color_option_index = nil
+  assign size_option_index = nil
+
+  for option in product.options_with_values
+    assign opt_down = option.name | downcase
+    if opt_down contains 'color' or opt_down contains 'colour' or opt_down contains 'لون'
+      assign color_option_index = forloop.index0
+    elsif opt_down contains 'size' or opt_down contains 'مقاس'
+      assign size_option_index = forloop.index0
+    endif
+  endfor
+-%}
+
+<article
+  class="ayo-card"
+  data-ayo-card
+  data-product-id="{{ product.id }}"
+  data-offer-role="{{ offer_role | default: '' }}"
+  data-has-sizes="{% if size_option_index != nil %}true{% else %}false{% endif %}"
+>
+  <div class="ayo-card__media">
+    <button
+      type="button"
+      class="ayo-card__wishlist"
+      aria-label="Add {{ product.title | escape }} to wishlist"
+      data-ayo-wishlist="{{ product.id }}"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+      </svg>
+    </button>
+
+    {%- if offer_role == 'bag' -%}
+      <span class="ayo-card__badge" data-ayo-bag-badge>
+        {%- if is_ar -%}خصم ١٬٠٠٠ ج.م مع السنيكرز{%- else -%}-1,000 EGP w/ Sneakers{%- endif -%}
+      </span>
+    {%- elsif offer_role == 'sneaker' -%}
+      <span class="ayo-card__badge">
+        {%- if is_ar -%}مؤهل للعرض{%- else -%}Bundle Eligible{%- endif -%}
+      </span>
+    {%- endif -%}
+
+    <a href="{{ product.url }}" class="ayo-card__link" aria-label="{{ product.title | escape }}">
+      <img
+        src="{{ current_variant.featured_image | default: product.featured_image | image_url: width: 540 }}"
+        alt="{{ product.title | escape }}"
+        width="540"
+        height="551"
+        loading="lazy"
+        data-ayo-card-img
+      >
+    </a>
+
+    {%- if size_option_index != nil -%}
+      <div class="ayo-size-drawer" data-ayo-size-drawer>
+        <div class="ayo-size-drawer__head">
+          <span>{%- if is_ar -%}اختاري المقاس:{%- else -%}Select Size:{%- endif -%}</span>
+          <button type="button" data-ayo-close-sizes style="background:none;border:none;font-size:15px;cursor:pointer;">&times;</button>
+        </div>
+        <div class="ayo-size-grid">
+          {%- for variant in product.variants -%}
+            <button
+              type="button"
+              class="ayo-size-pill"
+              data-ayo-pick-variant="{{ variant.id }}"
+              data-variant-color="{% if color_option_index != nil %}{{ variant.options[color_option_index] | escape }}{% endif %}"
+              {% unless variant.available %}disabled{% endunless %}
+            >
+              {{ variant.options[size_option_index] }}
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="ayo-card__info">
+    <h3 class="ayo-card__title">
+      <a href="{{ product.url }}" style="color: inherit; text-decoration: none;">
+        {{ product.title }}
+      </a>
+    </h3>
+
+    <div class="ayo-card__price-row" data-ayo-price-row data-raw-price="{{ current_variant.price }}">
+      <p class="ayo-card__price" data-ayo-card-price>
+        LE {{ current_variant.price | money_without_currency }}
+      </p>
+    </div>
+
+    {%- if offer_role == 'bag' -%}
+      {%- assign bag_after = current_variant.price | minus: 100000 -%}
+      {%- if bag_after < 0 -%}{%- assign bag_after = 0 -%}{%- endif -%}
+      <span class="ayo-card__price-offer" data-ayo-bag-hint>
+        {%- if is_ar -%}مع السنيكرز:{%- else -%}With Sneakers:{%- endif -%} LE {{ bag_after | money_without_currency }}
+      </span>
+    {%- endif -%}
+
+    {%- if color_option_index != nil -%}
+      {%- assign seen_colors = '' -%}
+      <div class="ayo-card__swatches" role="group" aria-label="Color variants">
+        {%- for variant in product.variants -%}
+          {%- assign color_val = variant.options[color_option_index] -%}
+          {%- assign color_token = '|' | append: color_val | append: '|' -%}
+          {%- unless seen_colors contains color_token -%}
+            {%- assign seen_colors = seen_colors | append: color_token -%}
+            {%- assign swatch_img = variant.featured_image | default: product.featured_image -%}
+            <button
+              type="button"
+              class="ayo-swatch{% if variant.id == current_variant.id %} is-active{% endif %}{% unless variant.available %} is-oos{% endunless %}"
+              title="{{ color_val | escape }}"
+              aria-label="Select color {{ color_val | escape }}"
+              data-ayo-swatch
+              data-color-name="{{ color_val | escape }}"
+              data-variant-id="{{ variant.id }}"
+              data-variant-img="{{ swatch_img | image_url: width: 540 }}"
+              data-variant-price="LE {{ variant.price | money_without_currency }}"
+              data-variant-raw-price="{{ variant.price }}"
+              data-variant-available="{{ variant.available }}"
+            >
+              <img
+                src="{{ swatch_img | image_url: width: 120 }}"
+                alt="{{ color_val | escape }}"
+                width="120"
+                height="120"
+                loading="lazy"
+              >
+            </button>
+          {%- endunless -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <button
+      type="button"
+      class="ayo-card__atc"
+      data-ayo-atc
+      data-variant-id="{{ current_variant.id }}"
+      {% unless current_variant.available %}disabled{% endunless %}
+    >
+      {%- if current_variant.available -%}
+        {%- if size_option_index != nil -%}
+          {%- if is_ar -%}اختاري المقاس{%- else -%}Choose Size &amp; Add{%- endif -%}
+        {%- else -%}
+          {%- if is_ar -%}أضيفي للسلة{%- else -%}Add To Cart{%- endif -%}
+        {%- endif -%}
+      {%- else -%}
+        {%- if is_ar -%}غير متوفر{%- else -%}Sold Out{%- endif -%}
+      {%- endif -%}
+    </button>
+  </div>
+</article>

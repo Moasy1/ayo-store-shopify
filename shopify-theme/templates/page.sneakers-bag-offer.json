@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "offer_hero": {
+      "type": "ayo-offer-hero",
+      "settings": {
+        "heading": "BAGS STARTING FROM 200 EGP",
+        "subheading": "Get <strong>1,000 EGP OFF</strong> any bag with selected sneakers",
+        "urgency_text": "For 5 days only",
+        "sneakers_url": "#sneakers-collection",
+        "bags_url": "#bags-collection"
+      }
+    },
+    "offer_collections": {
+      "type": "ayo-offer-collections",
+      "settings": {
+        "products_limit": 8
+      }
+    }
+  },
+  "order": [
+    "offer_hero",
+    "offer_collections"
+  ]
+}

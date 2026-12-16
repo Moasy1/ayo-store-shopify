@@ -1,0 +1,161 @@
+{% comment %}
+  AYO Store — TikTok-Style Mobile Reel Feed + Desktop 3-Column Autoplay Hero Videos
+  - Desktop: 3-column 9:16 video grid, all autoplay muted, individual sound toggle
+  - Mobile: TikTok-style vertical snap reel feed with right-side sound/like/shop controls
+{% endcomment %}
+
+{%- liquid
+  assign is_ar = false
+  if request.locale.iso_code == 'ar'
+    assign is_ar = true
+  endif
+-%}
+
+<section class="ayo-tiktok-hero" id="ayo-tiktok-hero-{{ section.id }}" aria-label="Campaign Video Showcase">
+  <div class="ayo-tiktok-grid" data-ayo-video-grid>
+    {%- for block in section.blocks -%}
+      {%- assign vid_url = block.settings.video_url -%}
+      <article class="ayo-reel-card" data-ayo-reel {{ block.shopify_attributes }}>
+        {%- if block.settings.video != blank -%}
+          {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: 'ayo-reel-video' }}
+        {%- elsif vid_url != blank -%}
+          <video
+            class="ayo-reel-video"
+            src="{{ vid_url }}"
+            {% if block.settings.poster != blank %}poster="{{ block.settings.poster | image_url: width: 720 }}"{% endif %}
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata"
+          ></video>
+        {%- endif -%}
+
+        <div class="ayo-reel-scrim"></div>
+
+        <div class="ayo-reel-top">
+          <span class="ayo-reel-badge">{{ block.settings.badge | default: 'AYO CAMPAIGN' }}</span>
+          <button
+            type="button"
+            class="ayo-reel-mute"
+            data-ayo-mute-toggle
+            aria-label="{% if is_ar %}تبديل الصوت{% else %}Toggle video sound{% endif %}"
+            aria-pressed="false"
+          >
+            <span class="ayo-mute-icon is-muted">&#128263;</span>
+            <span class="ayo-mute-label">{% if is_ar %}تشغيل الصوت{% else %}Sound Off{% endif %}</span>
+          </button>
+        </div>
+
+        <div class="ayo-reel-bottom">
+          <p class="ayo-reel-caption">{{ block.settings.caption }}</p>
+          {%- if block.settings.cta_link != blank -%}
+            <a href="{{ block.settings.cta_link }}" class="ayo-reel-cta">
+              {{ block.settings.cta_label | default: 'Shop This Look' }}
+            </a>
+          {%- endif -%}
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    const grid = document.querySelector('#ayo-tiktok-hero-{{ section.id }} [data-ayo-video-grid]');
+    if (!grid) return;
+
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-ayo-mute-toggle]');
+      if (!btn) return;
+      const card = btn.closest('[data-ayo-reel]');
+      const video = card?.querySelector('video');
+      if (!video) return;
+
+      const willUnmute = video.muted;
+      // Mute all other videos first so audio never overlaps
+      grid.querySelectorAll('[data-ayo-reel]').forEach((otherCard) => {
+        const otherVid = otherCard.querySelector('video');
+        const otherBtn = otherCard.querySelector('[data-ayo-mute-toggle]');
+        if (otherVid) otherVid.muted = true;
+        if (otherBtn) {
+          otherBtn.setAttribute('aria-pressed', 'false');
+          otherBtn.querySelector('.ayo-mute-icon').innerHTML = '&#128263;';
+          otherBtn.querySelector('.ayo-mute-label').textContent = document.documentElement.lang === 'ar' ? 'تشغيل الصوت' : 'Sound Off';
+        }
+      });
+
+      if (willUnmute) {
+        video.muted = false;
+        video.play().catch(() => {});
+        btn.setAttribute('aria-pressed', 'true');
+        btn.querySelector('.ayo-mute-icon').innerHTML = '&#128266;';
+        btn.querySelector('.ayo-mute-label').textContent = document.documentElement.lang === 'ar' ? 'كتم الصوت' : 'Sound On';
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "AYO TikTok Hero Videos",
+  "tag": "section",
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "reel",
+      "name": "Campaign Video Reel",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Shopify Hosted Video (9:16)"
+        },
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "Fallback MP4 Video URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "Poster Image"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge Label",
+          "default": "5 DAYS ONLY"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "default": "Pair Selected Sneakers + Any Bag & Save 1,000 EGP"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Button Label",
+          "default": "Shop This Bundle"
+        },
+        {
+          "type": "url",
+          "id": "cta_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "AYO TikTok Hero Videos",
+      "blocks": [
+        { "type": "reel" },
+        { "type": "reel" },
+        { "type": "reel" }
+      ]
+    }
+  ]
+}
+{% endschema %}
