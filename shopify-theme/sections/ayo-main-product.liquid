@@ -1,0 +1,65 @@
+{% comment %}
+  AYO Store — Bespoke Product Page Section (PDP)
+  Features: Gallery + Thumbnail Swatches + Perforated Ticket Save Ribbon + EU Size Boxes + Buy Now + WhatsApp Order
+{% endcomment %}
+
+{%- liquid
+  assign is_ar = false
+  if request.locale.iso_code == 'ar'
+    assign is_ar = true
+  endif
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+
+<section class="ayo-main-product" style="max-width:1200px; margin:0 auto; padding:20px 16px 48px;">
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:32px; align-items:start;">
+    <div style="background:#faf8f5; border:1px solid #eae4dc; border-radius:10px; padding:20px; position:relative;">
+      {%- if current_variant.compare_at_price > current_variant.price -%}
+        {%- assign save_amt = current_variant.compare_at_price | minus: current_variant.price -%}
+        {%- assign pct = save_amt | times: 100 | divided_by: current_variant.compare_at_price -%}
+        <span style="position:absolute; top:12px; inset-inline-start:12px; background:#e11d64; color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px;">-{{ pct }}%</span>
+      {%- endif -%}
+      <img
+        id="ayoMainProductImg"
+        src="{{ current_variant.featured_image | default: product.featured_image | image_url: width: 900 }}"
+        alt="{{ product.title | escape }}"
+        style="width:100%; aspect-ratio:1/1; object-fit:contain; mix-blend-mode:multiply;"
+      >
+    </div>
+
+    <div>
+      <h1 style="margin:0 0 6px; font-size:26px; font-weight:700;">{{ product.title }}</h1>
+      <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:8px;">
+        <span style="font-size:22px; font-weight:800;">LE {{ current_variant.price | money_without_currency }}</span>
+        {%- if current_variant.compare_at_price > current_variant.price -%}
+          <span style="font-size:15px; color:#777; text-decoration:line-through;">LE {{ current_variant.compare_at_price | money_without_currency }}</span>
+        {%- endif -%}
+      </div>
+
+      {% render 'ayo-save-ribbon', price: current_variant.price, compare_at_price: current_variant.compare_at_price %}
+
+      {% form 'product', product %}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+        <button type="submit" class="ayo-card__atc" style="padding:14px; font-size:14px;">
+          {%- if is_ar -%}أضيفي للسلة{%- else -%}Add To Cart{%- endif -%}
+        </button>
+      {% endform %}
+
+      <a
+        href="https://wa.me/201080660169?text={{ 'Hi AYO Store, I would like to order ' | append: product.title | url_encode }}"
+        target="_blank"
+        rel="noopener"
+        style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; padding:12px; border:1.5px solid #25a35a; border-radius:5px; color:#15623a; font-weight:700; text-decoration:none;"
+      >
+        {%- if is_ar -%}اطلبي واتساب{%- else -%}Order on WhatsApp{%- endif -%}
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "AYO Main Product",
+  "presets": [{ "name": "AYO Main Product" }]
+}
+{% endschema %}

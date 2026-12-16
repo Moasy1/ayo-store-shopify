@@ -1,5 +1,5 @@
 // ==========================================================================
-// AYO Store — Full Bilingual Demo + TikTok Reels + Save Ribbon + Upsells + Geo Checkout
+// AYO Store — Full Bilingual App + Dedicated Product Page + Live Nav/Footer + Geo Checkout
 // ==========================================================================
 
 const DISCOUNT_AMOUNT = 1000;
@@ -18,13 +18,33 @@ const I18N = {
   en: {
     demoTitle: 'AYO Store • Bespoke Experience',
     tabHome: 'Home Page',
+    tabProduct: 'Product Page',
     tabAds: 'Ads Landing Page',
     tabCart: 'Cart',
     tabCheckout: 'Checkout',
     adsLinkLabel: 'Ads URL:',
     copyBtn: 'Copy',
-    announcement: 'FOR 5 DAYS ONLY • 1,000 EGP OFF ANY BAG WITH SELECTED SNEAKERS • AUTO-APPLIED IN CART',
+    announcement: 'FOR 5 DAYS ONLY • 1,000 EGP OFF ANY BAG WITH SELECTED SNEAKERS • PAY CASH WHEN YOUR ORDER ARRIVES',
     langSwitch: 'عربي',
+    hdrTrackOrder: 'Track order',
+    navLinkHome: 'Home',
+    navLinkMatching: 'Matching',
+    navLinkCategory: 'Category ▾',
+    catMenuSneakers: 'Sneakers',
+    catMenuKids: 'Kids',
+    catMenuBags: 'Bags',
+    catMenuSlippers: 'Slippers',
+    catMenuWallets: 'Wallets',
+    catMenuAccessories: 'Accessories',
+    navLinkNewIn: 'New in',
+    navLinkBudget: 'Shop by Budget ▾',
+    budgetUnder3k: 'Under 3000 EGP',
+    budget3to5k: '3000 to 5000 EGP',
+    budget5to7k: '5000 to 7000 EGP',
+    budgetAbove7k: 'Above 7000 EGP',
+    navLinkBestSeller: 'Best Seller',
+    navLinkMySize: 'My size',
+    navLinkWhatsapp: 'WhatsApp',
     adsRouteLabel: 'Direct Ads Campaign Page:',
     backToHome: 'View Full Home Page',
     urgency: 'For 5 days only',
@@ -73,15 +93,21 @@ const I18N = {
     continueShopping: '← Continue Shopping',
     navHome: 'HOME',
     navOffer: 'OFFER',
-    navWishlist: 'WISHLIST',
+    navProduct: 'PRODUCT',
     navCheckout: 'CHECKOUT',
-    navCart: 'CART',
+    navCart: 'BAG',
     drawerTitle: 'YOUR BAG',
     fullCartBtn: 'Full Cart',
     chooseSizeBtn: 'Choose Size & Add',
     addToCartBtn: 'Add To Cart',
+    buyNowBtn: 'Buy it now',
     soldOutBtn: 'Sold Out',
     selectSizePrompt: 'Select EU Size:',
+    chooseYourSize: 'Choose your size',
+    tapYourSize: 'Tap your size',
+    sizeGuideBtn: 'Not sure? Size guide ›',
+    sizeGuideTitle: 'EU Footwear Size Guide',
+    completeBundleTitle: 'PAIR WITH THIS ITEM & SAVE 1,000 EGP',
     bundleTagSneaker: 'Bundle Eligible',
     bundleTagBag: '-1,000 EGP w/ Sneakers',
     bagUnlockedTag: 'Unlocked: -1,000 EGP',
@@ -135,18 +161,58 @@ const I18N = {
     paymentTitle: 'Payment Method',
     payCod: 'Cash on Delivery (COD)',
     payCard: 'Bank Card / Meeza / InstaPay',
-    placeOrderBtn: 'Confirm Order'
+    placeOrderBtn: 'Confirm Order',
+    trustCod: 'Pay on delivery',
+    trustExchange: 'Easy exchange',
+    trustQuality: 'Premium Quality',
+    footerTagline: 'Shoes, bags & slippers',
+    footerWaCta: 'Chat on WhatsApp',
+    footerShopTitle: 'Shop',
+    footerNewIn: 'New in',
+    footerShoes: 'Shoes',
+    footerBags: 'Bags',
+    footerSlippers: 'Slippers',
+    footerOffers: 'Offers',
+    footerHelpTitle: 'Help',
+    footerContact: 'Contact us',
+    footerShipping: 'Shipping policy',
+    footerRefund: 'Refund policy',
+    footerPrivacy: 'Privacy policy',
+    footerAbout: 'About us',
+    footerDropTitle: 'Get new drops first',
+    footerJoinBtn: 'Join',
+    footerCopyright: '© 2026 AYO Store Egypt • All rights reserved'
   },
   ar: {
     demoTitle: 'AYO Store • تجربة مخصصة للعميل',
     tabHome: 'الرئيسية',
+    tabProduct: 'صفحة المنتج',
     tabAds: 'صفحة الإعلان',
     tabCart: 'السلة',
     tabCheckout: 'الدفع',
     adsLinkLabel: 'رابط الإعلان:',
     copyBtn: 'نسخ',
-    announcement: 'لمدة ٥ أيام فقط • خصم ١٬٠٠٠ جنيه على أي شنطة مع سنيكرز مختارة • يطبق تلقائياً في السلة',
+    announcement: 'لمدة ٥ أيام فقط • خصم ١٬٠٠٠ جنيه على أي شنطة مع سنيكرز مختارة • الدفع عند الاستلام',
     langSwitch: 'English',
+    hdrTrackOrder: 'تتبّعي طلبك',
+    navLinkHome: 'الرئيسية',
+    navLinkMatching: 'أطقم متناسقة',
+    navLinkCategory: 'الأقسام ▾',
+    catMenuSneakers: 'سنيكرز',
+    catMenuKids: 'أطفال',
+    catMenuBags: 'شنط',
+    catMenuSlippers: 'سليبر',
+    catMenuWallets: 'محافظ',
+    catMenuAccessories: 'إكسسوارات',
+    navLinkNewIn: 'وصل جديد',
+    navLinkBudget: 'تسوقي حسب الميزانية ▾',
+    budgetUnder3k: 'أقل من ٣٬٠٠٠ ج.م',
+    budget3to5k: 'من ٣٬٠٠٠ إلى ٥٬٠٠٠ ج.م',
+    budget5to7k: 'من ٥٬٠٠٠ إلى ٧٬٠٠٠ ج.م',
+    budgetAbove7k: 'أكثر من ٧٬٠٠٠ ج.م',
+    navLinkBestSeller: 'الأكثر مبيعاً',
+    navLinkMySize: 'مقاسي',
+    navLinkWhatsapp: 'واتساب',
     adsRouteLabel: 'الرابط المباشر للحملات الإعلانية:',
     backToHome: 'عرض الصفحة الرئيسية',
     urgency: 'لمدة ٥ أيام فقط',
@@ -195,15 +261,21 @@ const I18N = {
     continueShopping: 'العودة للتسوق →',
     navHome: 'الرئيسية',
     navOffer: 'العرض',
-    navWishlist: 'المفضلة',
+    navProduct: 'المنتج',
     navCheckout: 'الدفع',
     navCart: 'السلة',
     drawerTitle: 'سلة التسوق',
     fullCartBtn: 'عرض السلة',
     chooseSizeBtn: 'اختاري المقاس',
     addToCartBtn: 'أضيفي للسلة',
+    buyNowBtn: 'اشتري دلوقتي',
     soldOutBtn: 'غير متوفر',
     selectSizePrompt: 'اختاري المقاس:',
+    chooseYourSize: 'اختاري مقاسك',
+    tapYourSize: 'اضغطي على المقاس',
+    sizeGuideBtn: 'غير متأكدة؟ دليل المقاسات ‹',
+    sizeGuideTitle: 'دليل مقاسات الأحذية (EU)',
+    completeBundleTitle: 'كمّلي الطقم ووفري ١٬٠٠٠ جنيه',
     bundleTagSneaker: 'مؤهل للعرض',
     bundleTagBag: 'خصم ١٬٠٠٠ ج.م مع السنيكرز',
     bagUnlockedTag: 'تم التفعيل: -١٬٠٠٠ ج.م',
@@ -257,7 +329,27 @@ const I18N = {
     paymentTitle: 'طريقة الدفع',
     payCod: 'الدفع عند الاستلام',
     payCard: 'بطاقة بنكية / ميزة / إنستاباي',
-    placeOrderBtn: 'تأكيد الطلب'
+    placeOrderBtn: 'تأكيد الطلب',
+    trustCod: 'الدفع عند الاستلام',
+    trustExchange: 'استبدال سهل',
+    trustQuality: 'جودة عالية',
+    footerTagline: 'أحذية وشنط وسليبر',
+    footerWaCta: 'كلمينا واتساب',
+    footerShopTitle: 'تسوقي',
+    footerNewIn: 'وصل جديد',
+    footerShoes: 'أحذية',
+    footerBags: 'شنط',
+    footerSlippers: 'سليبر',
+    footerOffers: 'عروض',
+    footerHelpTitle: 'المساعدة',
+    footerContact: 'كلمينا',
+    footerShipping: 'سياسة الشحن',
+    footerRefund: 'سياسة الاسترجاع',
+    footerPrivacy: 'الخصوصية',
+    footerAbout: 'عن AYO',
+    footerDropTitle: 'اعرفي الجديد أول بأول',
+    footerJoinBtn: 'اشتراك',
+    footerCopyright: '© 2026 AYO Store Egypt • كل الحقوق محفوظة'
   }
 };
 
@@ -267,7 +359,7 @@ const PRODUCTS = [
     role: 'sneaker',
     title: { en: 'The AYO Court 01-2401', ar: 'سنيكرز AYO كورت 01-2401' },
     price: 2850,
-    compareAtPrice: 4200, // -32% OFF (Save LE 1,350)
+    compareAtPrice: 4200,
     sizes: ['36', '37', '38', '39', '40', '41'],
     variants: [
       { id: 'snk-court-cream', color: { en: 'Cream Leather', ar: 'جلد كريمي' }, img: './assets/sneaker-cream.jpg', available: true },
@@ -280,7 +372,7 @@ const PRODUCTS = [
     role: 'sneaker',
     title: { en: 'The Gem Runner 01-3108', ar: 'سنيكرز جيم رانر 01-3108' },
     price: 3150,
-    compareAtPrice: 4500, // -30% OFF (Save LE 1,350)
+    compareAtPrice: 4500,
     sizes: ['36', '37', '38', '39', '40', '41'],
     variants: [
       { id: 'snk-runner-plum', color: { en: 'Plum & Cream', ar: 'برقوقي وكريمي' }, img: './assets/sneaker-plum.jpg', available: true },
@@ -369,6 +461,9 @@ const PRODUCTS = [
 const state = {
   view: 'home',
   lang: 'en',
+  activeProductId: 'snk-court-01',
+  pdpSize: '38',
+  pdpQty: 1,
   cart: [],
   wishlist: new Set(),
   selectedVariants: {},
@@ -400,7 +495,7 @@ function getProduct(id) {
   return PRODUCTS.find((p) => p.id === id);
 }
 
-// ---------- Save Ribbon HTML (Exact Ticket Notch Design) ----------
+// ---------- Save Ribbon HTML ----------
 function buildSaveRibbonHTML(currentPrice, comparePrice) {
   if (!comparePrice || comparePrice <= currentPrice) return '';
   const saveAmt = comparePrice - currentPrice;
@@ -455,7 +550,6 @@ function computeCartMetrics() {
   };
 }
 
-// ---------- Translations ----------
 function applyStaticTranslations() {
   const isAr = state.lang === 'ar';
   document.documentElement.lang = state.lang;
@@ -469,7 +563,6 @@ function applyStaticTranslations() {
     else el.textContent = val;
   });
 
-  // Update mute labels preserving state
   document.querySelectorAll('.reel-mute-btn').forEach((btn) => {
     const on = btn.getAttribute('aria-pressed') === 'true';
     btn.querySelector('.reel-mute-text').textContent = on ? t('soundOn') : t('soundOff');
@@ -609,6 +702,150 @@ function renderCatalogs() {
   wishBadge.hidden = state.wishlist.size === 0;
 }
 
+// ---------- Dedicated Full Product Page (PDP) ----------
+function renderProductPage() {
+  const prod = getProduct(state.activeProductId) || PRODUCTS[0];
+  const varIdx = state.selectedVariants[prod.id] || 0;
+  const activeVar = prod.variants[varIdx] || prod.variants[0];
+  if (!prod.sizes.includes(state.pdpSize)) state.pdpSize = prod.sizes[0];
+
+  const metrics = computeCartMetrics();
+  const bagUnlocked = prod.role === 'bag' && metrics.hasSneaker;
+  const displayPrice = bagUnlocked ? Math.max(0, prod.price - DISCOUNT_AMOUNT) : prod.price;
+  const displayCompare = bagUnlocked ? prod.price : prod.compareAtPrice;
+  const pct = displayCompare > displayPrice ? Math.round(((displayCompare - displayPrice) / displayCompare) * 100) : 0;
+  const isSaved = state.wishlist.has(prod.id);
+
+  // Complementary pairing products ("Complete the Bundle")
+  const complementary = PRODUCTS.filter((p) => p.role !== prod.role).slice(0, 4);
+  const waMessage = encodeURIComponent(`Hi AYO Store, I'd like to order ${prod.title.en} (${activeVar.color.en}, Size ${state.pdpSize})`);
+
+  document.getElementById('productPageContainer').innerHTML = `
+    <div class="pdp-breadcrumb">
+      <button type="button" data-view-target="home">${t('navLinkHome')}</button>
+      <span>/</span>
+      <button type="button" data-pdp-cat-jump="${prod.role === 'sneaker' ? 'sneakersSection' : 'bagsSection'}">
+        ${prod.role === 'sneaker' ? t('catMenuSneakers') : t('catMenuBags')}
+      </button>
+      <span>/</span>
+      <span>${prod.title[state.lang]}</span>
+    </div>
+
+    <div class="pdp-full-grid">
+      <div class="pdp-gallery">
+        <div class="pdp-gallery__main">
+          ${pct > 0 ? `<span class="save-pill-badge">-${pct}%</span>` : ''}
+          <div class="pdp-gallery__tools">
+            <button type="button" class="ayo-card__wish ${isSaved ? 'is-saved' : ''}" style="position:static;" data-wish-id="${prod.id}" aria-label="Wishlist">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <button type="button" class="pdp-gallery__arrow is-prev" data-pdp-step="-1" aria-label="Previous image">&lsaquo;</button>
+          <img src="${activeVar.img}" alt="${prod.title[state.lang]}" />
+          <button type="button" class="pdp-gallery__arrow is-next" data-pdp-step="1" aria-label="Next image">&rsaquo;</button>
+        </div>
+
+        <div class="pdp-gallery__thumbs">
+          ${prod.variants
+            .map(
+              (v, idx) => `
+            <button
+              type="button"
+              class="swatch-thumb ${idx === varIdx ? 'is-active' : ''}"
+              style="width:58px; height:60px;"
+              data-pdp-var="${idx}"
+            >
+              <img src="${v.img}" alt="${v.color[state.lang]}" />
+            </button>`
+            )
+            .join('')}
+        </div>
+      </div>
+
+      <div>
+        <h1 class="pdp-title">${prod.title[state.lang]}</h1>
+        <div class="pdp-brand-line">AYO Store &bull; ${varIdx + 1} / ${prod.variants.length}</div>
+
+        <div style="display:flex; align-items:baseline; gap:10px; margin:8px 0 4px;">
+          <div class="pdp-price" style="margin:0;">${formatMoney(displayPrice)}</div>
+          ${displayCompare > displayPrice ? `<span class="price-strike" style="font-size:15px;">${formatMoney(displayCompare)}</span>` : ''}
+        </div>
+
+        ${buildSaveRibbonHTML(displayPrice, displayCompare)}
+
+        <div class="pdp-label">${t('colorWord')}: <strong>${activeVar.color[state.lang]}</strong></div>
+        <div class="ayo-card__swatches" style="margin-bottom:16px;">
+          ${prod.variants
+            .map(
+              (v, i) => `
+            <button type="button" class="swatch-thumb ${i === varIdx ? 'is-active' : ''} ${!v.available ? 'is-oos' : ''}" data-pdp-var="${i}">
+              <img src="${v.img}" alt="${v.color[state.lang]}" />
+            </button>`
+            )
+            .join('')}
+        </div>
+
+        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:4px;">
+          <div>
+            <strong style="font-size:13.5px;">${t('chooseYourSize')}</strong>
+            <div style="font-size:11.5px; color:var(--muted);">${t('tapYourSize')}</div>
+          </div>
+          <span class="pdp-selling-fast" style="margin:0;">${t('sellingFast')}</span>
+        </div>
+
+        <div class="pdp-sizes" style="margin-top:8px; margin-bottom:8px;">
+          ${prod.sizes
+            .map(
+              (s) => `
+            <button type="button" class="size-box ${s === state.pdpSize ? 'is-active' : ''}" data-pdp-size="${s}">${s}</button>`
+            )
+            .join('')}
+        </div>
+
+        <button type="button" class="size-guide-link" id="openSizeGuideFromPdp">${t('sizeGuideBtn')}</button>
+
+        <div class="pdp-action-row">
+          <div class="pdp-qty-box">
+            <button type="button" data-pdp-qty="-1">-</button>
+            <span>${state.pdpQty}</span>
+            <button type="button" data-pdp-qty="1">+</button>
+          </div>
+          <button type="button" class="checkout-btn" style="flex:1;" id="pdpAddBtn" ${!activeVar.available ? 'disabled' : ''}>
+            ${!activeVar.available ? t('soldOutBtn') : t('addToCartBtn')}
+          </button>
+        </div>
+
+        <button type="button" class="pdp-buy-now" id="pdpBuyNowBtn" ${!activeVar.available ? 'disabled' : ''}>
+          ${t('buyNowBtn')}
+        </button>
+
+        <a
+          href="https://wa.me/201080660169?text=${waMessage}"
+          target="_blank"
+          rel="noopener"
+          class="pdp-wa-btn"
+          style="text-decoration:none;"
+        >
+          <span>&#128172;</span>
+          <span>${t('orderWhatsapp')}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="pdp-bundle-strip">
+      <h2 class="collection-header__title" style="text-align:center; margin-bottom:16px; font-size:19px;">
+        ${t('completeBundleTitle')}
+      </h2>
+      <div class="ayo-grid">
+        ${complementary.map((p) => renderCardHTML(p, metrics)).join('')}
+      </div>
+    </div>
+  `;
+}
+
 // ---------- Cart Reminder + People Also Buy Upsells + Summary ----------
 function buildReminderHTML(metrics, inDrawer) {
   const goAction = (targetId) =>
@@ -649,9 +886,8 @@ function buildReminderHTML(metrics, inDrawer) {
 
 function buildPeopleAlsoBuyHTML(metrics) {
   const inCartProductIds = new Set(state.cart.map((c) => c.productId));
-  let candidates = PRODUCTS.filter((p) => !inCartProductIds.has(p.id));
+  const candidates = PRODUCTS.filter((p) => !inCartProductIds.has(p.id));
 
-  // Prioritize complementary bundle category first!
   if (metrics.hasSneaker && !metrics.hasBag) {
     candidates.sort((a, b) => (a.role === 'bag' ? -1 : 1) - (b.role === 'bag' ? -1 : 1));
   } else if (metrics.hasBag && !metrics.hasSneaker) {
@@ -774,7 +1010,7 @@ function buildSummaryHTML(metrics) {
   `;
 }
 
-// ---------- Custom Checkout Page Rendering & Location Rate Catcher ----------
+// ---------- Custom Checkout ----------
 function renderCheckoutView() {
   const metrics = computeCartMetrics();
   const rate = DELIVERY_RATES[state.governorate] || DELIVERY_RATES.cairo;
@@ -866,13 +1102,8 @@ function detectCustomerLocation() {
   }
 
   navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      const { latitude, longitude } = pos.coords;
-      applyDetectedZone(classifyEgyptCoordinates(latitude, longitude));
-    },
-    () => {
-      applyDetectedZone('cairo');
-    },
+    (pos) => applyDetectedZone(classifyEgyptCoordinates(pos.coords.latitude, pos.coords.longitude)),
+    () => applyDetectedZone('cairo'),
     { timeout: 3500 }
   );
 }
@@ -924,11 +1155,12 @@ function renderCartAndBundleState() {
   document.getElementById('cartPageSummary').innerHTML = buildSummaryHTML(metrics);
 
   renderCatalogs();
+  if (state.view === 'product') renderProductPage();
   renderCheckoutView();
 }
 
 // ---------- Cart Mutations ----------
-function addToCart(productId, variantIdx, size) {
+function addToCart(productId, variantIdx, size, qty = 1, skipDrawer = false) {
   const prod = getProduct(productId);
   if (!prod) return;
   const variant = prod.variants[variantIdx] || prod.variants[0];
@@ -937,14 +1169,14 @@ function addToCart(productId, variantIdx, size) {
   const chosenSize = size || prod.sizes[0];
   const existing = state.cart.find((item) => item.variantId === variant.id && item.size === chosenSize);
   if (existing) {
-    existing.qty += 1;
+    existing.qty += qty;
   } else {
-    state.cart.push({ productId, variantId: variant.id, size: chosenSize, qty: 1 });
+    state.cart.push({ productId, variantId: variant.id, size: chosenSize, qty });
   }
 
   state.pickingSizeId = null;
   renderCartAndBundleState();
-  openCartDrawer();
+  if (!skipDrawer) openCartDrawer();
 
   const metrics = computeCartMetrics();
   if (metrics.hasSneaker && metrics.hasBag) {
@@ -954,119 +1186,19 @@ function addToCart(productId, variantIdx, size) {
   }
 }
 
-// ---------- PDP Quick View Modal (with Exact Ticket Save Ribbon + WhatsApp + Selling Fast) ----------
-function openPDP(productId) {
-  const prod = getProduct(productId);
-  if (!prod) return;
-  let varIdx = state.selectedVariants[productId] || 0;
-  let chosenSize = prod.sizes[0];
-
-  const modal = document.getElementById('pdpModal');
-  const body = document.getElementById('pdpBody');
-
-  function renderPDP() {
-    const activeVar = prod.variants[varIdx] || prod.variants[0];
-    const metrics = computeCartMetrics();
-    const bagUnlocked = prod.role === 'bag' && metrics.hasSneaker;
-    const displayPrice = bagUnlocked ? Math.max(0, prod.price - DISCOUNT_AMOUNT) : prod.price;
-    const displayCompare = bagUnlocked ? prod.price : prod.compareAtPrice;
-    const pct = displayCompare > displayPrice ? Math.round(((displayCompare - displayPrice) / displayCompare) * 100) : 0;
-
-    body.innerHTML = `
-      <div class="pdp-layout">
-        <div class="pdp-stage" style="position:relative;">
-          ${pct > 0 ? `<span class="save-pill-badge">-${pct}%</span>` : ''}
-          <img src="${activeVar.img}" alt="${prod.title[state.lang]}" />
-        </div>
-        <div>
-          <h2 class="pdp-title">${prod.title[state.lang]}</h2>
-          <div style="display:flex; align-items:baseline; gap:10px; margin:6px 0 4px;">
-            <div class="pdp-price" style="margin:0;">${formatMoney(displayPrice)}</div>
-            ${displayCompare > displayPrice ? `<span class="price-strike" style="font-size:15px;">${formatMoney(displayCompare)}</span>` : ''}
-          </div>
-
-          ${buildSaveRibbonHTML(displayPrice, displayCompare)}
-
-          <div class="pdp-selling-fast">${t('sellingFast')}</div>
-
-          <div class="pdp-label">${t('colorWord')}: <strong>${activeVar.color[state.lang]}</strong></div>
-          <div class="ayo-card__swatches" style="margin-bottom:14px;">
-            ${prod.variants
-              .map(
-                (v, i) => `
-              <button type="button" class="swatch-thumb ${i === varIdx ? 'is-active' : ''} ${!v.available ? 'is-oos' : ''}" data-pdp-var="${i}">
-                <img src="${v.img}" alt="${v.color[state.lang]}" />
-              </button>`
-              )
-              .join('')}
-          </div>
-
-          <div class="pdp-label">${t('sizeWord')}: <strong>${chosenSize}</strong></div>
-          <div class="pdp-sizes">
-            ${prod.sizes
-              .map(
-                (s) => `
-              <button type="button" class="size-box ${s === chosenSize ? 'is-active' : ''}" data-pdp-size="${s}">${s}</button>`
-              )
-              .join('')}
-          </div>
-
-          <button type="button" class="checkout-btn" id="pdpAddBtn" ${!activeVar.available ? 'disabled' : ''}>
-            ${!activeVar.available ? t('soldOutBtn') : t('addToCartBtn')}
-          </button>
-
-          <button type="button" class="pdp-wa-btn" id="pdpWaBtn">
-            <span>&#128172;</span>
-            <span>${t('orderWhatsapp')}</span>
-          </button>
-        </div>
-      </div>
-    `;
-
-    body.querySelectorAll('[data-pdp-var]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        varIdx = Number(btn.dataset.pdpVar);
-        state.selectedVariants[productId] = varIdx;
-        renderCatalogs();
-        renderPDP();
-      });
-    });
-
-    body.querySelectorAll('[data-pdp-size]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        chosenSize = btn.dataset.pdpSize;
-        renderPDP();
-      });
-    });
-
-    document.getElementById('pdpAddBtn').addEventListener('click', () => {
-      closePDP();
-      addToCart(productId, varIdx, chosenSize);
-    });
-
-    document.getElementById('pdpWaBtn').addEventListener('click', () => {
-      showToast(`WhatsApp Order: ${prod.title[state.lang]} (${activeVar.color[state.lang]} • ${chosenSize})`);
-    });
-  }
-
-  renderPDP();
-  modal.classList.add('is-open');
-  modal.setAttribute('aria-hidden', 'false');
-}
-
-function closePDP() {
-  const modal = document.getElementById('pdpModal');
-  if (document.activeElement && modal.contains(document.activeElement)) {
-    document.activeElement.blur();
-  }
-  modal.classList.remove('is-open');
-  modal.setAttribute('aria-hidden', 'true');
+function openProductPage(productId) {
+  const prod = getProduct(productId) || PRODUCTS[0];
+  state.activeProductId = prod.id;
+  state.pdpSize = prod.sizes[0];
+  state.pdpQty = 1;
+  setView('product');
 }
 
 // ---------- View Routing ----------
 function setView(viewName) {
   state.view = viewName;
   const storefront = document.getElementById('storefrontView');
+  const productPage = document.getElementById('productPageView');
   const cartPage = document.getElementById('cartPageView');
   const checkoutPage = document.getElementById('checkoutPageView');
   const adsBanner = document.getElementById('adsRouteBanner');
@@ -1078,7 +1210,8 @@ function setView(viewName) {
     tab.setAttribute('aria-selected', String(active));
   });
 
-  storefront.hidden = viewName === 'cart' || viewName === 'checkout';
+  storefront.hidden = !(viewName === 'home' || viewName === 'offer');
+  productPage.hidden = viewName !== 'product';
   cartPage.hidden = viewName !== 'cart';
   checkoutPage.hidden = viewName !== 'checkout';
 
@@ -1087,6 +1220,8 @@ function setView(viewName) {
     homeEditorial.hidden = viewName === 'offer';
   }
 
+  if (viewName === 'product') renderProductPage();
+
   if (viewName === 'checkout') {
     document.getElementById('checkoutForm').hidden = false;
     document.getElementById('orderConfirmedBox').hidden = true;
@@ -1094,6 +1229,7 @@ function setView(viewName) {
   }
 
   if (viewName === 'offer') window.location.hash = '#/pages/sneakers-bag-offer';
+  else if (viewName === 'product') window.location.hash = `#/products/${state.activeProductId}`;
   else if (viewName === 'cart') window.location.hash = '#/cart';
   else if (viewName === 'checkout') window.location.hash = '#/checkout';
   else window.location.hash = '#/';
@@ -1116,6 +1252,36 @@ function closeCartDrawer() {
   d.setAttribute('aria-hidden', 'true');
 }
 
+function openMobileNav() {
+  const d = document.getElementById('mobileNavDrawer');
+  d.classList.add('is-open');
+  d.setAttribute('aria-hidden', 'false');
+}
+
+function closeMobileNav() {
+  const d = document.getElementById('mobileNavDrawer');
+  if (document.activeElement && d.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
+  d.classList.remove('is-open');
+  d.setAttribute('aria-hidden', 'true');
+}
+
+function openSizeGuide() {
+  const m = document.getElementById('sizeGuideModal');
+  m.classList.add('is-open');
+  m.setAttribute('aria-hidden', 'false');
+}
+
+function closeSizeGuide() {
+  const m = document.getElementById('sizeGuideModal');
+  if (document.activeElement && m.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
+  m.classList.remove('is-open');
+  m.setAttribute('aria-hidden', 'true');
+}
+
 function showToast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
@@ -1126,6 +1292,9 @@ function showToast(msg) {
 
 // ---------- Event Listeners ----------
 document.addEventListener('click', (e) => {
+  // Mobile Nav Drawer
+  if (e.target.closest('[data-close-nav]')) closeMobileNav();
+
   const viewBtn = e.target.closest('[data-view-target]');
   if (viewBtn) {
     e.preventDefault();
@@ -1134,13 +1303,98 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // TikTok Hero Video Sound Toggle (Unmuting one mutes the rest)
+  // Nav Scroll to collection (ensuring Home view first)
+  const navScroll = e.target.closest('[data-nav-scroll]');
+  if (navScroll) {
+    e.preventDefault();
+    const targetId = navScroll.dataset.navScroll;
+    if (state.view !== 'home' && state.view !== 'offer') setView('home');
+    setTimeout(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 90);
+    return;
+  }
+
+  // Budget Filter links from live header
+  const budgetLink = e.target.closest('[data-budget-max],[data-budget-min]');
+  if (budgetLink) {
+    e.preventDefault();
+    setView('home');
+    setTimeout(() => document.getElementById('sneakersSection')?.scrollIntoView({ behavior: 'smooth' }), 90);
+    showToast(budgetLink.textContent);
+    return;
+  }
+
+  // Policy links
+  const policyLink = e.target.closest('[data-policy-toast]');
+  if (policyLink) {
+    e.preventDefault();
+    showToast(`${policyLink.textContent} — ayostoreegypt.com`);
+    return;
+  }
+
+  // PDP Full Page Controls
+  const pdpVar = e.target.closest('[data-pdp-var]');
+  if (pdpVar) {
+    state.selectedVariants[state.activeProductId] = Number(pdpVar.dataset.pdpVar);
+    renderProductPage();
+    renderCatalogs();
+    return;
+  }
+
+  const pdpStep = e.target.closest('[data-pdp-step]');
+  if (pdpStep) {
+    const prod = getProduct(state.activeProductId);
+    const cur = state.selectedVariants[prod.id] || 0;
+    const len = prod.variants.length;
+    state.selectedVariants[prod.id] = (cur + Number(pdpStep.dataset.pdpStep) + len) % len;
+    renderProductPage();
+    return;
+  }
+
+  const pdpSize = e.target.closest('[data-pdp-size]');
+  if (pdpSize) {
+    state.pdpSize = pdpSize.dataset.pdpSize;
+    renderProductPage();
+    return;
+  }
+
+  const pdpQty = e.target.closest('[data-pdp-qty]');
+  if (pdpQty) {
+    state.pdpQty = Math.max(1, state.pdpQty + Number(pdpQty.dataset.pdpQty));
+    renderProductPage();
+    return;
+  }
+
+  if (e.target.closest('#pdpAddBtn')) {
+    const prod = getProduct(state.activeProductId);
+    addToCart(prod.id, state.selectedVariants[prod.id] || 0, state.pdpSize, state.pdpQty);
+    return;
+  }
+
+  if (e.target.closest('#pdpBuyNowBtn')) {
+    const prod = getProduct(state.activeProductId);
+    addToCart(prod.id, state.selectedVariants[prod.id] || 0, state.pdpSize, state.pdpQty, true);
+    setView('checkout');
+    return;
+  }
+
+  if (e.target.closest('#openSizeGuideFromPdp')) {
+    openSizeGuide();
+    return;
+  }
+
+  const catJump = e.target.closest('[data-pdp-cat-jump]');
+  if (catJump) {
+    setView('home');
+    setTimeout(() => document.getElementById(catJump.dataset.pdpCatJump)?.scrollIntoView({ behavior: 'smooth' }), 100);
+    return;
+  }
+
+  // TikTok Hero Video Sound Toggle
   const muteBtn = e.target.closest('[data-mute-reel]');
   if (muteBtn) {
     const idx = Number(muteBtn.dataset.muteReel);
     const cards = document.querySelectorAll('.reel-card');
-    const targetCard = cards[idx];
-    const targetVid = targetCard?.querySelector('video');
+    const targetVid = cards[idx]?.querySelector('video');
     if (!targetVid) return;
 
     const willUnmute = targetVid.muted;
@@ -1165,7 +1419,6 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // TikTok Reel Like & Next buttons
   const likeBtn = e.target.closest('[data-like-reel]');
   if (likeBtn) {
     likeBtn.classList.toggle('is-liked');
@@ -1174,22 +1427,17 @@ document.addEventListener('click', (e) => {
 
   const nextReelBtn = e.target.closest('[data-next-reel]');
   if (nextReelBtn) {
-    const targetIdx = Number(nextReelBtn.dataset.nextReel);
-    const grid = document.getElementById('tiktokGrid');
-    const targetCard = grid?.querySelector(`[data-reel-idx="${targetIdx}"]`);
+    const targetCard = document.querySelector(`#tiktokGrid [data-reel-idx="${nextReelBtn.dataset.nextReel}"]`);
     targetCard?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     return;
   }
 
-  // Cart Drawer People Also Buy + Add
   const upsellBtn = e.target.closest('[data-upsell-add]');
   if (upsellBtn) {
-    const pid = upsellBtn.dataset.upsellAdd;
-    addToCart(pid, 0);
+    addToCart(upsellBtn.dataset.upsellAdd, 0);
     return;
   }
 
-  // Proceed to Custom Checkout
   if (e.target.closest('[data-go-checkout]')) {
     closeCartDrawer();
     setView('checkout');
@@ -1199,8 +1447,7 @@ document.addEventListener('click', (e) => {
   // Swatch switch
   const sw = e.target.closest('[data-swatch-product]');
   if (sw) {
-    const pid = sw.dataset.swatchProduct;
-    state.selectedVariants[pid] = Number(sw.dataset.swatchIdx);
+    state.selectedVariants[sw.dataset.swatchProduct] = Number(sw.dataset.swatchIdx);
     renderCatalogs();
     return;
   }
@@ -1226,6 +1473,7 @@ document.addEventListener('click', (e) => {
     if (state.wishlist.has(pid)) state.wishlist.delete(pid);
     else state.wishlist.add(pid);
     renderCatalogs();
+    if (state.view === 'product') renderProductPage();
     return;
   }
 
@@ -1243,10 +1491,10 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // Open PDP (excluding inline size drawer)
+  // Clicking Card Image or Title opens the dedicated FULL Product Page!
   const pdpTrigger = e.target.closest('[data-open-pdp]');
   if (pdpTrigger && !e.target.closest('.ayo-size-drawer')) {
-    openPDP(pdpTrigger.dataset.openPdp);
+    openProductPage(pdpTrigger.dataset.openPdp);
     return;
   }
 
@@ -1318,7 +1566,22 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Checkout Location & Governorate Events
+// Header Nav / Drawer / Size Guide / Newsletter Events
+document.getElementById('openMobileDrawerBtn').addEventListener('click', openMobileNav);
+document.getElementById('desktopSizeGuideBtn').addEventListener('click', openSizeGuide);
+document.getElementById('mobileSizeGuideBtn').addEventListener('click', openSizeGuide);
+document.getElementById('sizeGuideCloseBtn').addEventListener('click', closeSizeGuide);
+document.getElementById('sizeGuideModal').addEventListener('click', (e) => {
+  if (e.target.id === 'sizeGuideModal') closeSizeGuide();
+});
+
+document.getElementById('footerNewsletterForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  e.target.reset();
+  showToast(state.lang === 'ar' ? 'تم اشتراكك بنجاح في نشرة AYO!' : 'Subscribed to AYO Store drops!');
+});
+
+// Checkout Location & Governorate
 document.getElementById('detectLocationBtn').addEventListener('click', detectCustomerLocation);
 document.getElementById('chkGov').addEventListener('change', (e) => {
   state.governorate = e.target.value;
@@ -1368,11 +1631,9 @@ document.getElementById('bundleTrackerAction').addEventListener('click', () => {
   else if (metrics.hasBag) document.getElementById('sneakersSection').scrollIntoView({ behavior: 'smooth' });
 });
 
-[document.getElementById('mbnWishlistBtn'), document.getElementById('headerWishBtn')].forEach((btn) => {
-  btn.addEventListener('click', () => {
-    state.onlyWishlistFilter = !state.onlyWishlistFilter;
-    renderCatalogs();
-  });
+document.getElementById('headerWishBtn').addEventListener('click', () => {
+  state.onlyWishlistFilter = !state.onlyWishlistFilter;
+  renderCatalogs();
 });
 
 document.getElementById('langToggleBtn').addEventListener('click', () => {
@@ -1385,10 +1646,6 @@ document.getElementById('copyAdsLinkBtn').addEventListener('click', () => {
   navigator.clipboard?.writeText('https://ayostoreegypt.com/pages/sneakers-bag-offer').catch(() => {});
   showToast('https://ayostoreegypt.com/pages/sneakers-bag-offer');
 });
-document.getElementById('pdpCloseBtn').addEventListener('click', closePDP);
-document.getElementById('pdpModal').addEventListener('click', (e) => {
-  if (e.target.id === 'pdpModal') closePDP();
-});
 
 // 5-day Countdown Ticker
 let remainingSeconds = 4 * 86400 + 23 * 3600 + 59 * 60 + 42;
@@ -1400,9 +1657,16 @@ setInterval(() => {
   document.getElementById('cdSecs').textContent = String(remainingSeconds % 60).padStart(2, '0');
 }, 1000);
 
-// Boot
+// Boot & Hash Router
 applyStaticTranslations();
 renderCartAndBundleState();
-if (window.location.hash.includes('sneakers-bag-offer')) setView('offer');
-else if (window.location.hash.includes('cart')) setView('cart');
-else if (window.location.hash.includes('checkout')) setView('checkout');
+if (window.location.hash.includes('sneakers-bag-offer')) {
+  setView('offer');
+} else if (window.location.hash.includes('/products/')) {
+  const pid = window.location.hash.split('/products/')[1];
+  openProductPage(pid);
+} else if (window.location.hash.includes('cart')) {
+  setView('cart');
+} else if (window.location.hash.includes('checkout')) {
+  setView('checkout');
+}

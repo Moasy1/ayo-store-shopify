@@ -1,0 +1,40 @@
+{% comment %}
+  AYO Store — Live Website Header Navigation & Footer Links Reference Section
+  Matches https://ayostoreegypt.com/ menu structure:
+  Home, Matching, Category (Sneakers, Kids, Bags, Slippers, Wallets, Accessories),
+  New in, Shop by Budget, Best Seller, My size, Track order, WhatsApp
+{% endcomment %}
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="{{ routes.root_url }}" class="site-logo">
+      {%- if section.settings.logo != blank -%}
+        <img src="{{ section.settings.logo | image_url: width: 300 }}" alt="{{ shop.name | escape }}" height="44">
+      {%- else -%}
+        <span>{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+
+    <nav aria-label="Main Navigation">
+      <ul style="display:flex; gap:18px; list-style:none; margin:0; padding:0;">
+        {%- for link in linklists[section.settings.menu].links -%}
+          <li>
+            <a href="{{ link.url }}" style="text-decoration:none; color:#16141a; font-weight:600; font-size:13px;">
+              {{ link.title }}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "AYO Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "AYO Logo" },
+    { "type": "link_list", "id": "menu", "label": "Main Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

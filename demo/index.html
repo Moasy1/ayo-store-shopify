@@ -22,6 +22,9 @@
         <button type="button" class="demo-tab is-active" data-view-target="home" role="tab" aria-selected="true" data-i18n="tabHome">
           Home Page
         </button>
+        <button type="button" class="demo-tab" data-view-target="product" role="tab" aria-selected="false" data-i18n="tabProduct">
+          Product Page
+        </button>
         <button type="button" class="demo-tab" data-view-target="offer" role="tab" aria-selected="false" data-i18n="tabAds">
           Ads Landing Page
         </button>
@@ -40,19 +43,20 @@
     </div>
   </div>
 
-  <!-- Storefront Announcement Bar -->
+  <!-- Live Storefront Announcement Bar (Matches ayostoreegypt.com + 5-day bundle) -->
   <div class="announcement-bar">
-    <span data-i18n="announcement">FOR 5 DAYS ONLY &bull; 1,000 EGP OFF ANY BAG WITH SELECTED SNEAKERS &bull; AUTO-APPLIED IN CART</span>
+    <span id="announcementText" data-i18n="announcement">FOR 5 DAYS ONLY &bull; 1,000 EGP OFF ANY BAG WITH SELECTED SNEAKERS &bull; PAY CASH WHEN YOUR ORDER ARRIVES</span>
   </div>
 
-  <!-- Bespoke AYO Header -->
+  <!-- Bespoke AYO Header with Live Website Navigation -->
   <header class="site-header">
     <div class="site-header__inner">
       <div class="site-header__left">
-        <button type="button" class="icon-btn" id="searchToggleBtn" aria-label="Search">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        <button type="button" class="icon-btn mobile-menu-trigger" id="openMobileDrawerBtn" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
         <button type="button" class="lang-pill" id="langToggleBtn" aria-label="Switch Language">
@@ -66,6 +70,9 @@
       </a>
 
       <div class="site-header__actions">
+        <a href="https://wa.me/201080660169?text=Hi+AYO%2C+I+want+to+track+my+order" target="_blank" rel="noopener" class="hdr-utility-link" data-i18n="hdrTrackOrder">
+          Track order
+        </a>
         <button type="button" class="icon-btn" id="headerWishBtn" aria-label="Wishlist">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
@@ -82,7 +89,71 @@
         </button>
       </div>
     </div>
+
+    <!-- Desktop Primary Navigation (Exact Links from ayostoreegypt.com) -->
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      <div class="desktop-nav__inner">
+        <a href="#/" class="dnav-link" data-view-target="home" data-i18n="navLinkHome">Home</a>
+        <a href="#/pages/sneakers-bag-offer" class="dnav-link is-highlight" data-view-target="offer" data-i18n="navLinkMatching">Matching</a>
+
+        <div class="dnav-dropdown">
+          <button type="button" class="dnav-link dnav-dropbtn" data-i18n="navLinkCategory">Category &#9662;</button>
+          <div class="dnav-menu">
+            <a href="#sneakersSection" data-nav-scroll="sneakersSection" data-i18n="catMenuSneakers">Sneakers</a>
+            <a href="#sneakersSection" data-nav-scroll="sneakersSection" data-i18n="catMenuKids">Kids</a>
+            <a href="#bagsSection" data-nav-scroll="bagsSection" data-i18n="catMenuBags">Bags</a>
+            <a href="#sneakersSection" data-nav-scroll="sneakersSection" data-i18n="catMenuSlippers">Slippers</a>
+            <a href="#bagsSection" data-nav-scroll="bagsSection" data-i18n="catMenuWallets">Wallets</a>
+            <a href="#bagsSection" data-nav-scroll="bagsSection" data-i18n="catMenuAccessories">Accessories</a>
+          </div>
+        </div>
+
+        <a href="#sneakersSection" class="dnav-link" data-nav-scroll="sneakersSection" data-i18n="navLinkNewIn">New in</a>
+
+        <div class="dnav-dropdown">
+          <button type="button" class="dnav-link dnav-dropbtn" data-i18n="navLinkBudget">Shop by Budget &#9662;</button>
+          <div class="dnav-menu">
+            <a href="#bagsSection" data-budget-max="3000" data-i18n="budgetUnder3k">Under 3000 EGP</a>
+            <a href="#sneakersSection" data-budget-min="3000" data-budget-max="5000" data-i18n="budget3to5k">3000 to 5000 EGP</a>
+            <a href="#sneakersSection" data-budget-min="5000" data-budget-max="7000" data-i18n="budget5to7k">5000 to 7000 EGP</a>
+            <a href="#sneakersSection" data-budget-min="7000" data-i18n="budgetAbove7k">Above 7000 EGP</a>
+          </div>
+        </div>
+
+        <a href="#bagsSection" class="dnav-link" data-nav-scroll="bagsSection" data-i18n="navLinkBestSeller">Best Seller</a>
+        <button type="button" class="dnav-link" id="desktopSizeGuideBtn" data-i18n="navLinkMySize">My size</button>
+        <a href="https://wa.me/201080660169" target="_blank" rel="noopener" class="dnav-link" data-i18n="navLinkWhatsapp">WhatsApp</a>
+      </div>
+    </nav>
   </header>
+
+  <!-- Mobile Slide-Out Navigation Drawer (Matches ayostoreegypt.com Menu) -->
+  <aside class="nav-drawer" id="mobileNavDrawer" aria-hidden="true" role="dialog" aria-label="Store Menu">
+    <div class="nav-drawer__backdrop" data-close-nav></div>
+    <div class="nav-drawer__panel">
+      <div class="nav-drawer__head">
+        <img src="./assets/ayo-logo.png" alt="AYO" style="height:34px;" />
+        <button type="button" class="icon-btn" data-close-nav aria-label="Close menu">&times;</button>
+      </div>
+      <div class="nav-drawer__links">
+        <a href="#/" data-view-target="home" data-close-nav data-i18n="navLinkHome">Home</a>
+        <a href="#/pages/sneakers-bag-offer" data-view-target="offer" data-close-nav data-i18n="navLinkMatching">Matching</a>
+        <a href="#sneakersSection" data-nav-scroll="sneakersSection" data-close-nav data-i18n="catMenuSneakers">Sneakers</a>
+        <a href="#bagsSection" data-nav-scroll="bagsSection" data-close-nav data-i18n="catMenuBags">Bags</a>
+        <a href="#sneakersSection" data-nav-scroll="sneakersSection" data-close-nav data-i18n="catMenuKids">Kids</a>
+        <a href="#sneakersSection" data-nav-scroll="sneakersSection" data-close-nav data-i18n="catMenuSlippers">Slippers</a>
+        <a href="#bagsSection" data-nav-scroll="bagsSection" data-close-nav data-i18n="catMenuWallets">Wallets</a>
+        <a href="#bagsSection" data-nav-scroll="bagsSection" data-close-nav data-i18n="catMenuAccessories">Accessories</a>
+        <a href="#sneakersSection" data-nav-scroll="sneakersSection" data-close-nav data-i18n="navLinkNewIn">New in</a>
+        <a href="#bagsSection" data-nav-scroll="bagsSection" data-close-nav data-i18n="navLinkBestSeller">Best Seller</a>
+        <a href="#/products/snk-court-01" data-view-target="product" data-close-nav data-i18n="tabProduct">Product Page</a>
+        <hr style="border:none;border-top:1px solid var(--border);margin:6px 0;" />
+        <button type="button" id="mobileSizeGuideBtn" data-close-nav data-i18n="navLinkMySize">My size</button>
+        <a href="https://wa.me/201080660169?text=Hi+AYO%2C+I+want+to+track+my+order" target="_blank" rel="noopener" data-i18n="hdrTrackOrder">Track order</a>
+        <a href="https://wa.me/201080660169" target="_blank" rel="noopener" data-i18n="navLinkWhatsapp">WhatsApp</a>
+      </div>
+    </div>
+  </aside>
 
   <!-- Sticky Live Bundle Power Bar -->
   <div class="bundle-sticky-bar" id="bundleTracker">
@@ -103,7 +174,6 @@
   <main id="mainApp">
     <!-- ==================== VIEW: HOME & OFFER LANDING ==================== -->
     <div id="storefrontView">
-      <!-- Dedicated Ads URL Header Pill -->
       <div class="ads-route-banner" id="adsRouteBanner" hidden>
         <span>
           <span data-i18n="adsRouteLabel">Direct Ads Campaign Page:</span>
@@ -175,7 +245,7 @@
         </div>
       </section>
 
-      <!-- 3. HERO CAMPAIGN VIDEOS (TikTok Reel Feed on Mobile / 3-Col Grid on Desktop) -->
+      <!-- 3. HERO CAMPAIGN VIDEOS (TikTok Mobile / 3-Col Desktop Grid) -->
       <section class="tiktok-section" id="campaignVideosSection" aria-label="AYO Campaign Reels">
         <div class="collection-header" style="padding-bottom: 10px;">
           <span class="collection-header__step" data-i18n="reelsEyebrow">WATCH IN ACTION</span>
@@ -185,18 +255,8 @@
 
         <div class="tiktok-feed-wrap">
           <div class="tiktok-grid" id="tiktokGrid">
-            <!-- Reel 1 -->
             <article class="reel-card" data-reel-idx="0">
-              <video
-                class="reel-video"
-                src="./assets/videos/campaign-1.mp4"
-                poster="./assets/videos/poster-1.jpg"
-                autoplay
-                loop
-                muted
-                playsinline
-                preload="metadata"
-              ></video>
+              <video class="reel-video" src="./assets/videos/campaign-1.mp4" poster="./assets/videos/poster-1.jpg" autoplay loop muted playsinline preload="metadata"></video>
               <div class="reel-scrim"></div>
               <div class="reel-top">
                 <span class="reel-counter">1 / 3</span>
@@ -221,18 +281,8 @@
               </div>
             </article>
 
-            <!-- Reel 2 -->
             <article class="reel-card" data-reel-idx="1">
-              <video
-                class="reel-video"
-                src="./assets/videos/campaign-2.mp4"
-                poster="./assets/videos/poster-2.jpg"
-                autoplay
-                loop
-                muted
-                playsinline
-                preload="metadata"
-              ></video>
+              <video class="reel-video" src="./assets/videos/campaign-2.mp4" poster="./assets/videos/poster-2.jpg" autoplay loop muted playsinline preload="metadata"></video>
               <div class="reel-scrim"></div>
               <div class="reel-top">
                 <span class="reel-counter">2 / 3</span>
@@ -257,18 +307,8 @@
               </div>
             </article>
 
-            <!-- Reel 3 -->
             <article class="reel-card" data-reel-idx="2">
-              <video
-                class="reel-video"
-                src="./assets/videos/campaign-3.mp4"
-                poster="./assets/videos/poster-3.jpg"
-                autoplay
-                loop
-                muted
-                playsinline
-                preload="metadata"
-              ></video>
+              <video class="reel-video" src="./assets/videos/campaign-3.mp4" poster="./assets/videos/poster-3.jpg" autoplay loop muted playsinline preload="metadata"></video>
               <div class="reel-scrim"></div>
               <div class="reel-top">
                 <span class="reel-counter">3 / 3</span>
@@ -411,6 +451,11 @@
       </section>
     </div>
 
+    <!-- ==================== VIEW: DEDICATED FULL PRODUCT PAGE (PDP) ==================== -->
+    <section class="product-page" id="productPageView" hidden>
+      <div class="product-page__inner" id="productPageContainer"></div>
+    </section>
+
     <!-- ==================== VIEW: FULL PRE-CHECKOUT CART PAGE ==================== -->
     <section class="cart-page" id="cartPageView" hidden>
       <div class="cart-page__inner">
@@ -437,9 +482,7 @@
         </div>
 
         <div class="checkout-grid">
-          <!-- Left: Contact + Location Detection + Shipping + Payment -->
           <form class="checkout-form" id="checkoutForm">
-            <!-- Location Detection Box -->
             <div class="geo-card">
               <div class="geo-card__head">
                 <div>
@@ -519,17 +562,78 @@
             </button>
           </form>
 
-          <!-- Right: Live Checkout Summary -->
           <aside class="checkout-summary-card" id="checkoutSummaryCard"></aside>
         </div>
 
-        <!-- Order Confirmed Screen -->
         <div class="order-confirmed" id="orderConfirmedBox" hidden></div>
       </div>
     </section>
   </main>
 
-  <!-- Mobile Bottom Navigation Bar -->
+  <!-- Live Website Footer (Exact Match to ayostoreegypt.com) -->
+  <footer class="site-footer">
+    <div class="site-footer__trust">
+      <div class="trust-item">
+        <span>&#128181;</span>
+        <span data-i18n="trustCod">Pay on delivery</span>
+      </div>
+      <div class="trust-item">
+        <span>&#8646;</span>
+        <span data-i18n="trustExchange">Easy exchange</span>
+      </div>
+      <div class="trust-item">
+        <span>&#9670;</span>
+        <span data-i18n="trustQuality">Premium Quality</span>
+      </div>
+    </div>
+
+    <div class="site-footer__grid">
+      <div class="footer-brand-col">
+        <img src="./assets/ayo-logo.png" alt="AYO Store" class="footer-logo" />
+        <p class="footer-tagline" data-i18n="footerTagline">Shoes, bags &amp; slippers</p>
+        <a href="https://wa.me/201080660169?text=Hi+AYO%2C+I+need+help" target="_blank" rel="noopener" class="footer-wa-btn">
+          <span>&#128172;</span>
+          <span data-i18n="footerWaCta">Chat on WhatsApp</span>
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h3 data-i18n="footerShopTitle">Shop</h3>
+        <ul>
+          <li><a href="#sneakersSection" data-nav-scroll="sneakersSection" data-i18n="footerNewIn">New in</a></li>
+          <li><a href="#sneakersSection" data-nav-scroll="sneakersSection" data-i18n="footerShoes">Shoes</a></li>
+          <li><a href="#bagsSection" data-nav-scroll="bagsSection" data-i18n="footerBags">Bags</a></li>
+          <li><a href="#sneakersSection" data-nav-scroll="sneakersSection" data-i18n="footerSlippers">Slippers</a></li>
+          <li><a href="#/pages/sneakers-bag-offer" data-view-target="offer" data-i18n="footerOffers">Offers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 data-i18n="footerHelpTitle">Help</h3>
+        <ul>
+          <li><a href="https://wa.me/201080660169?text=Hi+AYO%2C+I+need+help" target="_blank" rel="noopener" data-i18n="footerContact">Contact us</a></li>
+          <li><a href="#/checkout" data-view-target="checkout" data-i18n="footerShipping">Shipping policy</a></li>
+          <li><a href="#/" data-policy-toast="exchange" data-i18n="footerRefund">Refund policy</a></li>
+          <li><a href="#/" data-policy-toast="privacy" data-i18n="footerPrivacy">Privacy policy</a></li>
+          <li><a href="#/" data-policy-toast="about" data-i18n="footerAbout">About us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 data-i18n="footerDropTitle">Get new drops first</h3>
+        <form class="footer-newsletter" id="footerNewsletterForm">
+          <input type="email" required placeholder="Email" data-i18n-ph="footerEmailPh" aria-label="Email" />
+          <button type="submit" data-i18n="footerJoinBtn">Join</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span data-i18n="footerCopyright">&copy; 2026 AYO Store Egypt &bull; All rights reserved</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation Bar (Matches ayostoreegypt.com: Home, Shop, My Size, Product, Bag) -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
     <button type="button" class="mbn-item is-active" data-view-target="home">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -544,11 +648,13 @@
       </svg>
       <span data-i18n="navOffer">OFFER</span>
     </button>
-    <button type="button" class="mbn-item" id="mbnWishlistBtn">
+    <button type="button" class="mbn-item" data-view-target="product">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+        <polyline points="21 15 16 10 5 21"></polyline>
       </svg>
-      <span data-i18n="navWishlist">WISHLIST</span>
+      <span data-i18n="navProduct">PRODUCT</span>
     </button>
     <button type="button" class="mbn-item" data-view-target="checkout">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -564,19 +670,32 @@
         <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
       </svg>
       <span class="mbn-badge" data-cart-count>0</span>
-      <span data-i18n="navCart">CART</span>
+      <span data-i18n="navCart">BAG</span>
     </button>
   </nav>
 
-  <!-- Product Detail Quick View Modal (with Ticket Save Ribbon + Selling Fast + WhatsApp) -->
-  <div class="modal-backdrop" id="pdpModal" aria-hidden="true" role="dialog" aria-label="Product details">
-    <div class="pdp-sheet">
-      <button type="button" class="pdp-close" id="pdpCloseBtn" aria-label="Close product view">&times;</button>
-      <div id="pdpBody"></div>
+  <!-- Size Guide Modal -->
+  <div class="modal-backdrop" id="sizeGuideModal" aria-hidden="true" role="dialog" aria-label="Size guide">
+    <div class="pdp-sheet" style="max-width:460px;">
+      <button type="button" class="pdp-close" id="sizeGuideCloseBtn" aria-label="Close size guide">&times;</button>
+      <h2 style="margin:0 0 10px; font-size:18px;" data-i18n="sizeGuideTitle">EU Footwear Size Guide</h2>
+      <table class="size-guide-table">
+        <thead>
+          <tr><th>EU</th><th>Foot Length (cm)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>36</td><td>23.0 cm</td></tr>
+          <tr><td>37</td><td>23.5 cm</td></tr>
+          <tr><td>38</td><td>24.2 cm</td></tr>
+          <tr><td>39</td><td>24.8 cm</td></tr>
+          <tr><td>40</td><td>25.5 cm</td></tr>
+          <tr><td>41</td><td>26.2 cm</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
-  <!-- Smart Slide-Over Cart Drawer (with Reminder + People Also Buy + Before/After Summary) -->
+  <!-- Smart Slide-Over Cart Drawer -->
   <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" role="dialog" aria-label="Shopping Cart Drawer">
     <div class="cart-drawer__backdrop" data-close-cart></div>
     <div class="cart-drawer__panel">
