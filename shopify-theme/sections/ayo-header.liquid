@@ -1,57 +1,217 @@
 {% comment %}
-  AYO Store — Live Website Header Navigation (Matches https://ayostoreegypt.com/)
+  AYO Store — Responsive Header (Mobile Hamburger + Slide-Out Panel + Desktop Nav)
+  Matches https://ayostoreegypt.com/ with #543a83 brand identity
 {% endcomment %}
 
 {%- assign is_ar = false -%}
 {%- if request.locale.iso_code == 'ar' -%}{%- assign is_ar = true -%}{%- endif -%}
+{%- assign main_menu = linklists[section.settings.menu] -%}
 
-<header class="ayo-site-header" style="position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);border-bottom:1px solid #eae4dc;">
-  <div style="max-width:1320px;margin:0 auto;height:58px;padding:0 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;">
-    <div style="justify-self:start;display:flex;align-items:center;gap:10px;">
-      <a href="{{ routes.search_url }}" aria-label="Search" style="color:#16141a;display:inline-flex;padding:6px;">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+<header class="ayo-site-header">
+  <div class="ayo-header-inner">
+    <div class="ayo-header-left">
+      <button
+        type="button"
+        class="ayo-icon-btn ayo-mobile-only"
+        data-ayo-nav-open
+        aria-label="{% if is_ar %}فتح القائمة{% else %}Open menu{% endif %}"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <a href="{{ routes.search_url }}" class="ayo-icon-btn" aria-label="Search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
       </a>
     </div>
 
-    <a href="{{ routes.root_url }}" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;">
+    <a href="{{ routes.root_url }}" class="ayo-site-logo" aria-label="{{ shop.name | escape }}">
       {%- if section.settings.logo != blank -%}
-        <img src="{{ section.settings.logo | image_url: width: 300 }}" alt="{{ shop.name | escape }}" height="44" style="height:44px;width:auto;object-fit:contain;">
+        <img src="{{ section.settings.logo | image_url: width: 300 }}" alt="{{ shop.name | escape }}" height="44">
       {%- else -%}
-        <img src="{{ 'ayo-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" height="44" style="height:44px;width:auto;object-fit:contain;">
+        <img src="{{ 'ayo-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" height="44">
       {%- endif -%}
     </a>
 
-    <div style="justify-self:end;display:flex;align-items:center;gap:10px;">
-      <a href="https://wa.me/{{ settings.whatsapp_number | default: '201080660169' }}?text=Hi+AYO%2C+I+want+to+track+my+order" target="_blank" rel="noopener" class="ayo-hdr-track" style="font-size:12px;font-weight:600;color:#4e4a57;text-decoration:none;">
+    <div class="ayo-header-right">
+      <a
+        href="https://wa.me/{{ settings.whatsapp_number | default: '201080660169' }}?text=Hi+AYO%2C+I+want+to+track+my+order"
+        target="_blank"
+        rel="noopener"
+        class="ayo-hdr-track ayo-desktop-only"
+      >
         {%- if is_ar -%}تتبّعي طلبك{%- else -%}Track order{%- endif -%}
       </a>
-      <button type="button" data-ayo-cart-open aria-label="Open Cart" style="background:none;border:none;color:#16141a;cursor:pointer;padding:6px;position:relative;display:inline-flex;align-items:center;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-        <span data-ayo-cart-count style="position:absolute;top:1px;inset-inline-end:0;background:#5c3a8e;color:#fff;font-size:9.5px;font-weight:700;min-width:16px;height:16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;">{{ cart.item_count }}</span>
+
+      <button type="button" class="ayo-icon-btn ayo-cart-trigger" data-ayo-cart-open aria-label="Open Cart">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="ayo-cart-count-pill" data-ayo-cart-count>{{ cart.item_count }}</span>
       </button>
     </div>
   </div>
 
-  <nav class="ayo-desktop-nav" aria-label="Main Navigation" style="border-top:1px solid #eae4dc;background:#fff;overflow-x:auto;">
-    <ul style="max-width:1320px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:center;gap:18px;height:40px;list-style:none;white-space:nowrap;">
-      {%- if linklists[section.settings.menu].links.size > 0 -%}
-        {%- for link in linklists[section.settings.menu].links -%}
-          <li>
-            <a href="{{ link.url }}" style="text-decoration:none;color:#16141a;font-weight:600;font-size:12.5px;">{{ link.title }}</a>
+  <!-- Desktop Navigation Bar (Hidden on Mobile, Clean Dropdowns on Desktop) -->
+  <nav class="ayo-desktop-nav" aria-label="Main Navigation">
+    <ul class="ayo-desktop-nav__list">
+      {%- if main_menu != blank and main_menu.links.size > 0 -%}
+        {%- for link in main_menu.links -%}
+          <li class="ayo-nav-item{% if link.links.size > 0 %} has-sub{% endif %}">
+            <a href="{{ link.url }}" class="ayo-nav-link{% if link.active %} is-active{% endif %}">
+              {{ link.title }}
+              {%- if link.links.size > 0 -%}
+                <span aria-hidden="true" style="font-size:10px; margin-inline-start:3px;">&#9662;</span>
+              {%- endif -%}
+            </a>
+            {%- if link.links.size > 0 -%}
+              <ul class="ayo-nav-dropdown">
+                {%- for child in link.links -%}
+                  <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
           </li>
         {%- endfor -%}
       {%- else -%}
-        <li><a href="{{ routes.root_url }}" style="text-decoration:none;color:#16141a;font-weight:600;font-size:12.5px;">{% if is_ar %}الرئيسية{% else %}Home{% endif %}</a></li>
-        <li><a href="/pages/sneakers-bag-offer" style="text-decoration:none;color:#5c3a8e;font-weight:700;font-size:12.5px;">{% if is_ar %}أطقم متناسقة{% else %}Matching{% endif %}</a></li>
-        <li><a href="/collections/shoes" style="text-decoration:none;color:#16141a;font-weight:600;font-size:12.5px;">{% if is_ar %}سنيكرز{% else %}Sneakers{% endif %}</a></li>
-        <li><a href="/collections/bag" style="text-decoration:none;color:#16141a;font-weight:600;font-size:12.5px;">{% if is_ar %}شنط{% else %}Bags{% endif %}</a></li>
-        <li><a href="/collections/new-in-sneakers" style="text-decoration:none;color:#16141a;font-weight:600;font-size:12.5px;">{% if is_ar %}وصل جديد{% else %}New in{% endif %}</a></li>
-        <li><a href="/collections/best-sellers-b" style="text-decoration:none;color:#16141a;font-weight:600;font-size:12.5px;">{% if is_ar %}الأكثر مبيعاً{% else %}Best Seller{% endif %}</a></li>
-        <li><a href="https://wa.me/{{ settings.whatsapp_number | default: '201080660169' }}" target="_blank" rel="noopener" style="text-decoration:none;color:#16141a;font-weight:600;font-size:12.5px;">{% if is_ar %}واتساب{% else %}WhatsApp{% endif %}</a></li>
+        <li class="ayo-nav-item"><a href="{{ routes.root_url }}" class="ayo-nav-link">{% if is_ar %}الرئيسية{% else %}Home{% endif %}</a></li>
+        <li class="ayo-nav-item"><a href="/pages/sneakers-bag-offer" class="ayo-nav-link is-active">{% if is_ar %}أطقم متناسقة{% else %}Matching{% endif %}</a></li>
+        <li class="ayo-nav-item"><a href="/collections/shoes" class="ayo-nav-link">{% if is_ar %}سنيكرز{% else %}Sneakers{% endif %}</a></li>
+        <li class="ayo-nav-item"><a href="/collections/bag" class="ayo-nav-link">{% if is_ar %}شنط{% else %}Bags{% endif %}</a></li>
+        <li class="ayo-nav-item"><a href="/collections/new-in-sneakers" class="ayo-nav-link">{% if is_ar %}وصل جديد{% else %}New in{% endif %}</a></li>
+        <li class="ayo-nav-item"><a href="/collections/best-sellers-b" class="ayo-nav-link">{% if is_ar %}الأكثر مبيعاً{% else %}Best Seller{% endif %}</a></li>
+        <li class="ayo-nav-item"><a href="https://wa.me/{{ settings.whatsapp_number | default: '201080660169' }}" target="_blank" rel="noopener" class="ayo-nav-link">{% if is_ar %}واتساب{% else %}WhatsApp{% endif %}</a></li>
       {%- endif -%}
     </ul>
   </nav>
 </header>
+
+<!-- Mobile Slide-Out Navigation Drawer -->
+<aside class="ayo-mobile-drawer" id="ayoMobileNavDrawer" aria-hidden="true" role="dialog" aria-label="Mobile Navigation">
+  <div class="ayo-mobile-drawer__backdrop" data-ayo-nav-close></div>
+  <div class="ayo-mobile-drawer__panel">
+    <div class="ayo-mobile-drawer__head">
+      <a href="{{ routes.root_url }}" style="display:inline-flex;align-items:center;">
+        {%- if section.settings.logo != blank -%}
+          <img src="{{ section.settings.logo | image_url: width: 220 }}" alt="{{ shop.name | escape }}" height="34" style="height:34px;width:auto;">
+        {%- else -%}
+          <img src="{{ 'ayo-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" height="34" style="height:34px;width:auto;">
+        {%- endif -%}
+      </a>
+      <button type="button" data-ayo-nav-close aria-label="Close menu" style="background:none;border:none;font-size:24px;line-height:1;color:#16141a;cursor:pointer;">&times;</button>
+    </div>
+
+    <nav class="ayo-mobile-drawer__body" aria-label="Mobile Menu Links">
+      {%- if main_menu != blank and main_menu.links.size > 0 -%}
+        {%- for link in main_menu.links -%}
+          {%- if link.links.size > 0 -%}
+            <details class="ayo-mobile-acc">
+              <summary>{{ link.title }} <span aria-hidden="true">&#9662;</span></summary>
+              <div class="ayo-mobile-acc__list">
+                <a href="{{ link.url }}">{{ link.title }}</a>
+                {%- for child in link.links -%}
+                  <a href="{{ child.url }}">{{ child.title }}</a>
+                {%- endfor -%}
+              </div>
+            </details>
+          {%- else -%}
+            <a href="{{ link.url }}" class="ayo-mobile-link">{{ link.title }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        <a href="{{ routes.root_url }}" class="ayo-mobile-link">{% if is_ar %}الرئيسية{% else %}Home{% endif %}</a>
+        <a href="/pages/sneakers-bag-offer" class="ayo-mobile-link is-highlight">{% if is_ar %}عرض السنيكرز والشنطة{% else %}Matching Offer (-1,000 EGP){% endif %}</a>
+        <a href="/collections/shoes" class="ayo-mobile-link">{% if is_ar %}سنيكرز{% else %}Sneakers{% endif %}</a>
+        <a href="/collections/bag" class="ayo-mobile-link">{% if is_ar %}شنط{% else %}Bags{% endif %}</a>
+        <a href="/collections/new-in-sneakers" class="ayo-mobile-link">{% if is_ar %}وصل جديد{% else %}New in{% endif %}</a>
+        <a href="/collections/best-sellers-b" class="ayo-mobile-link">{% if is_ar %}الأكثر مبيعاً{% else %}Best Seller{% endif %}</a>
+      {%- endif -%}
+
+      <div class="ayo-mobile-drawer__footer">
+        <a href="{{ routes.search_url }}" class="ayo-mobile-link">{% if is_ar %}بحث{% else %}Search{% endif %}</a>
+        <a
+          href="https://wa.me/{{ settings.whatsapp_number | default: '201080660169' }}?text=Hi+AYO%2C+I+want+to+track+my+order"
+          target="_blank"
+          rel="noopener"
+          class="ayo-mobile-link"
+        >
+          {%- if is_ar -%}تتبّعي طلبك{%- else -%}Track order{%- endif -%}
+        </a>
+        <a
+          href="https://wa.me/{{ settings.whatsapp_number | default: '201080660169' }}"
+          target="_blank"
+          rel="noopener"
+          class="ayo-card__atc"
+          style="display:block; text-decoration:none; margin-top:10px;"
+        >
+          {%- if is_ar -%}كلمينا واتساب{%- else -%}Chat on WhatsApp{%- endif -%}
+        </a>
+      </div>
+    </nav>
+  </div>
+</aside>
+
+<!-- Fixed Mobile Bottom Navigation Bar -->
+<nav class="ayo-mobile-bottom-nav" aria-label="Mobile Quick Navigation">
+  <a href="{{ routes.root_url }}" class="ayo-mbn-item">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+    <span>{% if is_ar %}الرئيسية{% else %}HOME{% endif %}</span>
+  </a>
+  <a href="/pages/sneakers-bag-offer" class="ayo-mbn-item">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+    <span>{% if is_ar %}العرض{% else %}OFFER{% endif %}</span>
+  </a>
+  <a href="{{ routes.all_products_collection_url }}" class="ayo-mbn-item">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+    <span>{% if is_ar %}تسوقي{% else %}SHOP{% endif %}</span>
+  </a>
+  <a href="https://wa.me/{{ settings.whatsapp_number | default: '201080660169' }}" target="_blank" rel="noopener" class="ayo-mbn-item">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+    <span>{% if is_ar %}واتساب{% else %}HELP{% endif %}</span>
+  </a>
+  <button type="button" class="ayo-mbn-item" data-ayo-cart-open>
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+    <span class="ayo-mbn-badge" data-ayo-cart-count>{{ cart.item_count }}</span>
+    <span>{% if is_ar %}السلة{% else %}BAG{% endif %}</span>
+  </button>
+</nav>
+
+<script>
+  (function () {
+    const drawer = document.getElementById('ayoMobileNavDrawer');
+    if (!drawer) return;
+
+    function openNav() {
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeNav() {
+      if (document.activeElement && drawer.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-ayo-nav-open]')) openNav();
+      else if (e.target.closest('[data-ayo-nav-close]')) closeNav();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.getAttribute('aria-hidden') === 'false') closeNav();
+    });
+  })();
+</script>
 
 {% schema %}
 {

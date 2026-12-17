@@ -37,7 +37,7 @@
     assign bags_col = collections[settings.bags_collection]
   -%}
 
-  <div class="ayo-announcement-bar" style="background:linear-gradient(90deg,#43266d 0%,#5c3a8e 100%);color:#fff;text-align:center;padding:7px 12px;font-size:10.5px;font-weight:700;letter-spacing:0.06em;">
+  <div class="ayo-announcement-bar" style="background:#543a83;color:#fff;text-align:center;padding:7px 12px;font-size:10.5px;font-weight:700;letter-spacing:0.06em;">
     {%- if request.locale.iso_code == 'ar' -%}
       {{ settings.announcement_ar | default: 'لمدة ٥ أيام فقط • خصم ١٬٠٠٠ جنيه على أي شنطة مع سنيكرز مختارة • الدفع عند الاستلام' }}
     {%- else -%}

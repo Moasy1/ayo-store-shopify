@@ -67,7 +67,7 @@
               data-ayo-thumb-id="{{ img.id }}"
               data-ayo-thumb-src="{{ img | image_url: width: 1000 }}"
               aria-label="Image {{ forloop.index }}"
-              style="flex:0 0 66px; height:70px; padding:3px; background:#faf8f5; border-radius:6px; cursor:pointer; border:{% if is_initial %}2px solid #5c3a8e{% else %}1px solid #eae4dc{% endif %};"
+              style="flex:0 0 66px; height:70px; padding:3px; background:#faf8f5; border-radius:6px; cursor:pointer; border:{% if is_initial %}2px solid #543a83{% else %}1px solid #eae4dc{% endif %};"
             >
               <img
                 src="{{ img | image_url: width: 180 }}"
@@ -127,7 +127,7 @@
                       title="{{ value | escape }}"
                       aria-label="{{ value | escape }}"
                       class="ayo-swatch{% if option.selected_value == value %} is-active{% endif %}"
-                      style="width:48px; height:52px; padding:3px; border-radius:5px;{% if option.selected_value == value %} border:2px solid #5c3a8e;{% else %} border:1px solid #eae4dc;{% endif %}"
+                      style="width:48px; height:52px; padding:3px; border-radius:5px;{% if option.selected_value == value %} border:2px solid #543a83;{% else %} border:1px solid #eae4dc;{% endif %}"
                     >
                       <img src="{{ swatch_img | image_url: width: 140 }}" alt="{{ value | escape }}" style="width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply;">
                     </button>
@@ -137,7 +137,7 @@
                       data-ayo-opt-idx="{{ opt_idx }}"
                       data-ayo-opt-val="{{ value | escape }}"
                       class="ayo-size-pill{% if option.selected_value == value %} is-active{% endif %}"
-                      style="min-width:44px; padding:8px 12px;{% if option.selected_value == value %} border-color:#5c3a8e; background:#f5f0fb; color:#5c3a8e;{% endif %}"
+                      style="min-width:44px; padding:8px 12px;{% if option.selected_value == value %} border-color:#543a83; background:#f5f0fb; color:#543a83;{% endif %}"
                     >
                       {{ value }}
                     </button>
@@ -201,7 +201,7 @@
     const imgEl = document.getElementById('ayoMainProductImg');
     const counterEl = document.getElementById('ayoGalleryCounter');
     const thumbs = Array.from(root.querySelectorAll('[data-ayo-thumb-idx]'));
-    let activeGalleryIdx = Math.max(0, thumbs.findIndex((t) => t.style.border.includes('#5c3a8e')));
+    let activeGalleryIdx = Math.max(0, thumbs.findIndex((t) => t.style.border.includes('#543a83')));
 
     function setGalleryIndex(idx) {
       if (!thumbs.length) return;
@@ -211,7 +211,7 @@
         imgEl.src = targetThumb.dataset.ayoThumbSrc;
       }
       thumbs.forEach((t, i) => {
-        t.style.border = i === activeGalleryIdx ? '2px solid #5c3a8e' : '1px solid #eae4dc';
+        t.style.border = i === activeGalleryIdx ? '2px solid #543a83' : '1px solid #eae4dc';
       });
       if (counterEl) {
         counterEl.textContent = `${activeGalleryIdx + 1} / ${thumbs.length}`;
@@ -273,11 +273,11 @@
       root.querySelectorAll(`[data-ayo-opt-idx="${idx}"]`).forEach((b) => {
         const active = b.dataset.ayoOptVal === val;
         if (b.classList.contains('ayo-swatch')) {
-          b.style.border = active ? '2px solid #5c3a8e' : '1px solid #eae4dc';
+          b.style.border = active ? '2px solid #543a83' : '1px solid #eae4dc';
         } else {
-          b.style.borderColor = active ? '#5c3a8e' : '';
+          b.style.borderColor = active ? '#543a83' : '';
           b.style.background = active ? '#f5f0fb' : '';
-          b.style.color = active ? '#5c3a8e' : '';
+          b.style.color = active ? '#543a83' : '';
         }
       });
 
