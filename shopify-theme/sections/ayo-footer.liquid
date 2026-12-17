@@ -6,7 +6,7 @@
 {%- if request.locale.iso_code == 'ar' -%}{%- assign is_ar = true -%}{%- endif -%}
 
 <footer class="site-footer" style="background:#543a83; color:#ffffff; padding:26px 16px 24px; border-top:1px solid #412b68;">
-  <div style="max-width:1320px; margin:0 auto 22px; padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.16); display:flex; flex-wrap:wrap; justify-content:center; gap:14px 36px; font-size:12.5px; font-weight:600; color:#dfba8d;">
+  <div style="max-width:1320px; margin:0 auto 22px; padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.16); display:flex; flex-wrap:wrap; justify-content:center; gap:14px 36px; font-size:15.5px; font-weight:600; color:#dfba8d;">
     <span>&#128181; {% if is_ar %}الدفع عند الاستلام{% else %}Pay on delivery{% endif %}</span>
     <span>&#8646; {% if is_ar %}استبدال سهل{% else %}Easy exchange{% endif %}</span>
     <span>&#9670; {% if is_ar %}جودة عالية{% else %}Premium Quality{% endif %}</span>
@@ -14,43 +14,43 @@
 
   <div style="max-width:1320px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:24px;">
     <div>
-      <strong style="font-size:18px; color:#ffffff;">AYO</strong>
-      <p style="font-size:13px; color:#e9e1f7; margin:8px 0 14px;">
+      <strong style="font-size:22.5px; color:#ffffff;">AYO</strong>
+      <p style="font-size:16.25px; color:#e9e1f7; margin:8px 0 14px;">
         {%- if is_ar -%}أحذية وشنط وسليبر{%- else -%}Shoes, bags &amp; slippers{%- endif -%}
       </p>
-      <a href="https://wa.me/{{ settings.whatsapp_number | default: '201080660169' }}?text=Hi+AYO%2C+I+need+help" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; color:#fff; background:#1f8b4d; padding:9px 14px; border-radius:5px; text-decoration:none; font-size:12.5px; font-weight:700;">
+      <a href="https://wa.me/{{ settings.whatsapp_number | default: '201080660169' }}?text=Hi+AYO%2C+I+need+help" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; color:#fff; background:#1f8b4d; padding:10px 16px; border-radius:5px; text-decoration:none; font-size:15.5px; font-weight:700;">
         &#128172; {% if is_ar %}كلمينا واتساب{% else %}Chat on WhatsApp{% endif %}
       </a>
     </div>
 
     <div>
-      <h4 style="color:#dfba8d; margin:0 0 10px; font-size:13px; text-transform:uppercase;">{% if is_ar %}تسوقي{% else %}Shop{% endif %}</h4>
-      <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:7px;">
-        <li><a href="/collections/new-in-sneakers" style="color:#f3eefb; text-decoration:none; font-size:13px;">{% if is_ar %}وصل جديد{% else %}New in{% endif %}</a></li>
-        <li><a href="/collections/shoes" style="color:#f3eefb; text-decoration:none; font-size:13px;">{% if is_ar %}أحذية{% else %}Shoes{% endif %}</a></li>
-        <li><a href="/collections/bag" style="color:#f3eefb; text-decoration:none; font-size:13px;">{% if is_ar %}شنط{% else %}Bags{% endif %}</a></li>
-        <li><a href="/collections/slippers" style="color:#f3eefb; text-decoration:none; font-size:13px;">{% if is_ar %}سليبر{% else %}Slippers{% endif %}</a></li>
-        <li><a href="/pages/sneakers-bag-offer" style="color:#f3eefb; text-decoration:none; font-size:13px;">{% if is_ar %}عروض{% else %}Offers{% endif %}</a></li>
+      <h4 style="color:#dfba8d; margin:0 0 10px; font-size:16.25px; text-transform:uppercase;">{% if is_ar %}تسوقي{% else %}Shop{% endif %}</h4>
+      <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px;">
+        <li><a href="/collections/new-in-sneakers" style="color:#f3eefb; text-decoration:none; font-size:16.25px;">{% if is_ar %}وصل جديد{% else %}New in{% endif %}</a></li>
+        <li><a href="/collections/shoes" style="color:#f3eefb; text-decoration:none; font-size:16.25px;">{% if is_ar %}أحذية{% else %}Shoes{% endif %}</a></li>
+        <li><a href="/collections/bag" style="color:#f3eefb; text-decoration:none; font-size:16.25px;">{% if is_ar %}شنط{% else %}Bags{% endif %}</a></li>
+        <li><a href="/collections/slippers" style="color:#f3eefb; text-decoration:none; font-size:16.25px;">{% if is_ar %}سليبر{% else %}Slippers{% endif %}</a></li>
+        <li><a href="/pages/sneakers-bag-offer" style="color:#f3eefb; text-decoration:none; font-size:16.25px;">{% if is_ar %}عروض{% else %}Offers{% endif %}</a></li>
       </ul>
     </div>
 
     <div>
-      <h4 style="color:#dfba8d; margin:0 0 10px; font-size:13px; text-transform:uppercase;">{% if is_ar %}المساعدة{% else %}Help{% endif %}</h4>
-      <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:7px;">
-        <li><a href="/pages/contact" style="color:#f3eefb; text-decoration:none; font-size:13px;">{% if is_ar %}كلمينا{% else %}Contact us{% endif %}</a></li>
-        <li><a href="/policies/shipping-policy" style="color:#f3eefb; text-decoration:none; font-size:13px;">{% if is_ar %}سياسة الشحن{% else %}Shipping policy{% endif %}</a></li>
-        <li><a href="/policies/refund-policy" style="color:#f3eefb; text-decoration:none; font-size:13px;">{% if is_ar %}سياسة الاسترجاع{% else %}Refund policy{% endif %}</a></li>
-        <li><a href="/policies/privacy-policy" style="color:#f3eefb; text-decoration:none; font-size:13px;">{% if is_ar %}الخصوصية{% else %}Privacy policy{% endif %}</a></li>
-        <li><a href="/pages/about-us" style="color:#f3eefb; text-decoration:none; font-size:13px;">{% if is_ar %}عن AYO{% else %}About us{% endif %}</a></li>
+      <h4 style="color:#dfba8d; margin:0 0 10px; font-size:16.25px; text-transform:uppercase;">{% if is_ar %}المساعدة{% else %}Help{% endif %}</h4>
+      <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px;">
+        <li><a href="/pages/contact" style="color:#f3eefb; text-decoration:none; font-size:16.25px;">{% if is_ar %}كلمينا{% else %}Contact us{% endif %}</a></li>
+        <li><a href="/policies/shipping-policy" style="color:#f3eefb; text-decoration:none; font-size:16.25px;">{% if is_ar %}سياسة الشحن{% else %}Shipping policy{% endif %}</a></li>
+        <li><a href="/policies/refund-policy" style="color:#f3eefb; text-decoration:none; font-size:16.25px;">{% if is_ar %}سياسة الاسترجاع{% else %}Refund policy{% endif %}</a></li>
+        <li><a href="/policies/privacy-policy" style="color:#f3eefb; text-decoration:none; font-size:16.25px;">{% if is_ar %}الخصوصية{% else %}Privacy policy{% endif %}</a></li>
+        <li><a href="/pages/about-us" style="color:#f3eefb; text-decoration:none; font-size:16.25px;">{% if is_ar %}عن AYO{% else %}About us{% endif %}</a></li>
       </ul>
     </div>
 
     <div>
-      <h4 style="color:#dfba8d; margin:0 0 10px; font-size:13px; text-transform:uppercase;">{% if is_ar %}اعرفي الجديد أول بأول{% else %}Get new drops first{% endif %}</h4>
+      <h4 style="color:#dfba8d; margin:0 0 10px; font-size:16.25px; text-transform:uppercase;">{% if is_ar %}اعرفي الجديد أول بأول{% else %}Get new drops first{% endif %}</h4>
       {% form 'customer' %}
         <div style="display:flex; gap:8px;">
-          <input type="email" name="contact[email]" required placeholder="Email" style="flex:1; min-width:0; padding:10px 12px; border:1px solid rgba(255,255,255,0.28); border-radius:5px; background:rgba(255,255,255,0.12); color:#fff; font-size:13px;">
-          <button type="submit" style="background:#ffffff; color:#543a83; border:none; border-radius:5px; padding:10px 16px; font-size:13px; font-weight:700; cursor:pointer;">
+          <input type="email" name="contact[email]" required placeholder="Email" style="flex:1; min-width:0; padding:11px 12px; border:1px solid rgba(255,255,255,0.28); border-radius:5px; background:rgba(255,255,255,0.12); color:#fff; font-size:16.25px;">
+          <button type="submit" style="background:#ffffff; color:#543a83; border:none; border-radius:5px; padding:11px 18px; font-size:16.25px; font-weight:700; cursor:pointer;">
             {%- if is_ar -%}اشتراك{%- else -%}Join{%- endif -%}
           </button>
         </div>
@@ -58,7 +58,7 @@
     </div>
   </div>
 
-  <div style="text-align:center; margin-top:24px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.16); font-size:12px; color:#e2d9f3;">
+  <div style="text-align:center; margin-top:24px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.16); font-size:15px; color:#e2d9f3;">
     &copy; {{ 'now' | date: '%Y' }} AYO Store Egypt
   </div>
 </footer>
