@@ -921,7 +921,11 @@ html[dir="rtl"] .ayo-step-arrow {
 /* ---------- Responsive Header, Mobile Drawer & Bottom Nav (Shopify Theme) ---------- */
 @media (max-width: 899px) {
   .ayo-body {
-    padding-bottom: 66px;
+    padding-bottom: 68px;
+  }
+
+  .ayo-announcement-bar {
+    font-size: 13px !important;
   }
 }
 
@@ -994,19 +998,19 @@ html[dir="rtl"] .ayo-step-arrow {
 
 .ayo-cart-count-pill {
   position: absolute;
-  top: 1px;
-  inset-inline-end: 0;
+  top: 0;
+  inset-inline-end: -1px;
   background: var(--ayo-purple);
   color: #ffffff;
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 700;
-  min-width: 16px;
-  height: 16px;
+  min-width: 18px;
+  height: 18px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 4px;
+  padding: 0 5px;
 }
 
 .ayo-desktop-only {
@@ -1156,8 +1160,8 @@ html[dir="rtl"] .ayo-step-arrow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 11px 8px;
-  font-size: 14px;
+  padding: 12px 8px;
+  font-size: 17.5px;
   font-weight: 600;
   color: var(--ayo-ink);
   text-decoration: none;
@@ -1180,8 +1184,8 @@ html[dir="rtl"] .ayo-step-arrow {
 }
 
 .ayo-mobile-acc__list a {
-  padding: 8px 10px;
-  font-size: 13px;
+  padding: 9px 10px;
+  font-size: 16.25px;
   color: var(--ayo-ink-muted);
   text-decoration: none;
 }
@@ -1220,7 +1224,7 @@ html[dir="rtl"] .ayo-step-arrow {
   align-items: center;
   justify-content: center;
   gap: 3px;
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--ayo-ink-muted);
   text-decoration: none;
@@ -1235,17 +1239,17 @@ html[dir="rtl"] .ayo-step-arrow {
 
 .ayo-mbn-badge {
   position: absolute;
-  top: 4px;
-  inset-inline-end: 22%;
+  top: 2px;
+  inset-inline-end: 20%;
   background: var(--ayo-purple);
   color: #ffffff;
-  font-size: 9px;
+  font-size: 11.5px;
   font-weight: 700;
-  min-width: 15px;
-  height: 15px;
+  min-width: 17px;
+  height: 17px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 3px;
+  padding: 0 4px;
 }
