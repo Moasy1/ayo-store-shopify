@@ -1,32 +1,56 @@
 {% comment %}
-  AYO Store — Live Website Header Navigation & Footer Links Reference Section
-  Matches https://ayostoreegypt.com/ menu structure:
-  Home, Matching, Category (Sneakers, Kids, Bags, Slippers, Wallets, Accessories),
-  New in, Shop by Budget, Best Seller, My size, Track order, WhatsApp
+  AYO Store — Live Website Header Navigation (Matches https://ayostoreegypt.com/)
 {% endcomment %}
 
-<header class="site-header">
-  <div class="site-header__inner">
-    <a href="{{ routes.root_url }}" class="site-logo">
+{%- assign is_ar = false -%}
+{%- if request.locale.iso_code == 'ar' -%}{%- assign is_ar = true -%}{%- endif -%}
+
+<header class="ayo-site-header" style="position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);border-bottom:1px solid #eae4dc;">
+  <div style="max-width:1320px;margin:0 auto;height:58px;padding:0 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;">
+    <div style="justify-self:start;display:flex;align-items:center;gap:10px;">
+      <a href="{{ routes.search_url }}" aria-label="Search" style="color:#16141a;display:inline-flex;padding:6px;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </a>
+    </div>
+
+    <a href="{{ routes.root_url }}" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;">
       {%- if section.settings.logo != blank -%}
-        <img src="{{ section.settings.logo | image_url: width: 300 }}" alt="{{ shop.name | escape }}" height="44">
+        <img src="{{ section.settings.logo | image_url: width: 300 }}" alt="{{ shop.name | escape }}" height="44" style="height:44px;width:auto;object-fit:contain;">
       {%- else -%}
-        <span>{{ shop.name }}</span>
+        <img src="{{ 'ayo-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" height="44" style="height:44px;width:auto;object-fit:contain;">
       {%- endif -%}
     </a>
 
-    <nav aria-label="Main Navigation">
-      <ul style="display:flex; gap:18px; list-style:none; margin:0; padding:0;">
+    <div style="justify-self:end;display:flex;align-items:center;gap:10px;">
+      <a href="https://wa.me/{{ settings.whatsapp_number | default: '201080660169' }}?text=Hi+AYO%2C+I+want+to+track+my+order" target="_blank" rel="noopener" class="ayo-hdr-track" style="font-size:12px;font-weight:600;color:#4e4a57;text-decoration:none;">
+        {%- if is_ar -%}تتبّعي طلبك{%- else -%}Track order{%- endif -%}
+      </a>
+      <button type="button" data-ayo-cart-open aria-label="Open Cart" style="background:none;border:none;color:#16141a;cursor:pointer;padding:6px;position:relative;display:inline-flex;align-items:center;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span data-ayo-cart-count style="position:absolute;top:1px;inset-inline-end:0;background:#5c3a8e;color:#fff;font-size:9.5px;font-weight:700;min-width:16px;height:16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;">{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="ayo-desktop-nav" aria-label="Main Navigation" style="border-top:1px solid #eae4dc;background:#fff;overflow-x:auto;">
+    <ul style="max-width:1320px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:center;gap:18px;height:40px;list-style:none;white-space:nowrap;">
+      {%- if linklists[section.settings.menu].links.size > 0 -%}
         {%- for link in linklists[section.settings.menu].links -%}
           <li>
-            <a href="{{ link.url }}" style="text-decoration:none; color:#16141a; font-weight:600; font-size:13px;">
-              {{ link.title }}
-            </a>
+            <a href="{{ link.url }}" style="text-decoration:none;color:#16141a;font-weight:600;font-size:12.5px;">{{ link.title }}</a>
           </li>
         {%- endfor -%}
-      </ul>
-    </nav>
-  </div>
+      {%- else -%}
+        <li><a href="{{ routes.root_url }}" style="text-decoration:none;color:#16141a;font-weight:600;font-size:12.5px;">{% if is_ar %}الرئيسية{% else %}Home{% endif %}</a></li>
+        <li><a href="/pages/sneakers-bag-offer" style="text-decoration:none;color:#5c3a8e;font-weight:700;font-size:12.5px;">{% if is_ar %}أطقم متناسقة{% else %}Matching{% endif %}</a></li>
+        <li><a href="/collections/shoes" style="text-decoration:none;color:#16141a;font-weight:600;font-size:12.5px;">{% if is_ar %}سنيكرز{% else %}Sneakers{% endif %}</a></li>
+        <li><a href="/collections/bag" style="text-decoration:none;color:#16141a;font-weight:600;font-size:12.5px;">{% if is_ar %}شنط{% else %}Bags{% endif %}</a></li>
+        <li><a href="/collections/new-in-sneakers" style="text-decoration:none;color:#16141a;font-weight:600;font-size:12.5px;">{% if is_ar %}وصل جديد{% else %}New in{% endif %}</a></li>
+        <li><a href="/collections/best-sellers-b" style="text-decoration:none;color:#16141a;font-weight:600;font-size:12.5px;">{% if is_ar %}الأكثر مبيعاً{% else %}Best Seller{% endif %}</a></li>
+        <li><a href="https://wa.me/{{ settings.whatsapp_number | default: '201080660169' }}" target="_blank" rel="noopener" style="text-decoration:none;color:#16141a;font-weight:600;font-size:12.5px;">{% if is_ar %}واتساب{% else %}WhatsApp{% endif %}</a></li>
+      {%- endif -%}
+    </ul>
+  </nav>
 </header>
 
 {% schema %}

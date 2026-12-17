@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "ayo-main-page",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

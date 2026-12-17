@@ -10,6 +10,16 @@
         "bags_url": "#bags-collection"
       }
     },
+    "hero_videos": {
+      "type": "ayo-hero-tiktok-videos",
+      "blocks": {
+        "reel_1": { "type": "reel", "settings": {} },
+        "reel_2": { "type": "reel", "settings": {} },
+        "reel_3": { "type": "reel", "settings": {} }
+      },
+      "block_order": ["reel_1", "reel_2", "reel_3"],
+      "settings": {}
+    },
     "offer_collections": {
       "type": "ayo-offer-collections",
       "settings": {
@@ -19,6 +29,7 @@
   },
   "order": [
     "offer_hero",
+    "hero_videos",
     "offer_collections"
   ]
 }

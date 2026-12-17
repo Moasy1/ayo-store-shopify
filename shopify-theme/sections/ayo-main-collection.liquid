@@ -1,0 +1,44 @@
+{% comment %}
+  AYO Store — Collection Grid Section (Used by templates/collection.json)
+{% endcomment %}
+
+<section class="ayo-main-collection" style="max-width:1320px; margin:0 auto; padding:20px 12px 48px;">
+  <div style="text-align:center; padding-bottom:16px;">
+    <h1 style="margin:0; font-size:24px; font-weight:600; text-transform:uppercase;">{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}
+      <div style="margin-top:6px; font-size:13px; color:#5a5563;">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+
+  {%- assign offer_role = '' -%}
+  {%- if collection.handle == settings.sneakers_collection -%}
+    {%- assign offer_role = 'sneaker' -%}
+  {%- elsif collection.handle == settings.bags_collection -%}
+    {%- assign offer_role = 'bag' -%}
+  {%- endif -%}
+
+  {% paginate collection.products by 24 %}
+    <div class="ayo-product-grid">
+      {%- for product in collection.products -%}
+        {% render 'ayo-product-card', product: product, offer_role: offer_role %}
+      {%- else -%}
+        <p style="grid-column:1/-1; text-align:center; color:#666; padding:32px;">No products in this collection yet.</p>
+      {%- endfor -%}
+    </div>
+
+    {%- if paginate.pages > 1 -%}
+      <nav aria-label="Pagination" style="display:flex; justify-content:center; gap:12px; padding-top:12px;">
+        {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">&larr; Previous</a>{%- endif -%}
+        <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+        {%- if paginate.next -%}<a href="{{ paginate.next.url }}">Next &rarr;</a>{%- endif -%}
+      </nav>
+    {%- endif -%}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{
+  "name": "AYO Main Collection",
+  "presets": [{ "name": "AYO Main Collection" }]
+}
+{% endschema %}

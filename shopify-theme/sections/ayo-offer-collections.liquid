@@ -3,8 +3,8 @@
   Renders Selected Sneakers + Bags Collections in Pixi 2-col mobile grid with swatch switching.
 {% endcomment %}
 
-{%- assign sneakers_col = section.settings.sneakers_collection -%}
-{%- assign bags_col = section.settings.bags_collection -%}
+{%- assign sneakers_col = section.settings.sneakers_collection | default: collections[settings.sneakers_collection] -%}
+{%- assign bags_col = section.settings.bags_collection | default: collections[settings.bags_collection] -%}
 
 <section
   class="ayo-offer-collections"
@@ -61,16 +61,22 @@
   </div>
 </section>
 
-<script>
-  window.AYO_OFFER_CONFIG = {
-    discountAmountEgp: 1000,
-    sneakersUrl: {{ sneakers_col.url | default: '/collections/sneakers' | json }},
-    bagsUrl: {{ bags_col.url | default: '/collections/bags' | json }},
-    sneakersProductIds: [{% for p in sneakers_col.products %}{{ p.id }}{% unless forloop.last %},{% endunless %}{% endfor %}],
-    bagsProductIds: [{% for p in bags_col.products %}{{ p.id }}{% unless forloop.last %},{% endunless %}{% endfor %}]
-  };
-</script>
-<script src="{{ 'ayo-pixi.js' | asset_url }}" defer></script>
+{%- if sneakers_col != blank or bags_col != blank -%}
+  <script>
+    window.AYO_OFFER_CONFIG = Object.assign({}, window.AYO_OFFER_CONFIG || {}, {
+      discountAmountEgp: {{ settings.bundle_discount_egp | default: 1000 }},
+      {%- if sneakers_col != blank -%}
+        sneakersUrl: {{ sneakers_col.url | json }},
+        sneakersProductIds: [{% for p in sneakers_col.products %}{{ p.id }}{% unless forloop.last %},{% endunless %}{% endfor %}],
+      {%- endif -%}
+      {%- if bags_col != blank -%}
+        bagsUrl: {{ bags_col.url | json }},
+        bagsProductIds: [{% for p in bags_col.products %}{{ p.id }}{% unless forloop.last %},{% endunless %}{% endfor %}],
+      {%- endif -%}
+      _hydrated: true
+    });
+  </script>
+{%- endif -%}
 
 {% schema %}
 {

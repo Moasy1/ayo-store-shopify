@@ -1,6 +1,6 @@
 {% comment %}
   AYO Store — Bespoke Product Page Section (PDP)
-  Features: Gallery + Thumbnail Swatches + Perforated Ticket Save Ribbon + EU Size Boxes + Buy Now + WhatsApp Order
+  Features: Variant Swatch & Size Selection + Perforated Ticket Save Ribbon + Add To Cart + WhatsApp Order
 {% endcomment %}
 
 {%- liquid
@@ -11,13 +11,13 @@
   assign current_variant = product.selected_or_first_available_variant
 -%}
 
-<section class="ayo-main-product" style="max-width:1200px; margin:0 auto; padding:20px 16px 48px;">
+<section class="ayo-main-product" id="ayoMainProduct-{{ section.id }}" style="max-width:1200px; margin:0 auto; padding:20px 16px 48px;">
   <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:32px; align-items:start;">
     <div style="background:#faf8f5; border:1px solid #eae4dc; border-radius:10px; padding:20px; position:relative;">
       {%- if current_variant.compare_at_price > current_variant.price -%}
         {%- assign save_amt = current_variant.compare_at_price | minus: current_variant.price -%}
         {%- assign pct = save_amt | times: 100 | divided_by: current_variant.compare_at_price -%}
-        <span style="position:absolute; top:12px; inset-inline-start:12px; background:#e11d64; color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px;">-{{ pct }}%</span>
+        <span data-ayo-pdp-pct style="position:absolute; top:12px; inset-inline-start:12px; background:#e11d64; color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px;">-{{ pct }}%</span>
       {%- endif -%}
       <img
         id="ayoMainProductImg"
@@ -30,32 +30,110 @@
     <div>
       <h1 style="margin:0 0 6px; font-size:26px; font-weight:700;">{{ product.title }}</h1>
       <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:8px;">
-        <span style="font-size:22px; font-weight:800;">LE {{ current_variant.price | money_without_currency }}</span>
+        <span id="ayoPdpPrice" style="font-size:22px; font-weight:800;">LE {{ current_variant.price | money_without_currency }}</span>
         {%- if current_variant.compare_at_price > current_variant.price -%}
-          <span style="font-size:15px; color:#777; text-decoration:line-through;">LE {{ current_variant.compare_at_price | money_without_currency }}</span>
+          <span id="ayoPdpCompare" style="font-size:15px; color:#777; text-decoration:line-through;">LE {{ current_variant.compare_at_price | money_without_currency }}</span>
         {%- endif -%}
       </div>
 
       {% render 'ayo-save-ribbon', price: current_variant.price, compare_at_price: current_variant.compare_at_price %}
 
-      {% form 'product', product %}
-        <input type="hidden" name="id" value="{{ current_variant.id }}">
-        <button type="submit" class="ayo-card__atc" style="padding:14px; font-size:14px;">
-          {%- if is_ar -%}أضيفي للسلة{%- else -%}Add To Cart{%- endif -%}
-        </button>
-      {% endform %}
+      {%- unless product.has_only_default_variant -%}
+        <div style="margin:14px 0;">
+          {%- for option in product.options_with_values -%}
+            <div style="margin-bottom:12px;">
+              <div style="font-size:13px; font-weight:700; margin-bottom:6px;">{{ option.name }}: <span data-option-label="{{ forloop.index0 }}">{{ option.selected_value }}</span></div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                {%- for value in option.values -%}
+                  <button
+                    type="button"
+                    data-ayo-opt-idx="{{ forloop.parentloop.index0 }}"
+                    data-ayo-opt-val="{{ value | escape }}"
+                    class="ayo-size-pill{% if option.selected_value == value %} is-active{% endif %}"
+                    style="min-width:44px; padding:8px 12px;{% if option.selected_value == value %} border-color:#5c3a8e; background:#f5f0fb; color:#5c3a8e;{% endif %}"
+                  >
+                    {{ value }}
+                  </button>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endunless -%}
 
-      <a
-        href="https://wa.me/201080660169?text={{ 'Hi AYO Store, I would like to order ' | append: product.title | url_encode }}"
-        target="_blank"
-        rel="noopener"
-        style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; padding:12px; border:1.5px solid #25a35a; border-radius:5px; color:#15623a; font-weight:700; text-decoration:none;"
-      >
-        {%- if is_ar -%}اطلبي واتساب{%- else -%}Order on WhatsApp{%- endif -%}
-      </a>
+      <div style="margin-top:14px;">
+        <button
+          type="button"
+          class="ayo-card__atc"
+          id="ayoPdpAtcBtn"
+          data-ayo-atc
+          data-variant-id="{{ current_variant.id }}"
+          style="padding:14px; font-size:14px;"
+          {% unless current_variant.available %}disabled{% endunless %}
+        >
+          {%- if current_variant.available -%}
+            {%- if is_ar -%}أضيفي للسلة{%- else -%}Add To Cart{%- endif -%}
+          {%- else -%}
+            {%- if is_ar -%}غير متوفر{%- else -%}Sold Out{%- endif -%}
+          {%- endif -%}
+        </button>
+
+        <a
+          href="https://wa.me/{{ settings.whatsapp_number | default: '201080660169' }}?text={{ 'Hi AYO Store, I would like to order ' | append: product.title | url_encode }}"
+          target="_blank"
+          rel="noopener"
+          style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; padding:12px; border:1.5px solid #25a35a; border-radius:5px; color:#15623a; font-weight:700; text-decoration:none;"
+        >
+          {%- if is_ar -%}اطلبي واتساب{%- else -%}Order on WhatsApp{%- endif -%}
+        </a>
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  (function () {
+    const variants = {{ product.variants | json }};
+    const root = document.getElementById('ayoMainProduct-{{ section.id }}');
+    if (!root || !variants || !variants.length) return;
+
+    const selected = {{ current_variant.options | json }};
+    const atcBtn = document.getElementById('ayoPdpAtcBtn');
+    const imgEl = document.getElementById('ayoMainProductImg');
+    const priceEl = document.getElementById('ayoPdpPrice');
+
+    root.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-ayo-opt-idx]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.ayoOptIdx);
+      const val = btn.dataset.ayoOptVal;
+      selected[idx] = val;
+
+      root.querySelectorAll(`[data-ayo-opt-idx="${idx}"]`).forEach((b) => {
+        const active = b.dataset.ayoOptVal === val;
+        b.style.borderColor = active ? '#5c3a8e' : '';
+        b.style.background = active ? '#f5f0fb' : '';
+        b.style.color = active ? '#5c3a8e' : '';
+      });
+      const lbl = root.querySelector(`[data-option-label="${idx}"]`);
+      if (lbl) lbl.textContent = val;
+
+      const match = variants.find((v) => v.options.every((opt, i) => opt === selected[i]));
+      if (match) {
+        if (atcBtn) {
+          atcBtn.dataset.variantId = match.id;
+          atcBtn.disabled = !match.available;
+        }
+        if (priceEl) {
+          priceEl.textContent = `LE ${(match.price / 100).toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+        }
+        if (imgEl && match.featured_image && match.featured_image.src) {
+          imgEl.src = match.featured_image.src;
+        }
+      }
+    });
+  })();
+</script>
 
 {% schema %}
 {

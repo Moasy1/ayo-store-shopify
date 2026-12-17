@@ -1,6 +1,15 @@
-# AYO Store — Shopify Implementation & Automatic Discount Guide
+# AYO Store — Shopify Upload & Automatic Discount Guide
 
-## 1. Files Included in `shopify-theme/`
+## 0. How to Upload the Theme ZIP to Shopify Admin (3 Steps)
+A complete, validated Shopify OS 2.0 package is ready at `AYO-Store-Theme.zip`:
+1. In **Shopify Admin**, go to **Online Store → Themes**.
+2. Click **Add theme → Upload zip file**.
+3. Select **`c:\Users\hmanm\Downloads\AYO Store\AYO-Store-Theme.zip`** and click **Upload file**.
+4. Click **Customize** → **Theme settings (gear icon) → Bundle Offer Settings** and select your **Selected Sneakers Collection** and **Bags Collection**.
+
+> *(Note: Shopify's GitHub integration requires `layout/`, `config/`, `sections/`, and `templates/` at the repository root—uploading `AYO-Store-Theme.zip` directly bypasses that restriction cleanly.)*
+
+## 1. Complete Shopify OS 2.0 Structure Included
 - `assets/ayo-pixi.css` — Pixi-inspired typography, product cards, framed thumbnail swatches, mobile 2-column grid, offer hero banner, and cart reminder/summary styles.
 - `assets/ayo-pixi.js` — Swatch switcher, Shopify `/cart/add.js` integration, smart cart reminder (`You’re one bag away from saving 1,000 EGP!`), and pre-checkout before/after discount breakdown.
 - `snippets/ayo-product-card.liquid` — Reusable Pixi-style product card with wishlist icon, full-width flush `Add To Cart` button, centered title/price, and variant image swatches.

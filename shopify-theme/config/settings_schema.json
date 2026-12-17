@@ -1,0 +1,59 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "AYO Store Bespoke",
+    "theme_version": "1.0.0",
+    "theme_author": "AYO Store",
+    "theme_documentation_url": "https://ayostoreegypt.com",
+    "theme_support_url": "https://ayostoreegypt.com"
+  },
+  {
+    "name": "Bundle Offer Settings",
+    "settings": [
+      {
+        "type": "collection",
+        "id": "sneakers_collection",
+        "label": "Selected Sneakers Collection"
+      },
+      {
+        "type": "collection",
+        "id": "bags_collection",
+        "label": "Bags Collection"
+      },
+      {
+        "type": "number",
+        "id": "bundle_discount_egp",
+        "label": "Automatic Bundle Discount (EGP)",
+        "default": 1000
+      },
+      {
+        "type": "text",
+        "id": "announcement_en",
+        "label": "Announcement Bar (English)",
+        "default": "FOR 5 DAYS ONLY • 1,000 EGP OFF ANY BAG WITH SELECTED SNEAKERS • PAY CASH WHEN YOUR ORDER ARRIVES"
+      },
+      {
+        "type": "text",
+        "id": "announcement_ar",
+        "label": "Announcement Bar (Arabic)",
+        "default": "لمدة ٥ أيام فقط • خصم ١٬٠٠٠ جنيه على أي شنطة مع سنيكرز مختارة • الدفع عند الاستلام"
+      }
+    ]
+  },
+  {
+    "name": "Brand & Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon Image"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp Number (International Format)",
+        "default": "201080660169"
+      }
+    ]
+  }
+]

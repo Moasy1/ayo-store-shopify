@@ -1,0 +1,18 @@
+{
+  "general": {
+    "add_to_cart": "Add To Cart",
+    "choose_size": "Choose Size & Add",
+    "sold_out": "Sold Out",
+    "your_bag": "Your Bag",
+    "checkout": "Proceed to Checkout"
+  },
+  "offer": {
+    "urgency": "For 5 days only",
+    "headline": "BAGS STARTING FROM 200 EGP",
+    "subheading": "Get 1,000 EGP OFF any bag with selected sneakers",
+    "need_bag": "You’re one bag away from saving 1,000 EGP!",
+    "choose_bag": "Choose Your Bag",
+    "need_sneaker": "You’re one pair of sneakers away from saving 1,000 EGP!",
+    "choose_sneakers": "Choose Your Sneakers"
+  }
+}

@@ -1,0 +1,26 @@
+<section style="max-width:1320px; margin:0 auto; padding:24px 12px 48px;">
+  <h1 style="text-align:center; font-size:22px; margin:0 0 16px;">Search</h1>
+  <form action="{{ routes.search_url }}" method="get" style="max-width:460px; margin:0 auto 24px; display:flex; gap:8px;">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search sneakers, bags..." style="flex:1; padding:10px 12px; border:1px solid #ddd; border-radius:5px;">
+    <button type="submit" class="ayo-card__atc" style="width:auto; padding:10px 18px;">Search</button>
+  </form>
+
+  {%- if search.performed -%}
+    <div class="ayo-product-grid">
+      {%- for item in search.results -%}
+        {%- if item.object_type == 'product' -%}
+          {% render 'ayo-product-card', product: item %}
+        {%- endif -%}
+      {%- else -%}
+        <p style="grid-column:1/-1; text-align:center; color:#666;">No results found for "{{ search.terms | escape }}".</p>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "AYO Main Search",
+  "presets": [{ "name": "AYO Main Search" }]
+}
+{% endschema %}

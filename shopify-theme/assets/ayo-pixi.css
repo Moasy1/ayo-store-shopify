@@ -879,3 +879,41 @@ html[dir="rtl"] .ayo-step-arrow {
   25% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
   100% { opacity: 0; transform: translate(-50%, -110%) scale(1.35); }
 }
+
+/* ---------- Slide-Over Cart Drawer Core Layout (Shopify Theme) ---------- */
+.ayo-cart-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: none;
+}
+
+.ayo-cart-drawer[aria-hidden="false"] {
+  display: block;
+}
+
+.ayo-cart-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.ayo-cart-drawer__panel {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  width: min(100%, 420px);
+  height: 100%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.14);
+}
+
+.ayo-cart-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ayo-border);
+}

@@ -1,0 +1,98 @@
+{% comment %}
+  AYO Store — Full Pre-Checkout Cart Page Section (Used by templates/cart.json)
+{% endcomment %}
+
+{%- assign is_ar = false -%}
+{%- if request.locale.iso_code == 'ar' -%}{%- assign is_ar = true -%}{%- endif -%}
+
+<section class="ayo-main-cart" style="max-width:1100px; margin:0 auto; padding:24px 14px 54px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+    <h1 style="margin:0; font-size:22px; font-weight:700;">
+      {%- if is_ar -%}سلة التسوق{%- else -%}YOUR SHOPPING BAG{%- endif -%} ({{ cart.item_count }})
+    </h1>
+    <a href="{{ routes.all_products_collection_url }}" style="font-size:13px; color:#16141a;">
+      {%- if is_ar -%}العودة للتسوق{%- else -%}&larr; Continue Shopping{%- endif -%}
+    </a>
+  </div>
+
+  {%- if cart.item_count == 0 -%}
+    <div style="text-align:center; padding:48px 16px; border:1px solid #eae4dc; border-radius:8px; background:#faf8f5;">
+      <p style="margin:0 0 14px; font-size:14px; color:#5a5563;">
+        {%- if is_ar -%}السلة فارغة حالياً.{%- else -%}Your bag is currently empty.{%- endif -%}
+      </p>
+      <a href="{{ routes.root_url }}" class="ayo-card__atc" style="display:inline-block; max-width:240px; text-decoration:none;">
+        {%- if is_ar -%}تسوقي الآن{%- else -%}Shop the Offer{%- endif -%}
+      </a>
+    </div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap:24px; align-items:start;">
+        <div>
+          {%- for item in cart.items -%}
+            <div style="display:flex; gap:14px; padding:14px 0; border-bottom:1px solid #eae4dc;">
+              {%- if item.image -%}
+                <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" style="width:76px; height:82px; object-fit:contain; background:#faf8f5; border:1px solid #eae4dc; border-radius:6px;">
+              {%- endif -%}
+              <div style="flex:1;">
+                <a href="{{ item.url }}" style="font-size:14px; font-weight:600; color:#16141a; text-decoration:none;">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <div style="font-size:12px; color:#787380; margin:3px 0;">{{ item.variant.title }}</div>
+                {%- endunless -%}
+                <div style="font-size:14px; font-weight:700; margin-top:4px;">
+                  {%- if item.original_line_price > item.final_line_price -%}
+                    <span style="text-decoration:line-through; color:#888; font-weight:500;">LE {{ item.original_line_price | money_without_currency }}</span>
+                    <span style="color:#15623a;">LE {{ item.final_line_price | money_without_currency }}</span>
+                  {%- else -%}
+                    LE {{ item.final_line_price | money_without_currency }}
+                  {%- endif -%}
+                </div>
+                <div style="margin-top:8px; display:flex; align-items:center; gap:10px;">
+                  <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity" style="width:58px; padding:5px; border:1px solid #ddd; border-radius:4px;">
+                  <a href="{{ item.url_to_remove }}" style="font-size:11.5px; color:#787380;">{% if is_ar %}حذف{% else %}Remove{% endif %}</a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+          <div style="margin-top:12px;">
+            <button type="submit" name="update" style="background:#faf8f5; border:1px solid #eae4dc; padding:8px 14px; border-radius:4px; font-size:12px; font-weight:600; cursor:pointer;">
+              {%- if is_ar -%}تحديث السلة{%- else -%}Update Cart{%- endif -%}
+            </button>
+          </div>
+        </div>
+
+        <div style="border:1px solid #eae4dc; border-radius:8px; padding:18px; background:#faf8f5;">
+          <div class="ayo-cart-summary">
+            <div class="ayo-cart-row">
+              <span>{% if is_ar %}الإجمالي قبل الخصم{% else %}Subtotal (Before Discount){% endif %}</span>
+              <span>LE {{ cart.original_total_price | money_without_currency }}</span>
+            </div>
+            {%- if cart.total_discount > 0 -%}
+              <div class="ayo-cart-row ayo-cart-row--discount">
+                <span>{% if is_ar %}خصم العرض التلقائي{% else %}Automatic Bundle Discount{% endif %}</span>
+                <span>-LE {{ cart.total_discount | money_without_currency }}</span>
+              </div>
+            {%- endif -%}
+            <div class="ayo-cart-row ayo-cart-row--total">
+              <span>{% if is_ar %}الإجمالي بعد الخصم{% else %}Total (After Discount){% endif %}</span>
+              <span>LE {{ cart.total_price | money_without_currency }}</span>
+            </div>
+            <p class="ayo-cart-rule-note">
+              {%- if is_ar -%}مرة واحدة لكل أوردر • بدون كود • لا يجمع مع خصومات أخرى{%- else -%}Once per order • No code needed • Cannot combine with other discounts{%- endif -%}
+            </p>
+          </div>
+
+          <button type="submit" name="checkout" class="ayo-card__atc" style="margin-top:14px; padding:14px; font-size:14px;">
+            {%- if is_ar -%}إتمام الطلب{%- else -%}Proceed to Checkout{%- endif -%}
+          </button>
+        </div>
+      </div>
+    </form>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "AYO Main Cart",
+  "presets": [{ "name": "AYO Main Cart" }]
+}
+{% endschema %}

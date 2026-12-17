@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "offer_hero": {
+      "type": "ayo-offer-hero",
+      "settings": {
+        "heading": "BAGS STARTING FROM 200 EGP",
+        "subheading": "Get <strong>1,000 EGP OFF</strong> any bag with selected sneakers",
+        "urgency_text": "For 5 days only",
+        "sneakers_url": "#sneakers-collection",
+        "bags_url": "#bags-collection"
+      }
+    },
+    "hero_videos": {
+      "type": "ayo-hero-tiktok-videos",
+      "blocks": {
+        "reel_1": { "type": "reel", "settings": {} },
+        "reel_2": { "type": "reel", "settings": {} },
+        "reel_3": { "type": "reel", "settings": {} }
+      },
+      "block_order": ["reel_1", "reel_2", "reel_3"],
+      "settings": {}
+    },
+    "offer_collections": {
+      "type": "ayo-offer-collections",
+      "settings": {
+        "products_limit": 8
+      }
+    },
+    "brands_marquee": {
+      "type": "ayo-brands-marquee",
+      "blocks": {
+        "b1": { "type": "brand", "settings": { "brand_name": "ADIDAS" } },
+        "b2": { "type": "brand", "settings": { "brand_name": "NIKE" } },
+        "b3": { "type": "brand", "settings": { "brand_name": "NEW BALANCE" } },
+        "b4": { "type": "brand", "settings": { "brand_name": "ONITSUKA TIGER" } },
+        "b5": { "type": "brand", "settings": { "brand_name": "COACH" } },
+        "b6": { "type": "brand", "settings": { "brand_name": "ALDO" } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4", "b5", "b6"],
+      "settings": {
+        "heading": "FEATURED BRANDS AT AYO"
+      }
+    }
+  },
+  "order": [
+    "offer_hero",
+    "hero_videos",
+    "offer_collections",
+    "brands_marquee"
+  ]
+}

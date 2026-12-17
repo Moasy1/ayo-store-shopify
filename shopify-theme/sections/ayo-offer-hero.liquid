@@ -1,13 +1,6 @@
 {% comment %}
   AYO Store — Home Top & Ads Landing Page Offer Hero Section
-  Matches Client Brief:
-  1. Main Banner: Sneakers + Bag photo + exact offer copy
-  2. Two buttons directly below banner:
-     - Step 01 — Pick Your Sneakers -> Sneakers Collection
-     - Step 02 — Pick Your Bag -> Bags Collection
 {% endcomment %}
-
-{{ 'ayo-pixi.css' | asset_url | stylesheet_tag }}
 
 <section class="ayo-offer-hero" id="ayo-offer-hero-{{ section.id }}">
   <div class="ayo-offer-banner">
@@ -24,7 +17,14 @@
           fetchpriority="high"
         >
       {%- else -%}
-        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        <img
+          src="{{ 'hero-offer-banner.jpg' | asset_url }}"
+          width="1600"
+          height="1000"
+          alt="{{ section.settings.heading | escape }}"
+          loading="eager"
+          fetchpriority="high"
+        >
       {%- endif -%}
     </div>
 

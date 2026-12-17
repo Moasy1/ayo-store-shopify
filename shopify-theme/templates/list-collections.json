@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "ayo-list-collections",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

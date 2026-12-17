@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "ayo-main-cart",
+      "settings": {}
+    },
+    "geo_delivery": {
+      "type": "ayo-custom-checkout",
+      "settings": {}
+    }
+  },
+  "order": ["main", "geo_delivery"]
+}

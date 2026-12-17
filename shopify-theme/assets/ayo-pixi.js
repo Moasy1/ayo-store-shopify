@@ -257,6 +257,11 @@
   }
 
   document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-ayo-cart-open]')) {
+      refreshCartUI().then(openCartDrawer).catch(openCartDrawer);
+      return;
+    }
+
     if (e.target.closest('[data-ayo-cart-close]')) {
       const drawer = document.getElementById('ayo-cart-drawer');
       if (drawer) {
