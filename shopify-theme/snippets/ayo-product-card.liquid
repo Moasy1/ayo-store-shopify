@@ -54,7 +54,7 @@
 
     <a href="{{ product.url }}" class="ayo-card__link" aria-label="{{ product.title | escape }}">
       <img
-        src="{{ current_variant.featured_image | default: product.featured_image | image_url: width: 540 }}"
+        src="{{ product.images.first | default: product.featured_image | default: current_variant.featured_image | image_url: width: 540 }}"
         alt="{{ product.title | escape }}"
         width="540"
         height="551"

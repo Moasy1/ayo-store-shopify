@@ -10,7 +10,7 @@
     assign is_ar = true
   endif
   assign current_variant = product.selected_or_first_available_variant
-  assign initial_img = current_variant.featured_image | default: product.featured_image
+  assign initial_img = product.images.first | default: product.featured_image | default: current_variant.featured_image
   assign total_imgs = product.images.size
 -%}
 
@@ -27,7 +27,7 @@
         {%- endif -%}
 
         {%- if total_imgs > 1 -%}
-          <span id="ayoGalleryCounter" style="position:absolute; top:12px; inset-inline-end:12px; background:rgba(22,20,26,0.75); color:#fff; font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px; z-index:3;">
+          <span id="ayoGalleryCounter" style="position:absolute; top:12px; inset-inline-end:12px; background:rgba(84,58,131,0.88); color:#fff; font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px; z-index:3;">
             1 / {{ total_imgs }}
           </span>
           <button
@@ -55,19 +55,13 @@
       {%- if total_imgs > 1 -%}
         <div id="ayoGalleryThumbs" style="display:flex; gap:8px; overflow-x:auto; padding:2px 0 6px;">
           {%- for img in product.images -%}
-            {%- assign is_initial = false -%}
-            {%- if img.id == initial_img.id -%}
-              {%- assign is_initial = true -%}
-            {%- elsif initial_img == blank and forloop.first -%}
-              {%- assign is_initial = true -%}
-            {%- endif -%}
             <button
               type="button"
               data-ayo-thumb-idx="{{ forloop.index0 }}"
               data-ayo-thumb-id="{{ img.id }}"
               data-ayo-thumb-src="{{ img | image_url: width: 1000 }}"
               aria-label="Image {{ forloop.index }}"
-              style="flex:0 0 66px; height:70px; padding:3px; background:#faf8f5; border-radius:6px; cursor:pointer; border:{% if is_initial %}2px solid #543a83{% else %}1px solid #eae4dc{% endif %};"
+              style="flex:0 0 66px; height:70px; padding:3px; background:#faf8f5; border-radius:6px; cursor:pointer; border:{% if forloop.first %}2px solid #543a83{% else %}1px solid #eae4dc{% endif %};"
             >
               <img
                 src="{{ img | image_url: width: 180 }}"
