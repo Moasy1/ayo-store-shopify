@@ -84,16 +84,16 @@
       return;
     }
 
-    await addVariantToCart(Number(atcBtn.dataset.variantId));
+    await addVariantToCart(Number(atcBtn.dataset.variantId), Number(atcBtn.dataset.quantity || 1));
   });
 
-  async function addVariantToCart(variantId) {
+  async function addVariantToCart(variantId, quantity = 1) {
     if (!variantId) return;
     try {
       await fetch('/cart/add.js', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: variantId, quantity: 1 })
+        body: JSON.stringify({ id: variantId, quantity })
       });
       await refreshCartUI();
       openCartDrawer();

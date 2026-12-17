@@ -1,6 +1,7 @@
 {% comment %}
   AYO Store — Bespoke Product Page Section (PDP)
-  Features: Variant Swatch & Size Selection + Perforated Ticket Save Ribbon + Add To Cart + WhatsApp Order
+  Features: Full Product Gallery (all product.images + thumbnails + swipe + < >),
+  Color Thumbnail Swatches, Size Pills, Perforated Ticket Save Ribbon, Quantity, Add To Cart, WhatsApp Order
 {% endcomment %}
 
 {%- liquid
@@ -9,24 +10,78 @@
     assign is_ar = true
   endif
   assign current_variant = product.selected_or_first_available_variant
+  assign initial_img = current_variant.featured_image | default: product.featured_image
+  assign total_imgs = product.images.size
 -%}
 
 <section class="ayo-main-product" id="ayoMainProduct-{{ section.id }}" style="max-width:1200px; margin:0 auto; padding:20px 16px 48px;">
   <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:32px; align-items:start;">
-    <div style="background:#faf8f5; border:1px solid #eae4dc; border-radius:10px; padding:20px; position:relative;">
-      {%- if current_variant.compare_at_price > current_variant.price -%}
-        {%- assign save_amt = current_variant.compare_at_price | minus: current_variant.price -%}
-        {%- assign pct = save_amt | times: 100 | divided_by: current_variant.compare_at_price -%}
-        <span data-ayo-pdp-pct style="position:absolute; top:12px; inset-inline-start:12px; background:#e11d64; color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px;">-{{ pct }}%</span>
+
+    <!-- Left Column: Full Product Image Gallery -->
+    <div style="display:flex; flex-direction:column; gap:10px; min-width:0;">
+      <div id="ayoGalleryStage" style="background:#faf8f5; border:1px solid #eae4dc; border-radius:10px; padding:18px; position:relative; overflow:hidden; touch-action:pan-y;">
+        {%- if current_variant.compare_at_price > current_variant.price -%}
+          {%- assign save_amt = current_variant.compare_at_price | minus: current_variant.price -%}
+          {%- assign pct = save_amt | times: 100 | divided_by: current_variant.compare_at_price -%}
+          <span data-ayo-pdp-pct style="position:absolute; top:12px; inset-inline-start:12px; background:#e11d64; color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; z-index:3;">-{{ pct }}%</span>
+        {%- endif -%}
+
+        {%- if total_imgs > 1 -%}
+          <span id="ayoGalleryCounter" style="position:absolute; top:12px; inset-inline-end:12px; background:rgba(22,20,26,0.75); color:#fff; font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px; z-index:3;">
+            1 / {{ total_imgs }}
+          </span>
+          <button
+            type="button"
+            data-ayo-gallery-step="-1"
+            aria-label="Previous image"
+            style="position:absolute; top:50%; inset-inline-start:10px; transform:translateY(-50%); width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,0.92); border:1px solid #eae4dc; cursor:pointer; font-size:18px; z-index:3; display:inline-flex; align-items:center; justify-content:center;"
+          >&lsaquo;</button>
+          <button
+            type="button"
+            data-ayo-gallery-step="1"
+            aria-label="Next image"
+            style="position:absolute; top:50%; inset-inline-end:10px; transform:translateY(-50%); width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,0.92); border:1px solid #eae4dc; cursor:pointer; font-size:18px; z-index:3; display:inline-flex; align-items:center; justify-content:center;"
+          >&rsaquo;</button>
+        {%- endif -%}
+
+        <img
+          id="ayoMainProductImg"
+          src="{{ initial_img | image_url: width: 1000 }}"
+          alt="{{ product.title | escape }}"
+          style="width:100%; aspect-ratio:1/1; object-fit:contain; mix-blend-mode:multiply; display:block;"
+        >
+      </div>
+
+      {%- if total_imgs > 1 -%}
+        <div id="ayoGalleryThumbs" style="display:flex; gap:8px; overflow-x:auto; padding:2px 0 6px;">
+          {%- for img in product.images -%}
+            {%- assign is_initial = false -%}
+            {%- if img.id == initial_img.id -%}
+              {%- assign is_initial = true -%}
+            {%- elsif initial_img == blank and forloop.first -%}
+              {%- assign is_initial = true -%}
+            {%- endif -%}
+            <button
+              type="button"
+              data-ayo-thumb-idx="{{ forloop.index0 }}"
+              data-ayo-thumb-id="{{ img.id }}"
+              data-ayo-thumb-src="{{ img | image_url: width: 1000 }}"
+              aria-label="Image {{ forloop.index }}"
+              style="flex:0 0 66px; height:70px; padding:3px; background:#faf8f5; border-radius:6px; cursor:pointer; border:{% if is_initial %}2px solid #5c3a8e{% else %}1px solid #eae4dc{% endif %};"
+            >
+              <img
+                src="{{ img | image_url: width: 180 }}"
+                alt="{{ img.alt | default: product.title | escape }}"
+                loading="lazy"
+                style="width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply;"
+              >
+            </button>
+          {%- endfor -%}
+        </div>
       {%- endif -%}
-      <img
-        id="ayoMainProductImg"
-        src="{{ current_variant.featured_image | default: product.featured_image | image_url: width: 900 }}"
-        alt="{{ product.title | escape }}"
-        style="width:100%; aspect-ratio:1/1; object-fit:contain; mix-blend-mode:multiply;"
-      >
     </div>
 
+    <!-- Right Column: Product Info, Save Ribbon, Swatches, Sizes & CTAs -->
     <div>
       <h1 style="margin:0 0 6px; font-size:26px; font-weight:700;">{{ product.title }}</h1>
       <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:8px;">
@@ -41,19 +96,52 @@
       {%- unless product.has_only_default_variant -%}
         <div style="margin:14px 0;">
           {%- for option in product.options_with_values -%}
-            <div style="margin-bottom:12px;">
-              <div style="font-size:13px; font-weight:700; margin-bottom:6px;">{{ option.name }}: <span data-option-label="{{ forloop.index0 }}">{{ option.selected_value }}</span></div>
+            {%- assign opt_down = option.name | downcase -%}
+            {%- assign opt_idx = forloop.index0 -%}
+            {%- assign is_color_opt = false -%}
+            {%- if opt_down contains 'color' or opt_down contains 'colour' or opt_down contains 'لون' -%}
+              {%- assign is_color_opt = true -%}
+            {%- endif -%}
+
+            <div style="margin-bottom:14px;">
+              <div style="font-size:13px; font-weight:700; margin-bottom:7px;">
+                {{ option.name }}: <span data-option-label="{{ opt_idx }}">{{ option.selected_value }}</span>
+              </div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
                 {%- for value in option.values -%}
-                  <button
-                    type="button"
-                    data-ayo-opt-idx="{{ forloop.parentloop.index0 }}"
-                    data-ayo-opt-val="{{ value | escape }}"
-                    class="ayo-size-pill{% if option.selected_value == value %} is-active{% endif %}"
-                    style="min-width:44px; padding:8px 12px;{% if option.selected_value == value %} border-color:#5c3a8e; background:#f5f0fb; color:#5c3a8e;{% endif %}"
-                  >
-                    {{ value }}
-                  </button>
+                  {%- assign swatch_img = nil -%}
+                  {%- if is_color_opt -%}
+                    {%- for v in product.variants -%}
+                      {%- if v.options[opt_idx] == value and v.featured_image != blank -%}
+                        {%- assign swatch_img = v.featured_image -%}
+                        {%- break -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+
+                  {%- if is_color_opt and swatch_img != blank -%}
+                    <button
+                      type="button"
+                      data-ayo-opt-idx="{{ opt_idx }}"
+                      data-ayo-opt-val="{{ value | escape }}"
+                      title="{{ value | escape }}"
+                      aria-label="{{ value | escape }}"
+                      class="ayo-swatch{% if option.selected_value == value %} is-active{% endif %}"
+                      style="width:48px; height:52px; padding:3px; border-radius:5px;{% if option.selected_value == value %} border:2px solid #5c3a8e;{% else %} border:1px solid #eae4dc;{% endif %}"
+                    >
+                      <img src="{{ swatch_img | image_url: width: 140 }}" alt="{{ value | escape }}" style="width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply;">
+                    </button>
+                  {%- else -%}
+                    <button
+                      type="button"
+                      data-ayo-opt-idx="{{ opt_idx }}"
+                      data-ayo-opt-val="{{ value | escape }}"
+                      class="ayo-size-pill{% if option.selected_value == value %} is-active{% endif %}"
+                      style="min-width:44px; padding:8px 12px;{% if option.selected_value == value %} border-color:#5c3a8e; background:#f5f0fb; color:#5c3a8e;{% endif %}"
+                    >
+                      {{ value }}
+                    </button>
+                  {%- endif -%}
                 {%- endfor -%}
               </div>
             </div>
@@ -61,14 +149,21 @@
         </div>
       {%- endunless -%}
 
-      <div style="margin-top:14px;">
+      <div style="display:flex; gap:10px; align-items:stretch; margin-top:14px;">
+        <div style="display:inline-flex; align-items:center; border:1px solid #eae4dc; border-radius:5px; background:#fff;">
+          <button type="button" data-ayo-pdp-qty="-1" aria-label="Decrease quantity" style="background:none; border:none; width:36px; height:44px; font-size:16px; cursor:pointer;">-</button>
+          <span id="ayoPdpQtyVal" style="min-width:26px; text-align:center; font-size:13px; font-weight:700;">1</span>
+          <button type="button" data-ayo-pdp-qty="1" aria-label="Increase quantity" style="background:none; border:none; width:36px; height:44px; font-size:16px; cursor:pointer;">+</button>
+        </div>
+
         <button
           type="button"
           class="ayo-card__atc"
           id="ayoPdpAtcBtn"
           data-ayo-atc
           data-variant-id="{{ current_variant.id }}"
-          style="padding:14px; font-size:14px;"
+          data-quantity="1"
+          style="flex:1; padding:14px; font-size:14px;"
           {% unless current_variant.available %}disabled{% endunless %}
         >
           {%- if current_variant.available -%}
@@ -77,16 +172,22 @@
             {%- if is_ar -%}غير متوفر{%- else -%}Sold Out{%- endif -%}
           {%- endif -%}
         </button>
-
-        <a
-          href="https://wa.me/{{ settings.whatsapp_number | default: '201080660169' }}?text={{ 'Hi AYO Store, I would like to order ' | append: product.title | url_encode }}"
-          target="_blank"
-          rel="noopener"
-          style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; padding:12px; border:1.5px solid #25a35a; border-radius:5px; color:#15623a; font-weight:700; text-decoration:none;"
-        >
-          {%- if is_ar -%}اطلبي واتساب{%- else -%}Order on WhatsApp{%- endif -%}
-        </a>
       </div>
+
+      <a
+        href="https://wa.me/{{ settings.whatsapp_number | default: '201080660169' }}?text={{ 'Hi AYO Store, I would like to order ' | append: product.title | url_encode }}"
+        target="_blank"
+        rel="noopener"
+        style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; padding:12px; border:1.5px solid #25a35a; border-radius:5px; color:#15623a; font-weight:700; text-decoration:none;"
+      >
+        {%- if is_ar -%}اطلبي واتساب{%- else -%}Order on WhatsApp{%- endif -%}
+      </a>
+
+      {%- if product.description != blank -%}
+        <div class="rte" style="margin-top:22px; padding-top:16px; border-top:1px solid #eae4dc; font-size:13.5px; line-height:1.65; color:#4e4a57;">
+          {{ product.description }}
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </section>
@@ -95,26 +196,91 @@
   (function () {
     const variants = {{ product.variants | json }};
     const root = document.getElementById('ayoMainProduct-{{ section.id }}');
-    if (!root || !variants || !variants.length) return;
+    if (!root) return;
+
+    const imgEl = document.getElementById('ayoMainProductImg');
+    const counterEl = document.getElementById('ayoGalleryCounter');
+    const thumbs = Array.from(root.querySelectorAll('[data-ayo-thumb-idx]'));
+    let activeGalleryIdx = Math.max(0, thumbs.findIndex((t) => t.style.border.includes('#5c3a8e')));
+
+    function setGalleryIndex(idx) {
+      if (!thumbs.length) return;
+      activeGalleryIdx = (idx + thumbs.length) % thumbs.length;
+      const targetThumb = thumbs[activeGalleryIdx];
+      if (imgEl && targetThumb.dataset.ayoThumbSrc) {
+        imgEl.src = targetThumb.dataset.ayoThumbSrc;
+      }
+      thumbs.forEach((t, i) => {
+        t.style.border = i === activeGalleryIdx ? '2px solid #5c3a8e' : '1px solid #eae4dc';
+      });
+      if (counterEl) {
+        counterEl.textContent = `${activeGalleryIdx + 1} / ${thumbs.length}`;
+      }
+      targetThumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+
+    // Touch swipe on mobile gallery
+    const stage = document.getElementById('ayoGalleryStage');
+    let touchStartX = 0;
+    stage?.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    stage?.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 40 && thumbs.length > 1) {
+        setGalleryIndex(dx < 0 ? activeGalleryIdx + 1 : activeGalleryIdx - 1);
+      }
+    }, { passive: true });
 
     const selected = {{ current_variant.options | json }};
     const atcBtn = document.getElementById('ayoPdpAtcBtn');
-    const imgEl = document.getElementById('ayoMainProductImg');
     const priceEl = document.getElementById('ayoPdpPrice');
+    const compareEl = document.getElementById('ayoPdpCompare');
+    const qtyEl = document.getElementById('ayoPdpQtyVal');
+    let qty = 1;
 
     root.addEventListener('click', (e) => {
+      // Gallery thumbnail click
+      const thumbBtn = e.target.closest('[data-ayo-thumb-idx]');
+      if (thumbBtn) {
+        setGalleryIndex(Number(thumbBtn.dataset.ayoThumbIdx));
+        return;
+      }
+
+      // Gallery prev/next arrows
+      const stepBtn = e.target.closest('[data-ayo-gallery-step]');
+      if (stepBtn) {
+        setGalleryIndex(activeGalleryIdx + Number(stepBtn.dataset.ayoGalleryStep));
+        return;
+      }
+
+      // Quantity +/-
+      const qtyBtn = e.target.closest('[data-ayo-pdp-qty]');
+      if (qtyBtn) {
+        qty = Math.max(1, qty + Number(qtyBtn.dataset.ayoPdpQty));
+        if (qtyEl) qtyEl.textContent = String(qty);
+        if (atcBtn) atcBtn.dataset.quantity = String(qty);
+        return;
+      }
+
+      // Variant Option (Color Swatch / Size Pill)
       const btn = e.target.closest('[data-ayo-opt-idx]');
-      if (!btn) return;
+      if (!btn || !variants || !variants.length) return;
       const idx = Number(btn.dataset.ayoOptIdx);
       const val = btn.dataset.ayoOptVal;
       selected[idx] = val;
 
       root.querySelectorAll(`[data-ayo-opt-idx="${idx}"]`).forEach((b) => {
         const active = b.dataset.ayoOptVal === val;
-        b.style.borderColor = active ? '#5c3a8e' : '';
-        b.style.background = active ? '#f5f0fb' : '';
-        b.style.color = active ? '#5c3a8e' : '';
+        if (b.classList.contains('ayo-swatch')) {
+          b.style.border = active ? '2px solid #5c3a8e' : '1px solid #eae4dc';
+        } else {
+          b.style.borderColor = active ? '#5c3a8e' : '';
+          b.style.background = active ? '#f5f0fb' : '';
+          b.style.color = active ? '#5c3a8e' : '';
+        }
       });
+
       const lbl = root.querySelector(`[data-option-label="${idx}"]`);
       if (lbl) lbl.textContent = val;
 
@@ -127,8 +293,26 @@
         if (priceEl) {
           priceEl.textContent = `LE ${(match.price / 100).toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
         }
-        if (imgEl && match.featured_image && match.featured_image.src) {
-          imgEl.src = match.featured_image.src;
+        if (compareEl) {
+          if (match.compare_at_price && match.compare_at_price > match.price) {
+            compareEl.style.display = '';
+            compareEl.textContent = `LE ${(match.compare_at_price / 100).toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+          } else {
+            compareEl.style.display = 'none';
+          }
+        }
+        if (match.featured_image) {
+          const matchId = match.featured_image.id ? String(match.featured_image.id) : '';
+          let thumbIdx = matchId ? thumbs.findIndex((t) => t.dataset.ayoThumbId === matchId) : -1;
+          if (thumbIdx < 0 && match.featured_image.src) {
+            const matchFile = match.featured_image.src.split('?')[0].split('/').pop();
+            thumbIdx = thumbs.findIndex((t) => (t.dataset.ayoThumbSrc || '').includes(matchFile));
+          }
+          if (thumbIdx >= 0) {
+            setGalleryIndex(thumbIdx);
+          } else if (imgEl && match.featured_image.src) {
+            imgEl.src = match.featured_image.src;
+          }
         }
       }
     });
