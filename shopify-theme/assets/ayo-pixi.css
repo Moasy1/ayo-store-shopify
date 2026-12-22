@@ -1488,3 +1488,157 @@ html[dir="rtl"] .ayo-step-arrow {
   background: var(--ayo-success);
   color: #ffffff;
 }
+
+
+/* ---------- Enhanced Offer-First Cart Drawer (Shopify Theme) ---------- */
+.ayo-drawer-offer-tag {
+  background: linear-gradient(90deg, #543a83, #7351ad);
+  color: #f6e2b3;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.ayo-drawer-progress {
+  padding: 10px 16px 12px;
+  background: linear-gradient(135deg, #2d1c4d 0%, #543a83 100%);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(223, 186, 141, 0.35);
+}
+
+.ayo-drawer-progress.is-unlocked {
+  background: linear-gradient(135deg, #124d2e 0%, #15623a 100%);
+}
+
+.ayo-drawer-progress__steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.ayo-dp-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ayo-dp-step.is-done {
+  color: #ffe39e;
+}
+
+.ayo-dp-dot {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.ayo-dp-step.is-done .ayo-dp-dot {
+  background: #f6e2b3;
+  border-color: #f6e2b3;
+  color: #2d1c4d;
+}
+
+.ayo-dp-arrow {
+  color: #f6e2b3;
+  font-weight: 800;
+}
+
+.ayo-drawer-progress__track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.ayo-drawer-progress__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dfba8d, #ffe39e);
+  transition: width 0.28s ease;
+}
+
+.ayo-drawer-progress__msg {
+  text-align: center;
+  font-size: 11.5px;
+  color: #f9f6ff;
+}
+
+.ayo-upsell-sub {
+  font-size: 10px;
+  font-weight: 800;
+  color: #15623a;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ayo-upsell-card.is-free-claim {
+  border-color: #15623a;
+  background: #eef8f2;
+}
+
+.ayo-upsell-card.is-free-claim .ayo-upsell-card__btn {
+  background: #15623a;
+}
+
+.ayo-cart-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  margin-bottom: 8px;
+  border: 1px solid #ece7df;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.ayo-cart-item.is-free-item {
+  border-color: #15623a;
+  background: #f4fbf7;
+}
+
+.ayo-cart-item__img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  background: #faf8f5;
+}
+
+.ayo-free-item-pill {
+  display: inline-block;
+  background: #15623a;
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-bottom: 3px;
+}
+
+.ayo-drawer-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #5a5563;
+}

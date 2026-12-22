@@ -952,8 +952,42 @@ function buildReminderHTML(metrics, inDrawer) {
   const goAction = (targetId) =>
     inDrawer ? `data-reminder-jump="${targetId}"` : `data-cart-jump="${targetId}"`;
 
+  return `
+    <div class="drawer-offer-progress ${metrics.bogoUnlocked ? 'is-unlocked' : ''}">
+      <div class="drawer-offer-progress__steps">
+        <span class="drawer-dp-step ${metrics.hasSneaker ? 'is-done' : ''}">
+          <span class="drawer-dp-dot">1</span> ${t('miniStep1')}
+        </span>
+        <span class="drawer-dp-arrow">+</span>
+        <span class="drawer-dp-step ${metrics.bogoUnlocked ? 'is-done' : ''}">
+          <span class="drawer-dp-dot">2</span> ${t('freeWord')} ${t('catMenuBags')}
+        </span>
+      </div>
+      <div class="drawer-offer-progress__track">
+        <div class="drawer-offer-progress__fill" style="width:${metrics.bogoUnlocked ? '100%' : metrics.hasSneaker || metrics.hasBag ? '55%' : '8%'}"></div>
+      </div>
+      <div class="drawer-offer-progress__msg">
+        ${
+          metrics.bogoUnlocked
+            ? `${t('reminderUnlockedTitle')} (${formatMoney(metrics.discountAmount)} ${t('saveWord')})`
+            : metrics.needBag
+            ? t('reminderNeedBagTitle')
+            : metrics.needSneaker
+            ? t('reminderNeedSneakerTitle')
+            : t('reminderEmptyTitle')
+        }
+      </div>
+    </div>`;
+}
+
+function buildReminderHTML(metrics, inDrawer) {
+  const goAction = (targetId) =>
+    inDrawer ? `data-reminder-jump="${targetId}"` : `data-cart-jump="${targetId}"`;
+
+  const progressBanner = inDrawer ? buildDrawerProgressHTML(metrics) : '';
+
   if (metrics.needBag) {
-    return `
+    return `${progressBanner}
       <div class="reminder-box">
         <div class="reminder-box__title">${t('reminderNeedBagTitle')}</div>
         <div class="reminder-box__sub">${t('reminderNeedBagSub')}</div>
@@ -962,7 +996,7 @@ function buildReminderHTML(metrics, inDrawer) {
   }
 
   if (metrics.needSneaker) {
-    return `
+    return `${progressBanner}
       <div class="reminder-box">
         <div class="reminder-box__title">${t('reminderNeedSneakerTitle')}</div>
         <div class="reminder-box__sub">${t('reminderNeedSneakerSub')}</div>
@@ -971,14 +1005,14 @@ function buildReminderHTML(metrics, inDrawer) {
   }
 
   if (metrics.bogoUnlocked) {
-    return `
+    return `${progressBanner}
       <div class="reminder-box is-unlocked">
         <div class="reminder-box__title">${t('reminderUnlockedTitle')}</div>
         <div class="reminder-box__sub">${t('reminderUnlockedSub')}</div>
       </div>`;
   }
 
-  return `
+  return `${progressBanner}
     <div class="reminder-box">
       <div class="reminder-box__title">${t('reminderEmptyTitle')}</div>
       <div class="reminder-box__sub">${t('reminderEmptySub')}</div>
@@ -998,16 +1032,25 @@ function buildPeopleAlsoBuyHTML(metrics) {
   const picks = candidates.slice(0, 4);
   if (picks.length === 0) return '';
 
+  const railHeading = metrics.needBag
+    ? t('reminderNeedBagCta')
+    : metrics.needSneaker
+    ? t('reminderNeedSneakerCta')
+    : t('peopleAlsoBuy');
+
   return `
     <div class="upsell-section">
-      <h3 class="upsell-title">${t('peopleAlsoBuy')}</h3>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+        <h3 class="upsell-title" style="margin:0;">${railHeading}</h3>
+        ${metrics.needBag ? `<span style="font-size:10px;font-weight:800;color:var(--success);text-transform:uppercase;">LE 0.00 ${t('freeWord')}</span>` : ''}
+      </div>
       <div class="upsell-rail">
         ${picks
           .map((p) => {
             const v = p.variants[0];
             const isFree = metrics.needBag && p.role === 'bag';
             return `
-              <div class="upsell-card">
+              <div class="upsell-card ${isFree ? 'is-free-claim' : ''}">
                 <img src="${v.img}" alt="${p.title[state.lang]}" class="upsell-card__img" />
                 <div class="upsell-card__name">${p.title[state.lang]}</div>
                 <div class="upsell-card__price" style="${isFree ? 'color:var(--success);' : ''}">
@@ -1049,9 +1092,10 @@ function buildItemsHTML(metrics) {
       }
 
       return `
-        <div class="cart-item">
+        <div class="cart-item ${isFreeLine ? 'is-free-item' : ''}">
           <img src="${variant.img}" alt="${prod.title[state.lang]}" class="cart-item__img" />
           <div class="cart-item__info">
+            ${isFreeLine ? `<span class="ayo-free-item-pill">🎁 ${t('freeWord')} OFFER BAG</span>` : ''}
             <div class="cart-item__title">${prod.title[state.lang]}</div>
             <div class="cart-item__meta">${variant.color[state.lang]} &bull; ${t('sizeWord')} ${entry.size}</div>
             <div class="cart-item__pricing">

@@ -1,44 +1,93 @@
 {% comment %}
-  AYO Store — Smart Cart Drawer + People Also Buy Upsells + Pre-Checkout Auto Discount
+  AYO Store — Smart Cart Drawer + Live Offer Progress + Inline Free Bag Claim + Pre-Checkout Auto Discount
 {% endcomment %}
 
 {%- assign is_ar = false -%}
 {%- if request.locale.iso_code == 'ar' -%}{%- assign is_ar = true -%}{%- endif -%}
+{%- assign sneakers_col = section.settings.sneakers_collection | default: collections[settings.sneakers_collection] -%}
+{%- assign bags_col = section.settings.bags_collection | default: collections[settings.bags_collection] -%}
 {%- assign upsell_col = section.settings.upsell_collection -%}
 
 <aside class="ayo-cart-drawer" id="ayo-cart-drawer" aria-hidden="true" role="dialog" aria-label="Shopping Cart">
   <div class="ayo-cart-drawer__backdrop" data-ayo-cart-close></div>
   <div class="ayo-cart-drawer__panel">
     <header class="ayo-cart-drawer__header">
-      <h2 style="margin:0; font-size:15px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;">
-        {%- if is_ar -%}سلة التسوق{%- else -%}Your Bag{%- endif -%} (<span data-ayo-cart-count>{{ cart.item_count }}</span>)
-      </h2>
-      <button type="button" data-ayo-cart-close aria-label="Close cart" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <h2 style="margin:0; font-size:15px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;">
+          {%- if is_ar -%}سلة التسوق{%- else -%}Your Bag{%- endif -%} (<span data-ayo-cart-count>{{ cart.item_count }}</span>)
+        </h2>
+        <span class="ayo-drawer-offer-tag">{% if is_ar %}عرض ١+١{% else %}FREE BAG OFFER{% endif %}</span>
+      </div>
+      <button type="button" data-ayo-cart-close aria-label="Close cart" style="background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#111;">&times;</button>
     </header>
 
-    <div class="ayo-cart-drawer__body" style="padding:16px; flex:1; overflow-y:auto;">
+    <!-- Live Offer Progress Bar inside Drawer -->
+    <div class="ayo-drawer-progress" id="ayo-drawer-progress">
+      <div class="ayo-drawer-progress__steps">
+        <span class="ayo-dp-step" data-dp-step-1>
+          <span class="ayo-dp-dot">1</span>
+          {%- if is_ar -%}سنيكرز{%- else -%}Sneakers{%- endif -%}
+        </span>
+        <span class="ayo-dp-arrow">+</span>
+        <span class="ayo-dp-step" data-dp-step-2>
+          <span class="ayo-dp-dot">2</span>
+          {%- if is_ar -%}شنطة مجاناً{%- else -%}FREE Bag (LE 0){%- endif -%}
+        </span>
+      </div>
+      <div class="ayo-drawer-progress__track">
+        <div class="ayo-drawer-progress__fill" data-dp-fill style="width:0%"></div>
+      </div>
+      <div class="ayo-drawer-progress__msg" data-dp-msg>
+        {%- if is_ar -%}أضيفي سنيكرز واحصلي على شنطة مجاناً ١٠٠٪{%- else -%}Add Sneakers to unlock a Bag 100% FREE{%- endif -%}
+      </div>
+    </div>
+
+    <div class="ayo-cart-drawer__body" style="padding:14px 16px; flex:1; overflow-y:auto;">
       <div id="ayo-cart-reminder-slot"></div>
       <div id="ayo-cart-items-slot"></div>
 
-      <!-- People Also Buy (Shopify Recommended / Complementary Collection) -->
+      <!-- Inline Free Bag Claim & People Also Buy Rail -->
       <div class="ayo-upsell-section" id="ayo-cart-upsells">
-        <h3 class="ayo-upsell-title">
-          {%- if is_ar -%}يشتري العملاء أيضاً{%- else -%}People Also Buy{%- endif -%}
-        </h3>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <h3 class="ayo-upsell-title" style="margin:0;" data-ayo-upsell-heading>
+            {%- if is_ar -%}يشتري العملاء أيضاً{%- else -%}People Also Buy{%- endif -%}
+          </h3>
+          <span class="ayo-upsell-sub" data-ayo-upsell-sub></span>
+        </div>
         <div class="ayo-upsell-rail" data-ayo-upsell-rail>
-          {%- if upsell_col != blank -%}
-            {%- for p in upsell_col.products limit: 6 -%}
+          {%- if bags_col != blank -%}
+            {%- for p in bags_col.products limit: 6 -%}
               {%- assign v = p.selected_or_first_available_variant -%}
-              <div class="ayo-upsell-card" data-upsell-product-id="{{ p.id }}">
-                {%- assign upsell_img = p.images.first | default: p.featured_image -%}
+              {%- assign upsell_img = p.images.first | default: p.featured_image -%}
+              <div class="ayo-upsell-card" data-upsell-product-id="{{ p.id }}" data-upsell-role="bag" data-raw-price="{{ v.price }}">
                 <img src="{{ upsell_img | image_url: width: 240 }}" alt="{{ p.title | escape }}" loading="lazy">
                 <div class="ayo-upsell-card__title">{{ p.title }}</div>
-                <div class="ayo-upsell-card__price">LE {{ v.price | money_without_currency }}</div>
+                <div class="ayo-upsell-card__price" data-upsell-price>LE {{ v.price | money_without_currency }}</div>
                 <button
                   type="button"
                   class="ayo-upsell-card__btn"
-                  data-ayo-upsell-add
-                  data-variant-id="{{ v.id }}"
+                  data-ayo-upsell-add="{{ v.id }}"
+                  {% unless v.available %}disabled{% endunless %}
+                >
+                  {%- if is_ar -%}+ أضيفي{%- else -%}+ Add{%- endif -%}
+                </button>
+              </div>
+            {%- endfor -%}
+          {%- endif -%}
+
+          {%- assign fallback_col = upsell_col | default: sneakers_col -%}
+          {%- if fallback_col != blank -%}
+            {%- for p in fallback_col.products limit: 4 -%}
+              {%- assign v = p.selected_or_first_available_variant -%}
+              {%- assign upsell_img = p.images.first | default: p.featured_image -%}
+              <div class="ayo-upsell-card" data-upsell-product-id="{{ p.id }}" data-upsell-role="sneaker" data-raw-price="{{ v.price }}">
+                <img src="{{ upsell_img | image_url: width: 240 }}" alt="{{ p.title | escape }}" loading="lazy">
+                <div class="ayo-upsell-card__title">{{ p.title }}</div>
+                <div class="ayo-upsell-card__price" data-upsell-price>LE {{ v.price | money_without_currency }}</div>
+                <button
+                  type="button"
+                  class="ayo-upsell-card__btn"
+                  data-ayo-upsell-add="{{ v.id }}"
                   {% unless v.available %}disabled{% endunless %}
                 >
                   {%- if is_ar -%}+ أضيفي{%- else -%}+ Add{%- endif -%}
@@ -50,12 +99,20 @@
       </div>
     </div>
 
-    <footer class="ayo-cart-drawer__footer" style="padding:16px; border-top:1px solid #e6e6e6; background:#fff;">
+    <footer class="ayo-cart-drawer__footer" style="padding:14px 16px 18px; border-top:1px solid #e6e6e6; background:#fff;">
       <div class="ayo-cart-summary" id="ayo-cart-summary-slot"></div>
 
-      <form action="/checkout" method="post" style="margin-top:14px;">
-        <button type="submit" name="checkout" class="ayo-card__atc" style="padding:14px; font-size:14px;">
-          {%- if is_ar -%}إتمام الطلب{%- else -%}Proceed to Checkout{%- endif -%}
+      <div class="ayo-drawer-trust">
+        <span>&#10003; {% if is_ar %}جرّبي قبل الدفع{% else %}Try Before You Pay{% endif %}</span>
+        <span>&#8226;</span>
+        <span>{% if is_ar %}استبدال سهل{% else %}Easy Exchange{% endif %}</span>
+        <span>&#8226;</span>
+        <span>{% if is_ar %}الدفع عند الاستلام{% else %}Cash on Delivery{% endif %}</span>
+      </div>
+
+      <form action="/checkout" method="post" style="margin-top:10px;">
+        <button type="submit" name="checkout" class="ayo-card__atc" style="padding:14px; font-size:14px; border-radius:6px;">
+          {%- if is_ar -%}إتمام الطلب الآن{%- else -%}Proceed to Checkout{%- endif -%}
         </button>
       </form>
     </footer>

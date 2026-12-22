@@ -269,11 +269,68 @@
     const summarySlot = document.getElementById('ayo-cart-summary-slot');
     if (!reminderSlot || !itemsSlot || !summarySlot) return;
 
+    // Update Drawer Live Progress Bar
+    const dpBar = document.getElementById('ayo-drawer-progress');
+    if (dpBar) {
+      const s1 = dpBar.querySelector('[data-dp-step-1]');
+      const s2 = dpBar.querySelector('[data-dp-step-2]');
+      const fill = dpBar.querySelector('[data-dp-fill]');
+      const msg = dpBar.querySelector('[data-dp-msg]');
+      s1?.classList.toggle('is-done', bogo.hasSneaker);
+      s2?.classList.toggle('is-done', bogo.bogoUnlocked);
+      dpBar.classList.toggle('is-unlocked', bogo.bogoUnlocked);
+      if (fill) {
+        fill.style.width = bogo.bogoUnlocked ? '100%' : bogo.hasSneaker || bogo.hasBag ? '55%' : '8%';
+      }
+      if (msg) {
+        msg.innerHTML = bogo.bogoUnlocked
+          ? (isAr ? `✨ تم التفعيل! وفرتي <strong>${formatLE(bogo.estimatedDiscount)}</strong>` : `✨ Offer Unlocked! You save <strong>${formatLE(bogo.estimatedDiscount)}</strong>`)
+          : bogo.needBag
+          ? (isAr ? '🎁 الخطوة ١ تمت! اختاري شنطتك المجانية بالأسفل' : '🎁 Step 1 Done! Claim your FREE Bag below')
+          : bogo.needSneaker
+          ? (isAr ? '👟 أضيفي سنيكرز لتصبح الشنطة مجاناً ١٠٠٪' : '👟 Add Sneakers to make your Bag 100% FREE')
+          : (isAr ? 'أضيفي سنيكرز واحصلي على شنطة مجاناً ١٠٠٪' : 'Add Sneakers to unlock a Bag 100% FREE');
+      }
+    }
+
+    // Update Inline Upsell / Free Bag Claim Rail inside Drawer
+    const upsellHead = document.querySelector('[data-ayo-upsell-heading]');
+    const upsellSub = document.querySelector('[data-ayo-upsell-sub]');
+    if (upsellHead) {
+      upsellHead.textContent = bogo.needBag
+        ? (isAr ? '🎁 اختاري شنطتك المجانية (٠ ج.م)' : '🎁 Claim Your FREE Bag (LE 0.00)')
+        : bogo.needSneaker
+        ? (isAr ? '👟 اختاري السنيكرز لتفعيل العرض' : '👟 Pick Sneakers to Unlock Free Bag')
+        : (isAr ? 'يشتري العملاء أيضاً' : 'People Also Buy');
+    }
+    if (upsellSub) {
+      upsellSub.textContent = bogo.needBag ? (isAr ? 'ضغطة واحدة' : '1-Tap Free') : '';
+    }
+    const inCartIds = new Set((cart.items || []).map((i) => i.product_id));
+    document.querySelectorAll('.ayo-upsell-card').forEach((card) => {
+      const pid = Number(card.dataset.upsellProductId || 0);
+      const role = card.dataset.upsellRole || '';
+      const raw = Number(card.dataset.rawPrice || 0);
+      const priceEl = card.querySelector('[data-upsell-price]');
+      const btn = card.querySelector('[data-ayo-upsell-add]');
+      card.style.display = inCartIds.has(pid) ? 'none' : '';
+      const isFreeCard = bogo.needBag && role === 'bag' && raw > 0;
+      card.classList.toggle('is-free-claim', isFreeCard);
+      if (priceEl && raw > 0) {
+        priceEl.innerHTML = isFreeCard
+          ? `<span style="text-decoration:line-through;color:#888;font-size:10px;">${formatLE(raw)}</span> <strong style="color:#15623a;">${formatLE(0)}</strong>`
+          : formatLE(raw);
+      }
+      if (btn) {
+        btn.textContent = isFreeCard ? (isAr ? '+ احصلي مجاناً' : '+ Claim FREE') : (isAr ? '+ أضيفي' : '+ Add');
+      }
+    });
+
     if (bogo.needBag) {
       reminderSlot.innerHTML = `
         <div class="ayo-cart-reminder">
           <div class="ayo-cart-reminder__text">${isAr ? '🎁 باقي لك شنطة واحدة وتحصلي عليها مجاناً!' : '🎁 You’re 1 bag away from getting it FREE!'}</div>
-          <a href="${cfg.bagsUrl}" class="ayo-cart-reminder__cta">${isAr ? 'اختاري الشنطة المجانية' : 'Choose Your FREE Bag'}</a>
+          <a href="${cfg.bagsUrl}" class="ayo-cart-reminder__cta">${isAr ? 'تصفحي كل الشنط' : 'Browse All Bags'}</a>
         </div>`;
     } else if (bogo.needSneaker) {
       reminderSlot.innerHTML = `
@@ -290,25 +347,41 @@
       reminderSlot.innerHTML = '';
     }
 
-    itemsSlot.innerHTML = (cart.items || [])
-      .map(
-        (item, idx) => `
-      <div style="display:flex; gap:12px; padding:10px 0; border-bottom:1px solid #eee;">
-        <img src="${item.image}" alt="${item.product_title}" style="width:68px;height:68px;object-fit:contain;border:1px solid #eee;">
-        <div style="flex:1;">
-          <div style="font-size:13px;font-weight:600;">${item.product_title}</div>
-          <div style="font-size:12px;color:#666;">${item.variant_title || ''}</div>
-          <div style="font-size:13px;font-weight:700;margin-top:4px;">${formatLE(item.original_line_price)}</div>
+    let freeBadgeAssigned = false;
+    const freeKey = bogo.freeUnit ? bogo.freeUnit.item.key : null;
+
+    itemsSlot.innerHTML = (cart.items || []).length
+      ? (cart.items || [])
+          .map((item, idx) => {
+            const isFreeLine = !freeBadgeAssigned && freeKey && item.key === freeKey;
+            if (isFreeLine) freeBadgeAssigned = true;
+            const afterLine = isFreeLine ? Math.max(0, item.original_line_price - bogo.estimatedDiscount) : item.original_line_price;
+            return `
+      <div class="ayo-cart-item ${isFreeLine ? 'is-free-item' : ''}">
+        <img src="${item.image}" alt="${item.product_title}" class="ayo-cart-item__img">
+        <div style="flex:1; min-width:0;">
+          ${isFreeLine ? `<span class="ayo-free-item-pill">🎁 ${isAr ? 'شنطة مجانية مع العرض' : 'FREE OFFER BAG'}</span>` : ''}
+          <div style="font-size:13px;font-weight:700;color:#111;">${item.product_title}</div>
+          <div style="font-size:11.5px;color:#666;">${item.variant_title || ''}</div>
+          <div style="font-size:13px;font-weight:700;margin-top:4px;display:flex;align-items:center;gap:6px;">
+            ${
+              isFreeLine
+                ? `<span style="text-decoration:line-through;color:#888;font-weight:500;">${formatLE(item.original_line_price)}</span>
+                   <span style="color:#15623a;font-weight:800;">${formatLE(afterLine)}</span>`
+                : `<span>${formatLE(item.original_line_price)}</span>`
+            }
+          </div>
           <div style="display:flex; align-items:center; gap:8px; margin-top:6px;">
-            <button type="button" data-ayo-qty-line="${idx + 1}" data-ayo-new-qty="${item.quantity - 1}" style="border:1px solid #ddd;background:#fff;width:24px;height:24px;cursor:pointer;">-</button>
+            <button type="button" data-ayo-qty-line="${idx + 1}" data-ayo-new-qty="${item.quantity - 1}" style="border:1px solid #ddd;background:#fff;width:24px;height:24px;border-radius:4px;cursor:pointer;">-</button>
             <span style="font-size:12px;font-weight:600;">${item.quantity}</span>
-            <button type="button" data-ayo-qty-line="${idx + 1}" data-ayo-new-qty="${item.quantity + 1}" style="border:1px solid #ddd;background:#fff;width:24px;height:24px;cursor:pointer;">+</button>
+            <button type="button" data-ayo-qty-line="${idx + 1}" data-ayo-new-qty="${item.quantity + 1}" style="border:1px solid #ddd;background:#fff;width:24px;height:24px;border-radius:4px;cursor:pointer;">+</button>
             <button type="button" data-ayo-qty-line="${idx + 1}" data-ayo-new-qty="0" style="background:none;border:none;color:#777;font-size:11px;text-decoration:underline;cursor:pointer;">${isAr ? 'حذف' : 'Remove'}</button>
           </div>
         </div>
-      </div>`
-      )
-      .join('');
+      </div>`;
+          })
+          .join('')
+      : `<p style="text-align:center;color:#666;padding:24px 0;font-size:13px;">${isAr ? 'السلة فارغة حالياً. اختاري السنيكرز أولاً!' : 'Your bag is empty. Pick Sneakers first to unlock a FREE Bag!'}</p>`;
 
     const originalSubtotal = cart.original_total_price || 0;
     const finalTotal = Math.max(0, originalSubtotal - bogo.estimatedDiscount);
