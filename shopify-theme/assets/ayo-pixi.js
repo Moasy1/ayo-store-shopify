@@ -1,12 +1,11 @@
 /**
- * AYO Store — Swatches, Inline Sizing, Live Dynamic Bag Pricing, Bilingual Cart Reminder & Auto Bundle
+ * AYO Store — New Year 2027 BOGO (Buy 1 Get 1 Free) Storefront & Cart Engine
  */
 (function () {
-  const DISCOUNT_PIATRES = 100000; // 1,000.00 EGP in piastres
   const isAr = (document.documentElement.lang || '').toLowerCase().startsWith('ar');
   const cfg = window.AYO_OFFER_CONFIG || {
-    sneakersUrl: '/collections/sneakers',
-    bagsUrl: '/collections/bags',
+    sneakersUrl: '/collections/shoes',
+    bagsUrl: '/collections/bag',
     sneakersProductIds: [],
     bagsProductIds: []
   };
@@ -44,7 +43,6 @@
       atcBtn.disabled = !available;
     }
 
-    // Filter inline size drawer buttons by chosen color when available
     const colorName = swatch.dataset.colorName;
     if (colorName) {
       card.querySelectorAll('[data-ayo-pick-variant]').forEach((sizeBtn) => {
@@ -54,13 +52,13 @@
     }
   });
 
-  // 2. Inline Size Picker OR Direct Add To Cart
+  // 2. Inline Size Picker, Upsell, OR Direct Add To Cart
   document.addEventListener('click', async (e) => {
     const sizePickBtn = e.target.closest('[data-ayo-pick-variant]');
     if (sizePickBtn && !sizePickBtn.disabled) {
       const card = sizePickBtn.closest('[data-ayo-card]');
       card?.classList.remove('is-picking-size');
-      await addVariantToCart(Number(sizePickBtn.dataset.ayoPickVariant));
+      await addVariantToCart(Number(sizePickBtn.dataset.ayoPickVariant), 1);
       return;
     }
 
@@ -71,7 +69,7 @@
 
     const upsellBtn = e.target.closest('[data-ayo-upsell-add]');
     if (upsellBtn && !upsellBtn.disabled) {
-      await addVariantToCart(Number(upsellBtn.dataset.ayoUpsellAdd));
+      await addVariantToCart(Number(upsellBtn.dataset.ayoUpsellAdd), 1);
       return;
     }
 
@@ -121,51 +119,110 @@
     }
   });
 
-  // 4. Bundle Offer Evaluator
-  function evaluateOffer(cart) {
-    const sneakerIds = new Set(cfg.sneakersProductIds || []);
-    const bagIds = new Set(cfg.bagsProductIds || []);
-    let hasSneaker = false;
-    const eligibleBags = [];
+  // 4. BOGO Evaluator (Buy 1 Get 1 Free — Lower-Priced Eligible Unit is 100% Free)
+  function evaluateBogo(cart) {
+    const eligibleIds = new Set([...(cfg.sneakersProductIds || []), ...(cfg.bagsProductIds || [])]);
+    const useAllIfUnconfigured = eligibleIds.size === 0;
+    const units = [];
 
     (cart.items || []).forEach((item) => {
-      if (sneakerIds.has(item.product_id)) hasSneaker = true;
-      if (bagIds.has(item.product_id)) eligibleBags.push(item);
+      if (useAllIfUnconfigured || eligibleIds.has(item.product_id)) {
+        for (let q = 0; q < item.quantity; q += 1) {
+          units.push({ item, price: item.original_price });
+        }
+      }
     });
 
-    const hasBag = eligibleBags.length > 0;
+    units.sort((a, b) => a.price - b.price);
+    const totalEligibleQty = units.length;
+    const bogoUnlocked = totalEligibleQty >= 2;
+    const freeUnit = bogoUnlocked ? units[0] : null;
+    const paidUnit = bogoUnlocked ? units[units.length - 1] : (units[0] || null);
     let estimatedDiscount = cart.total_discount || 0;
-    if (estimatedDiscount === 0 && hasSneaker && hasBag) {
-      const lowestBagPrice = Math.min(...eligibleBags.map((b) => b.original_price));
-      estimatedDiscount = Math.min(DISCOUNT_PIATRES, lowestBagPrice);
+    if (estimatedDiscount === 0 && freeUnit) {
+      estimatedDiscount = freeUnit.price;
     }
-    return { hasSneaker, hasBag, estimatedDiscount };
+
+    return {
+      totalEligibleQty,
+      needSecond: totalEligibleQty === 1,
+      singlePrice: totalEligibleQty === 1 ? units[0].price : 0,
+      bogoUnlocked,
+      paidUnit,
+      freeUnit,
+      estimatedDiscount
+    };
   }
 
-  // Update bag product cards dynamically when a Sneaker is in cart
-  function syncDynamicBagCards(hasSneaker) {
-    document.querySelectorAll('[data-ayo-card][data-offer-role="bag"]').forEach((card) => {
+  function syncPairBuilderAndCards(bogo) {
+    // Update Live 2-Slot Pair Builder in Hero if present
+    const s1 = document.querySelector('[data-ayo-slot-1]');
+    const s1Media = document.querySelector('[data-ayo-slot-1-media]');
+    const s1Title = document.querySelector('[data-ayo-slot-1-title]');
+    const s1Sub = document.querySelector('[data-ayo-slot-1-sub]');
+
+    const s2 = document.querySelector('[data-ayo-slot-2]');
+    const s2Media = document.querySelector('[data-ayo-slot-2-media]');
+    const s2Title = document.querySelector('[data-ayo-slot-2-title]');
+    const s2Sub = document.querySelector('[data-ayo-slot-2-sub]');
+    const freePill = document.querySelector('[data-ayo-free-pill]');
+
+    if (s1 && s1Media && s1Title && s1Sub) {
+      if (bogo.paidUnit) {
+        s1.classList.add('is-filled');
+        s1Media.innerHTML = `<img src="${bogo.paidUnit.item.image}" alt="" style="width:100%;height:100%;object-fit:contain;">`;
+        s1Title.textContent = bogo.paidUnit.item.product_title;
+        s1Sub.textContent = formatLE(bogo.paidUnit.price);
+      } else {
+        s1.classList.remove('is-filled');
+        s1Media.innerHTML = `<span style="font-weight:800;color:#543a83;">01</span>`;
+        s1Title.textContent = isAr ? 'اختاري سنيكرز أو شنطة' : 'Choose Sneakers or Bag';
+        s1Sub.textContent = isAr ? 'تصفحي السنيكرز ←' : 'Browse Sneakers →';
+      }
+    }
+
+    if (s2 && s2Media && s2Title && s2Sub) {
+      s2.classList.remove('is-filled', 'is-next-prompt');
+      if (bogo.freeUnit) {
+        s2.classList.add('is-filled');
+        s2Media.innerHTML = `<img src="${bogo.freeUnit.item.image}" alt="" style="width:100%;height:100%;object-fit:contain;">`;
+        s2Title.textContent = bogo.freeUnit.item.product_title;
+        s2Sub.innerHTML = `<span style="text-decoration:line-through;color:#888;">${formatLE(bogo.freeUnit.price)}</span> <strong style="color:#15623a;">${formatLE(0)}</strong>`;
+        if (freePill) freePill.textContent = isAr ? 'مجاناً ١٠٠٪' : '100% FREE';
+      } else {
+        if (bogo.needSecond) s2.classList.add('is-next-prompt');
+        s2Media.innerHTML = `<span style="font-weight:800;color:#543a83;">02</span>`;
+        s2Title.textContent = bogo.needSecond
+          ? (isAr ? 'اختاري القطعة المجانية' : 'Pick Your FREE Item')
+          : (isAr ? 'احصلي على الثانية مجاناً' : 'Get Any Bag or Pair FREE');
+        s2Sub.textContent = isAr ? 'تصفحي الشنط ←' : 'Browse Bags →';
+        if (freePill) freePill.textContent = isAr ? 'مجاناً' : 'FREE';
+      }
+    }
+
+    // Update Product Cards dynamically when 1 item is in Cart
+    document.querySelectorAll('[data-ayo-card]').forEach((card) => {
       const priceRow = card.querySelector('[data-ayo-price-row]');
-      const badge = card.querySelector('[data-ayo-bag-badge]');
-      const hint = card.querySelector('[data-ayo-bag-hint]');
+      const badge = card.querySelector('[data-ayo-bogo-badge]');
+      const hint = card.querySelector('[data-ayo-bogo-hint]');
       if (!priceRow) return;
 
       const raw = Number(priceRow.dataset.rawPrice || 0);
-      if (hasSneaker) {
-        const after = Math.max(0, raw - DISCOUNT_PIATRES);
-        priceRow.innerHTML = `<span class="ayo-card__price--strike">${formatLE(raw)}</span> <span class="ayo-card__price--unlocked">${formatLE(after)}</span>`;
+      const isFreeCandidate = bogo.needSecond && raw > 0 && raw <= bogo.singlePrice;
+      if (isFreeCandidate) {
+        priceRow.innerHTML = `<span class="ayo-card__price--strike">${formatLE(raw)}</span> <span class="ayo-card__price--unlocked">${formatLE(0)} (${isAr ? 'مجاناً' : 'FREE'})</span>`;
         if (badge) {
           badge.classList.add('is-unlocked');
-          badge.textContent = isAr ? 'تم التفعيل: -١٬٠٠٠ ج.م' : 'Unlocked: -1,000 EGP';
+          badge.textContent = isAr ? 'مجاناً مع اختيارك' : 'FREE as 2nd Item';
         }
-        if (hint) hint.style.display = 'none';
+        if (hint) hint.innerHTML = `<strong>${isAr ? 'مجاناً ١٠٠٪ كقطعة ثانية!' : 'FREE (LE 0.00) as 2nd item!'}</strong>`;
       } else {
         priceRow.innerHTML = `<p class="ayo-card__price" data-ayo-card-price>${formatLE(raw)}</p>`;
         if (badge) {
           badge.classList.remove('is-unlocked');
-          badge.textContent = isAr ? 'خصم ١٬٠٠٠ ج.م مع السنيكرز' : '-1,000 EGP w/ Sneakers';
+          badge.textContent = isAr ? 'قطعة + قطعة مجاناً' : 'Buy 1 Get 1 FREE';
         }
-        if (hint) hint.style.display = '';
+        if (hint) hint.textContent = isAr ? 'عرض رأس السنة • قطعة والثانية مجاناً' : 'New Year BOGO • 2nd item FREE';
       }
     });
   }
@@ -178,30 +235,24 @@
       el.textContent = cart.item_count;
     });
 
-    const { hasSneaker, hasBag, estimatedDiscount } = evaluateOffer(cart);
-    syncDynamicBagCards(hasSneaker);
+    const bogo = evaluateBogo(cart);
+    syncPairBuilderAndCards(bogo);
 
     const reminderSlot = document.getElementById('ayo-cart-reminder-slot');
     const itemsSlot = document.getElementById('ayo-cart-items-slot');
     const summarySlot = document.getElementById('ayo-cart-summary-slot');
     if (!reminderSlot || !itemsSlot || !summarySlot) return;
 
-    if (hasSneaker && !hasBag) {
+    if (bogo.needSecond) {
       reminderSlot.innerHTML = `
         <div class="ayo-cart-reminder">
-          <div class="ayo-cart-reminder__text">${isAr ? 'باقي لك شنطة واحدة وتوفري ١٬٠٠٠ جنيه!' : 'You’re one bag away from saving 1,000 EGP!'}</div>
-          <a href="${cfg.bagsUrl}" class="ayo-cart-reminder__cta">${isAr ? 'اختاري شنطتك' : 'Choose Your Bag'}</a>
+          <div class="ayo-cart-reminder__text">${isAr ? '🎁 باقي لك قطعة واحدة وتحصلي عليها مجاناً!' : '🎁 You’re 1 item away from getting it FREE!'}</div>
+          <a href="${cfg.bagsUrl}" class="ayo-cart-reminder__cta">${isAr ? 'اختاري القطعة المجانية' : 'Pick Your FREE Item'}</a>
         </div>`;
-    } else if (hasBag && !hasSneaker) {
-      reminderSlot.innerHTML = `
-        <div class="ayo-cart-reminder">
-          <div class="ayo-cart-reminder__text">${isAr ? 'باقي لك سنيكرز واحد وتوفري ١٬٠٠٠ جنيه!' : 'You’re one pair of sneakers away from saving 1,000 EGP!'}</div>
-          <a href="${cfg.sneakersUrl}" class="ayo-cart-reminder__cta">${isAr ? 'اختاري السنيكرز' : 'Choose Your Sneakers'}</a>
-        </div>`;
-    } else if (hasSneaker && hasBag) {
+    } else if (bogo.bogoUnlocked) {
       reminderSlot.innerHTML = `
         <div class="ayo-cart-reminder ayo-cart-reminder--unlocked">
-          <div class="ayo-cart-reminder__text">${isAr ? 'تم تفعيل خصم ١٬٠٠٠ جنيه تلقائياً قبل الدفع (بدون كود)!' : '1,000 EGP Bundle Discount Unlocked — Applied automatically (no code needed)!'}</div>
+          <div class="ayo-cart-reminder__text">${isAr ? '✨ تم تفعيل عرض رأس السنة! القطعة الثانية مجاناً ١٠٠٪' : "✨ New Year's BOGO Unlocked — Your 2nd item is FREE!"}</div>
         </div>`;
     } else {
       reminderSlot.innerHTML = '';
@@ -228,26 +279,26 @@
       .join('');
 
     const originalSubtotal = cart.original_total_price || 0;
-    const finalTotal = Math.max(0, originalSubtotal - estimatedDiscount);
+    const finalTotal = Math.max(0, originalSubtotal - bogo.estimatedDiscount);
 
     summarySlot.innerHTML = `
       <div class="ayo-cart-row">
-        <span>${isAr ? 'الإجمالي قبل الخصم' : 'Subtotal (Before Discount)'}</span>
+        <span>${isAr ? 'الإجمالي قبل العرض' : 'Subtotal (Before BOGO)'}</span>
         <span>${formatLE(originalSubtotal)}</span>
       </div>
       ${
-        estimatedDiscount > 0
+        bogo.estimatedDiscount > 0
           ? `<div class="ayo-cart-row ayo-cart-row--discount">
-              <span>${isAr ? 'خصم العرض التلقائي' : 'Sneakers + Bag Offer (Auto)'}</span>
-              <span>-${formatLE(estimatedDiscount)}</span>
+              <span>${isAr ? 'عرض رأس السنة (الثانية مجاناً)' : "New Year's BOGO (100% OFF)"}</span>
+              <span>-${formatLE(bogo.estimatedDiscount)}</span>
             </div>`
           : ''
       }
       <div class="ayo-cart-row ayo-cart-row--total">
-        <span>${isAr ? 'الإجمالي بعد الخصم' : 'Total (After Discount)'}</span>
+        <span>${isAr ? 'الإجمالي بعد العرض' : 'Total (After BOGO)'}</span>
         <span>${formatLE(finalTotal)}</span>
       </div>
-      <p class="ayo-cart-rule-note">${isAr ? 'مرة واحدة لكل أوردر • بدون كود • لا يجمع مع خصومات أخرى' : 'Once per order • No code needed • Cannot be combined with other discounts'}</p>
+      <p class="ayo-cart-rule-note">${isAr ? 'يطبق على القطعة الأقل سعراً • مرة واحدة لكل أوردر • بدون كود' : 'Applies to equal/lower-priced item • Once per order • No code needed'}</p>
     `;
   }
 
@@ -273,7 +324,6 @@
     }
   });
 
-  // Hydrate Cart Reminder & Dynamic Bag Pricing on initial page load
   document.addEventListener('DOMContentLoaded', () => {
     refreshCartUI().catch(() => {});
   });

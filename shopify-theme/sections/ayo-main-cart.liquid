@@ -68,7 +68,7 @@
             </div>
             {%- if cart.total_discount > 0 -%}
               <div class="ayo-cart-row ayo-cart-row--discount">
-                <span>{% if is_ar %}خصم العرض التلقائي{% else %}Automatic Bundle Discount{% endif %}</span>
+                <span>{% if is_ar %}🎁 خصم BOGO رأس السنة (١٠٠٪ مجاناً){% else %}🎁 New Year's BOGO (100% FREE){% endif %}</span>
                 <span>-LE {{ cart.total_discount | money_without_currency }}</span>
               </div>
             {%- endif -%}

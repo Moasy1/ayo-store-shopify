@@ -23,20 +23,20 @@
       {
         "type": "number",
         "id": "bundle_discount_egp",
-        "label": "Automatic Bundle Discount (EGP)",
-        "default": 1000
+        "label": "BOGO Reference Discount Cap (0 = 100% Free 2nd Item)",
+        "default": 0
       },
       {
         "type": "text",
         "id": "announcement_en",
         "label": "Announcement Bar (English)",
-        "default": "FOR 5 DAYS ONLY • 1,000 EGP OFF ANY BAG WITH SELECTED SNEAKERS • PAY CASH WHEN YOUR ORDER ARRIVES"
+        "default": "✨ NEW YEAR 2027 • BUY ONE, GET ONE FREE — 2ND ITEM 100% FREE IN CART • NO CODE NEEDED"
       },
       {
         "type": "text",
         "id": "announcement_ar",
         "label": "Announcement Bar (Arabic)",
-        "default": "لمدة ٥ أيام فقط • خصم ١٬٠٠٠ جنيه على أي شنطة مع سنيكرز مختارة • الدفع عند الاستلام"
+        "default": "✨ عرض رأس السنة ٢٠٢٧ • اشتري ١ واحصلي على ١ مجاناً (BOGO) تلقائياً في السلة • الدفع عند الاستلام"
       }
     ]
   },

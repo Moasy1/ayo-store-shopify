@@ -1,7 +1,5 @@
 {% comment %}
-  AYO Store — Bespoke Product Card with Thumbnail Swatches & Inline Sneaker Size Selector
-  Usage:
-  {% render 'ayo-product-card', product: product, offer_role: 'sneaker' | 'bag' | '' %}
+  AYO Store — Bespoke Product Card with BOGO Dynamic FREE Highlight + Thumbnail Swatches
 {% endcomment %}
 
 {%- liquid
@@ -27,7 +25,7 @@
   class="ayo-card"
   data-ayo-card
   data-product-id="{{ product.id }}"
-  data-offer-role="{{ offer_role | default: '' }}"
+  data-offer-role="{{ offer_role | default: 'bogo' }}"
   data-has-sizes="{% if size_option_index != nil %}true{% else %}false{% endif %}"
 >
   <div class="ayo-card__media">
@@ -42,15 +40,9 @@
       </svg>
     </button>
 
-    {%- if offer_role == 'bag' -%}
-      <span class="ayo-card__badge" data-ayo-bag-badge>
-        {%- if is_ar -%}خصم ١٬٠٠٠ ج.م مع السنيكرز{%- else -%}-1,000 EGP w/ Sneakers{%- endif -%}
-      </span>
-    {%- elsif offer_role == 'sneaker' -%}
-      <span class="ayo-card__badge">
-        {%- if is_ar -%}مؤهل للعرض{%- else -%}Bundle Eligible{%- endif -%}
-      </span>
-    {%- endif -%}
+    <span class="ayo-card__badge" data-ayo-bogo-badge>
+      {%- if is_ar -%}قطعة + قطعة مجاناً{%- else -%}Buy 1 Get 1 FREE{%- endif -%}
+    </span>
 
     <a href="{{ product.url }}" class="ayo-card__link" aria-label="{{ product.title | escape }}">
       <img
@@ -97,15 +89,14 @@
       <p class="ayo-card__price" data-ayo-card-price>
         LE {{ current_variant.price | money_without_currency }}
       </p>
+      {%- if current_variant.compare_at_price > current_variant.price -%}
+        <span class="ayo-card__price--strike">LE {{ current_variant.compare_at_price | money_without_currency }}</span>
+      {%- endif -%}
     </div>
 
-    {%- if offer_role == 'bag' -%}
-      {%- assign bag_after = current_variant.price | minus: 100000 -%}
-      {%- if bag_after < 0 -%}{%- assign bag_after = 0 -%}{%- endif -%}
-      <span class="ayo-card__price-offer" data-ayo-bag-hint>
-        {%- if is_ar -%}مع السنيكرز:{%- else -%}With Sneakers:{%- endif -%} LE {{ bag_after | money_without_currency }}
-      </span>
-    {%- endif -%}
+    <span class="ayo-card__price-offer" data-ayo-bogo-hint>
+      {%- if is_ar -%}عرض رأس السنة • قطعة والثانية مجاناً{%- else -%}New Year BOGO &bull; 2nd item FREE{%- endif -%}
+    </span>
 
     {%- if color_option_index != nil -%}
       {%- assign seen_colors = '' -%}

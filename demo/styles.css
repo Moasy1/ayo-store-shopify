@@ -3204,3 +3204,226 @@ html[dir="rtl"] .save-ribbon::after {
   25% { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(8deg); }
   100% { opacity: 0; transform: translate(-50%, -110%) scale(1.35) rotate(-6deg); }
 }
+
+/* ==========================================================================
+   NEW YEAR'S 2027 BOGO DESIGN SYSTEM (Brand #543a83 + Champagne Gold #dfba8d)
+   ========================================================================== */
+
+.offer-banner--ny {
+  background: radial-gradient(circle at 85% 20%, rgba(223, 186, 141, 0.32) 0%, transparent 45%),
+              linear-gradient(135deg, #2d1c4d 0%, #543a83 55%, #3d2863 100%);
+  border-bottom: 1px solid rgba(223, 186, 141, 0.35);
+}
+
+.offer-banner--ny .offer-title,
+.offer-banner--ny .offer-subtitle {
+  color: #ffffff;
+}
+
+.offer-banner--ny .offer-subtitle strong {
+  color: #f6e2b3;
+}
+
+.offer-pill--ny {
+  background: linear-gradient(90deg, #dfba8d, #f5deb7);
+  color: #2d1c4d;
+}
+
+.offer-pill--ny .offer-pill__dot {
+  background: #543a83;
+}
+
+.ny-shimmer-badge {
+  background: linear-gradient(90deg, rgba(84, 58, 131, 0.94), rgba(61, 40, 99, 0.94));
+  border: 1px solid #dfba8d;
+  color: #f6e2b3;
+}
+
+.ny-bogo-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #dfba8d;
+  text-transform: uppercase;
+}
+
+.ny-bogo-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (min-width: 860px) {
+  .ny-bogo-formula {
+    justify-content: flex-start;
+  }
+}
+
+.ny-chip {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.ny-chip--free {
+  background: linear-gradient(90deg, #dfba8d, #f7e4bc);
+  border-color: #f7e4bc;
+  color: #2d1c4d;
+}
+
+.ny-plus {
+  color: #dfba8d;
+  font-weight: 800;
+}
+
+/* ---------- Live 2-Slot BOGO Pair Builder Dock ---------- */
+.bogo-builder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px;
+  max-width: 1320px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 860px) {
+  .bogo-builder {
+    gap: 16px;
+    padding: 18px 24px;
+  }
+}
+
+.bogo-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--stage);
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.18s ease;
+  min-width: 0;
+}
+
+.bogo-slot:hover,
+.bogo-slot.is-filled {
+  border-color: var(--ayo-purple);
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(84, 58, 131, 0.08);
+}
+
+.bogo-slot--free {
+  border-style: dashed;
+  border-color: #c7a675;
+  background: #fdf9f2;
+}
+
+.bogo-slot--free.is-next-prompt {
+  animation: bogoGlow 1.6s ease-in-out infinite;
+}
+
+.bogo-slot--free.is-filled {
+  border-style: solid;
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+@keyframes bogoGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(84, 58, 131, 0.28); }
+  50% { box-shadow: 0 0 0 5px rgba(223, 186, 141, 0.45); }
+}
+
+.bogo-slot__media {
+  width: 48px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bogo-slot__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.bogo-slot__num {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ayo-purple);
+}
+
+.bogo-slot__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bogo-slot__eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ayo-purple);
+}
+
+.bogo-slot--free.is-filled .bogo-slot__eyebrow {
+  color: var(--success);
+}
+
+.bogo-slot__title {
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bogo-slot__sub {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.bogo-free-pill {
+  position: absolute;
+  top: -8px;
+  inset-inline-end: 10px;
+  background: linear-gradient(90deg, #543a83, #7351ad);
+  color: #f6e2b3;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.06em;
+}
+
+.bogo-slot--free.is-filled .bogo-free-pill {
+  background: var(--success);
+  color: #ffffff;
+}
+
+/* Free Badge on Dynamic Cards */
+.save-pill-badge.is-free {
+  background: var(--success);
+  color: #ffffff;
+}

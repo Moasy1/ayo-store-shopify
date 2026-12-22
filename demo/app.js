@@ -1,8 +1,6 @@
 // ==========================================================================
-// AYO Store — Full Bilingual App + Dedicated Product Page + Live Nav/Footer + Geo Checkout
+// AYO Store — New Year 2027 BOGO (Buy 1 Get 1 Free) Bilingual Storefront Engine
 // ==========================================================================
-
-const DISCOUNT_AMOUNT = 1000;
 
 const DELIVERY_RATES = {
   cairo: { en: 'Cairo Standard Courier', ar: 'شحن القاهرة السريع', etaEn: '1–2 Business Days', etaAr: '١–٢ يوم عمل', fee: 65, sampleCity: 'Maadi, Cairo' },
@@ -16,7 +14,7 @@ const DELIVERY_RATES = {
 
 const I18N = {
   en: {
-    demoTitle: 'AYO Store • Bespoke Experience',
+    demoTitle: 'AYO Store • New Year 2027 BOGO',
     tabHome: 'Home Page',
     tabProduct: 'Product Page',
     tabAds: 'Ads Landing Page',
@@ -24,11 +22,11 @@ const I18N = {
     tabCheckout: 'Checkout',
     adsLinkLabel: 'Ads URL:',
     copyBtn: 'Copy',
-    announcement: 'FOR 5 DAYS ONLY • 1,000 EGP OFF ANY BAG WITH SELECTED SNEAKERS • PAY CASH WHEN YOUR ORDER ARRIVES',
+    announcement: "✨ NEW YEAR'S 2027 OFFER • BUY 1 GET 1 FREE ON SNEAKERS & BAGS • AUTO-APPLIED IN CART",
     langSwitch: 'عربي',
     hdrTrackOrder: 'Track order',
     navLinkHome: 'Home',
-    navLinkMatching: 'Matching',
+    navLinkMatching: 'New Year BOGO',
     navLinkCategory: 'Category ▾',
     catMenuSneakers: 'Sneakers',
     catMenuKids: 'Kids',
@@ -45,22 +43,20 @@ const I18N = {
     navLinkBestSeller: 'Best Seller',
     navLinkMySize: 'My size',
     navLinkWhatsapp: 'WhatsApp',
-    adsRouteLabel: 'Direct Ads Campaign Page:',
+    adsRouteLabel: 'Direct New Year Ads Page:',
     backToHome: 'View Full Home Page',
-    urgency: 'For 5 days only',
-    heroTitle: 'BAGS STARTING FROM 200 EGP',
-    heroSub: 'Get <strong>1,000 EGP OFF</strong> any bag with selected sneakers',
-    ruleAuto: 'Auto-applied in cart',
-    ruleNoCode: 'No code needed',
-    ruleOnce: 'Once per order',
-    step1Eyebrow: 'Step 01 — Pick Your Sneakers',
-    step1Title: 'Sneakers Collection',
-    step2Eyebrow: 'Step 02 — Pick Your Bag',
-    step2Title: 'Bags Collection',
-    marqueeTry: 'Try Before You Pay',
-    marqueeExchange: 'Easy Exchange',
-    marqueePhotos: 'Real Product Photos',
-    addedBadge: '✓ Added',
+    urgency: "New Year's Event • Limited Time",
+    nyKicker: 'MIX & MATCH SNEAKERS + BAGS',
+    heroTitle: 'BUY ONE, GET ONE FREE',
+    heroSub: 'Pick any <strong>2 styles</strong> &mdash; your 2nd item is <strong>100% FREE</strong> automatically at cart',
+    slot1Eyebrow: '1st Pick • Full Price',
+    slot1Title: 'Choose Sneakers or Bag',
+    slot1Sub: 'Browse Sneakers →',
+    slot2Eyebrow: '2nd Pick • 100% FREE',
+    slot2Title: 'Get Any Bag or Pair FREE',
+    slot2Sub: 'Browse Bags →',
+    freeBadge: 'FREE',
+    freeWord: 'FREE',
     miniStep1: '01. Sneakers',
     miniStep2: '02. Bags',
     reelsEyebrow: 'WATCH IN ACTION',
@@ -69,26 +65,23 @@ const I18N = {
     expandTikTok: 'Full-Screen TikTok',
     exitTikTok: 'Exit Full-Screen',
     shareReel: 'Share',
-    reelAudio1: 'Original Sound — AYO 5-Day Bag & Sneakers Event',
-    reelAudio2: 'Original Sound — Pair Sneakers + Any Bag',
-    reelAudio3: 'Original Sound — 5,000 EGP Budget Challenge',
+    reelAudio1: 'Original Sound — AYO New Year Buy 1 Get 1 Free',
+    reelAudio2: 'Original Sound — Pick Any 2 Styles, Pay For 1',
+    reelAudio3: 'Original Sound — New Year Capsule Drop',
     soundOff: 'Sound Off',
     soundOn: 'Sound On',
     nextReel: 'Next',
     topReel: 'Top',
-    reel1Tag: 'BAGS FROM 200 EGP',
-    reel2Tag: '1,000 EGP OFF AUTO',
-    reel3Tag: 'FULL SET UNDER 5K',
-    shopBagsBtn: 'Shop Bags →',
-    shopSneakersBtn: 'Shop Sneakers →',
-    buildBundleBtn: 'Build Your Set →',
-    swipeReelHint: 'Swipe up/down on mobile for next video • Tap sound to unmute',
-    col1Step: 'STEP 01',
-    col1Title: 'SELECTED SNEAKERS',
-    col1Desc: 'Pick your color swatch & EU size to qualify for 1,000 EGP OFF any bag',
-    col2Step: 'STEP 02',
+    reel1Tag: 'BUY 1 GET 1 FREE',
+    reel2Tag: '2ND ITEM 0 EGP',
+    reel3Tag: 'NEW YEAR DROP',
+    swipeReelHint: 'Swipe up/down like TikTok • Double-tap to heart • Tap product tag to shop',
+    col1Step: 'BOGO STEP 01',
+    col1Title: 'SNEAKERS COLLECTION',
+    col1Desc: 'Pick any sneaker — mix & match with another sneaker or bag to get 1 FREE',
+    col2Step: 'BOGO STEP 02',
     col2Title: 'BAGS COLLECTION',
-    col2Desc: 'Starting from <strong>LE 200.00</strong> when paired with any selected sneaker',
+    col2Desc: 'Pair with any item to get the equal or lower-priced item <strong>100% FREE (LE 0.00)</strong>',
     filterLabel: 'Filter',
     sortFeatured: 'Sort',
     sortLow: 'Price: Low to High',
@@ -102,7 +95,7 @@ const I18N = {
     cartPageTitle: 'YOUR SHOPPING BAG',
     continueShopping: '← Continue Shopping',
     navHome: 'HOME',
-    navOffer: 'OFFER',
+    navOffer: 'BOGO',
     navProduct: 'PRODUCT',
     navCheckout: 'CHECKOUT',
     navCart: 'BAG',
@@ -110,6 +103,7 @@ const I18N = {
     fullCartBtn: 'Full Cart',
     chooseSizeBtn: 'Choose Size & Add',
     addToCartBtn: 'Add To Cart',
+    claimFreeBtn: 'Claim FREE (LE 0.00)',
     buyNowBtn: 'Buy it now',
     soldOutBtn: 'Sold Out',
     selectSizePrompt: 'Select EU Size:',
@@ -117,45 +111,42 @@ const I18N = {
     tapYourSize: 'Tap your size',
     sizeGuideBtn: 'Not sure? Size guide ›',
     sizeGuideTitle: 'EU Footwear Size Guide',
-    completeBundleTitle: 'PAIR WITH THIS ITEM & SAVE 1,000 EGP',
-    bundleTagSneaker: 'Bundle Eligible',
-    bundleTagBag: '-1,000 EGP w/ Sneakers',
-    bagUnlockedTag: 'Unlocked: -1,000 EGP',
-    withSneakers: 'With Sneakers:',
+    completeBundleTitle: 'ADD A 2ND ITEM & GET IT FREE (NEW YEAR BOGO)',
+    bogoTagEligible: 'Buy 1 Get 1 FREE',
+    bogoFreeWithPick: 'FREE (LE 0.00) as 2nd item!',
+    bogoHigherHint: 'Makes your 1st item FREE!',
     peopleAlsoBuy: 'People Also Buy',
     quickAddBtn: '+ Add',
+    quickClaimFree: '+ Claim FREE',
     offWord: 'OFF',
     saveWord: 'Save',
     wasWord: 'Was',
     nowWord: 'now',
     sellingFast: 'Selling fast',
     orderWhatsapp: 'Order on WhatsApp',
-    reminderNeedBagTitle: 'You’re one bag away from saving 1,000 EGP!',
-    reminderNeedBagSub: 'Pick any bag from the Bags Collection to unlock your automatic discount.',
-    reminderNeedBagCta: 'Choose Your Bag',
-    reminderNeedSneakerTitle: 'You’re one pair of sneakers away from saving 1,000 EGP!',
-    reminderNeedSneakerSub: 'Add selected sneakers to get 1,000 EGP OFF your bag automatically.',
-    reminderNeedSneakerCta: 'Choose Your Sneakers',
-    reminderUnlockedTitle: '1,000 EGP Bundle Discount Unlocked!',
-    reminderUnlockedSub: 'Applied automatically before checkout — no promo code needed.',
-    reminderEmptyTitle: 'Save 1,000 EGP on any bag',
-    reminderEmptySub: 'Add 1 selected sneaker + 1 bag to get 1,000 EGP OFF automatically.',
-    emptyCart: 'Your bag is empty. Pick sneakers or a bag to start!',
-    subtotalLabel: 'Subtotal (Before Discount)',
-    discountLabel: 'Sneakers + Bag Offer (Auto)',
+    reminderNeed2ndTitle: '🎁 You’re 1 item away from getting it FREE!',
+    reminderNeed2ndSub: 'Pick any 2nd item (Sneaker or Bag) — the lower-priced one becomes 100% FREE.',
+    reminderNeed2ndCta: 'Pick Your FREE Item',
+    reminderUnlockedTitle: "✨ New Year's BOGO Unlocked! Your 2nd item is FREE",
+    reminderUnlockedSub: '100% OFF the lower-priced item applied automatically — no code needed.',
+    reminderEmptyTitle: "✨ New Year's Offer: Buy 1, Get 1 FREE",
+    reminderEmptySub: 'Add any 2 items from Sneakers & Bags — your 2nd item is 100% FREE automatically.',
+    emptyCart: 'Your bag is empty. Pick your 1st item to start your BOGO pair!',
+    subtotalLabel: 'Subtotal (Before BOGO)',
+    discountLabel: "New Year's BOGO (100% OFF)",
     deliveryLabel: 'Delivery Fee',
-    totalLabel: 'Total (After Discount)',
+    totalLabel: 'Total (After BOGO)',
     orderTotalLabel: 'Final Order Total',
-    ruleDisclaimer: 'Once per order • No code needed • Cannot combine with other discounts',
-    promoPlaceholder: 'Promo code (disabled during bundle)',
+    ruleDisclaimer: 'Applies to equal or lower-priced item • Once per order • No code needed',
+    promoPlaceholder: 'Promo code (disabled during BOGO)',
     applyBtn: 'Apply',
     checkoutBtn: 'Proceed to Checkout',
     removeBtn: 'Remove',
     sizeWord: 'Size',
     colorWord: 'Color',
-    trackerIdle: 'Pick <strong>1 Sneaker</strong> + <strong>1 Bag</strong> for <strong>1,000 EGP OFF</strong> automatically',
-    trackerUnlocked: '<strong>1,000 EGP OFF Unlocked!</strong> Auto-applied before checkout',
-    trackerBtnCart: 'Review Discount',
+    trackerIdle: "New Year's BOGO: Pick <strong>any 2 items</strong> &mdash; get the 2nd <strong>100% FREE</strong>",
+    trackerUnlocked: "<strong>New Year's BOGO Unlocked!</strong> 2nd item is FREE",
+    trackerBtnCart: 'Review FREE Item',
     checkoutTitle: 'EXPRESS CHECKOUT',
     backToCart: '← Back to Cart',
     geoHeading: 'Auto-Detect Delivery Location',
@@ -175,6 +166,9 @@ const I18N = {
     trustCod: 'Pay on delivery',
     trustExchange: 'Easy exchange',
     trustQuality: 'Premium Quality',
+    marqueeTry: 'Try Before You Pay',
+    marqueeExchange: 'Easy Exchange',
+    marqueePhotos: 'Real Product Photos',
     footerTagline: 'Shoes, bags & slippers',
     footerWaCta: 'Chat on WhatsApp',
     footerShopTitle: 'Shop',
@@ -194,7 +188,7 @@ const I18N = {
     footerCopyright: '© 2026 AYO Store Egypt • All rights reserved'
   },
   ar: {
-    demoTitle: 'AYO Store • تجربة مخصصة للعميل',
+    demoTitle: 'AYO Store • عرض رأس السنة ٢٠٢٧',
     tabHome: 'الرئيسية',
     tabProduct: 'صفحة المنتج',
     tabAds: 'صفحة الإعلان',
@@ -202,11 +196,11 @@ const I18N = {
     tabCheckout: 'الدفع',
     adsLinkLabel: 'رابط الإعلان:',
     copyBtn: 'نسخ',
-    announcement: 'لمدة ٥ أيام فقط • خصم ١٬٠٠٠ جنيه على أي شنطة مع سنيكرز مختارة • الدفع عند الاستلام',
+    announcement: '✨ عرض رأس السنة ٢٠٢٧ • اشتري قطعة واحصلي على الثانية مجاناً على السنيكرز والشنط • يطبق تلقائياً',
     langSwitch: 'English',
     hdrTrackOrder: 'تتبّعي طلبك',
     navLinkHome: 'الرئيسية',
-    navLinkMatching: 'أطقم متناسقة',
+    navLinkMatching: 'عرض رأس السنة',
     navLinkCategory: 'الأقسام ▾',
     catMenuSneakers: 'سنيكرز',
     catMenuKids: 'أطفال',
@@ -223,22 +217,20 @@ const I18N = {
     navLinkBestSeller: 'الأكثر مبيعاً',
     navLinkMySize: 'مقاسي',
     navLinkWhatsapp: 'واتساب',
-    adsRouteLabel: 'الرابط المباشر للحملات الإعلانية:',
+    adsRouteLabel: 'رابط إعلان رأس السنة المباشر:',
     backToHome: 'عرض الصفحة الرئيسية',
-    urgency: 'لمدة ٥ أيام فقط',
-    heroTitle: 'شنط تبدأ من ٢٠٠ جنيه',
-    heroSub: 'خصم <strong>١٬٠٠٠ جنيه</strong> على أي شنطة عند شراء سنيكرز مختارة',
-    ruleAuto: 'يطبق تلقائياً في السلة',
-    ruleNoCode: 'بدون كود خصم',
-    ruleOnce: 'مرة واحدة لكل أوردر',
-    step1Eyebrow: 'الخطوة ٠١ — اختاري السنيكرز',
-    step1Title: 'كولكشن السنيكرز',
-    step2Eyebrow: 'الخطوة ٠٢ — اختاري الشنطة',
-    step2Title: 'كولكشن الشنط',
-    marqueeTry: 'جرّبي قبل الدفع',
-    marqueeExchange: 'استبدال سهل',
-    marqueePhotos: 'صور حقيقية للمنتج',
-    addedBadge: '✓ تمت الإضافة',
+    urgency: 'عرض رأس السنة • لفترة محدودة',
+    nyKicker: 'اختاري من السنيكرز والشنط',
+    heroTitle: 'اشتري قطعة والثانية مجاناً',
+    heroSub: 'اختاري أي <strong>قطعتين</strong> &mdash; واحصلي على القطعة الثانية <strong>مجاناً ١٠٠٪</strong> تلقائياً في السلة',
+    slot1Eyebrow: 'القطعة الأولى • بالسعر الأصلي',
+    slot1Title: 'اختاري سنيكرز أو شنطة',
+    slot1Sub: 'تصفحي السنيكرز ←',
+    slot2Eyebrow: 'القطعة الثانية • مجاناً ١٠٠٪',
+    slot2Title: 'احصلي على الثانية مجاناً',
+    slot2Sub: 'تصفحي الشنط ←',
+    freeBadge: 'مجاناً',
+    freeWord: 'مجاناً',
     miniStep1: '٠١. السنيكرز',
     miniStep2: '٠٢. الشنط',
     reelsEyebrow: 'شاهدي العرض بالفيديو',
@@ -247,26 +239,23 @@ const I18N = {
     expandTikTok: 'وضع تيك توك الكامل',
     exitTikTok: 'إغلاق الشاشة الكاملة',
     shareReel: 'مشاركة',
-    reelAudio1: 'الصوت الأصلي — عرض AYO لـ ٥ أيام فقط',
-    reelAudio2: 'الصوت الأصلي — خصم ١٬٠٠٠ ج.م مع السنيكرز',
-    reelAudio3: 'الصوت الأصلي — تحدي الطقم تحت ٥ آلاف',
+    reelAudio1: 'الصوت الأصلي — عرض رأس السنة قطعة والثانية مجاناً',
+    reelAudio2: 'الصوت الأصلي — اختاري قطعتين وادفعي ثمن واحدة',
+    reelAudio3: 'الصوت الأصلي — تشكيلة رأس السنة',
     soundOff: 'تشغيل الصوت',
     soundOn: 'كتم الصوت',
     nextReel: 'التالي',
     topReel: 'الأول',
-    reel1Tag: 'شنط من ٢٠٠ ج.م',
-    reel2Tag: 'خصم ١٬٠٠٠ ج.م تلقائي',
-    reel3Tag: 'الطقم كامل تحت ٥ آلاف',
-    shopBagsBtn: 'تسوقي الشنط ←',
-    shopSneakersBtn: 'تسوقي السنيكرز ←',
-    buildBundleBtn: 'اختاري طقمك ←',
-    swipeReelHint: 'اسحبي لأعلى/أسفل للفيديو التالي • اضغطي على الصوت',
+    reel1Tag: 'قطعة والثانية مجاناً',
+    reel2Tag: 'الثانية بـ ٠ جنيه',
+    reel3Tag: 'عرض رأس السنة',
+    swipeReelHint: 'اسحبي لأعلى/أسفل مثل تيك توك • اضغطي مرتين للإعجاب',
     col1Step: 'الخطوة ٠١',
-    col1Title: 'سنيكرز مختارة',
-    col1Desc: 'اختاري اللون والمقاس للحصول على خصم ١٬٠٠٠ جنيه على أي شنطة',
+    col1Title: 'كولكشن السنيكرز',
+    col1Desc: 'اختاري أي سنيكرز — واجمعيها مع شنطة أو سنيكرز آخر واحصلي على واحدة مجاناً',
     col2Step: 'الخطوة ٠٢',
     col2Title: 'كولكشن الشنط',
-    col2Desc: 'تبدأ من <strong>٢٠٠ ج.م</strong> عند إضافتها مع سنيكرز من الكولكشن',
+    col2Desc: 'القطعة الأقل سعراً تصبح <strong>مجاناً ١٠٠٪ (٠ ج.م)</strong> تلقائياً في السلة',
     filterLabel: 'تصفية',
     sortFeatured: 'ترتيب',
     sortLow: 'السعر: من الأقل للأعلى',
@@ -288,6 +277,7 @@ const I18N = {
     fullCartBtn: 'عرض السلة',
     chooseSizeBtn: 'اختاري المقاس',
     addToCartBtn: 'أضيفي للسلة',
+    claimFreeBtn: 'احصلي عليها مجاناً (٠ ج.م)',
     buyNowBtn: 'اشتري دلوقتي',
     soldOutBtn: 'غير متوفر',
     selectSizePrompt: 'اختاري المقاس:',
@@ -295,45 +285,42 @@ const I18N = {
     tapYourSize: 'اضغطي على المقاس',
     sizeGuideBtn: 'غير متأكدة؟ دليل المقاسات ‹',
     sizeGuideTitle: 'دليل مقاسات الأحذية (EU)',
-    completeBundleTitle: 'كمّلي الطقم ووفري ١٬٠٠٠ جنيه',
-    bundleTagSneaker: 'مؤهل للعرض',
-    bundleTagBag: 'خصم ١٬٠٠٠ ج.م مع السنيكرز',
-    bagUnlockedTag: 'تم التفعيل: -١٬٠٠٠ ج.م',
-    withSneakers: 'مع السنيكرز:',
+    completeBundleTitle: 'أضيفي قطعة ثانية واحصلي عليها مجاناً',
+    bogoTagEligible: 'قطعة + قطعة مجاناً',
+    bogoFreeWithPick: 'مجاناً (٠ ج.م) كقطعة ثانية!',
+    bogoHigherHint: 'تجعل قطعتك الأولى مجاناً!',
     peopleAlsoBuy: 'يشتري العملاء أيضاً',
     quickAddBtn: '+ أضيفي',
+    quickClaimFree: '+ مجاناً',
     offWord: 'خصم',
     saveWord: 'وفري',
     wasWord: 'كان',
     nowWord: 'الآن',
     sellingFast: 'يباع بسرعة',
     orderWhatsapp: 'اطلبي واتساب',
-    reminderNeedBagTitle: 'باقي لك شنطة واحدة وتوفري ١٬٠٠٠ جنيه!',
-    reminderNeedBagSub: 'اختاري أي شنطة من كولكشن الشنط لتفعيل الخصم تلقائياً.',
-    reminderNeedBagCta: 'اختاري شنطتك',
-    reminderNeedSneakerTitle: 'باقي لك سنيكرز واحد وتوفري ١٬٠٠٠ جنيه!',
-    reminderNeedSneakerSub: 'أضيفي سنيكرز من الكولكشن للحصول على خصم ١٬٠٠٠ جنيه على الشنطة.',
-    reminderNeedSneakerCta: 'اختاري السنيكرز',
-    reminderUnlockedTitle: 'تم تفعيل خصم ١٬٠٠٠ جنيه بنجاح!',
-    reminderUnlockedSub: 'الخصم مطبق تلقائياً قبل الدفع — بدون كود خصم.',
-    reminderEmptyTitle: 'وفري ١٬٠٠٠ جنيه على أي شنطة',
-    reminderEmptySub: 'أضيفي سنيكرز + شنطة من الكولكشنين لتفعيل الخصم التلقائي.',
-    emptyCart: 'السلة فارغة حالياً. اختاري سنيكرز أو شنطة للبدء!',
-    subtotalLabel: 'الإجمالي قبل الخصم',
-    discountLabel: 'خصم العرض التلقائي (بدون كود)',
+    reminderNeed2ndTitle: '🎁 باقي لك قطعة واحدة وتحصلي عليها مجاناً!',
+    reminderNeed2ndSub: 'اختاري أي قطعة ثانية (سنيكرز أو شنطة) والأقل سعراً تصبح مجاناً ١٠٠٪.',
+    reminderNeed2ndCta: 'اختاري هديتك المجانية',
+    reminderUnlockedTitle: '✨ تم تفعيل عرض رأس السنة! القطعة الثانية مجاناً',
+    reminderUnlockedSub: 'خصم ١٠٠٪ على القطعة الأقل سعراً مطبق تلقائياً — بدون كود.',
+    reminderEmptyTitle: '✨ عرض رأس السنة: اشتري قطعة والثانية مجاناً',
+    reminderEmptySub: 'أضيفي أي قطعتين من السنيكرز والشنط لتحصلي على الثانية مجاناً تلقائياً.',
+    emptyCart: 'السلة فارغة حالياً. اختاري قطعتك الأولى لتبدأي عرض رأس السنة!',
+    subtotalLabel: 'الإجمالي قبل العرض',
+    discountLabel: 'عرض رأس السنة (الثانية مجاناً)',
     deliveryLabel: 'مصاريف الشحن',
-    totalLabel: 'الإجمالي بعد الخصم',
+    totalLabel: 'الإجمالي بعد العرض',
     orderTotalLabel: 'الإجمالي النهائي للطلب',
-    ruleDisclaimer: 'مرة واحدة لكل أوردر • بدون كود • لا يجمع مع خصومات أخرى',
+    ruleDisclaimer: 'يطبق على القطعة المساوية أو الأقل سعراً • مرة واحدة لكل أوردر • بدون كود',
     promoPlaceholder: 'كود الخصم (غير متاح مع العرض)',
     applyBtn: 'تطبيق',
     checkoutBtn: 'إتمام الطلب',
     removeBtn: 'حذف',
     sizeWord: 'مقاس',
     colorWord: 'اللون',
-    trackerIdle: 'اختاري <strong>سنيكرز</strong> + <strong>شنطة</strong> واحصلي على خصم <strong>١٬٠٠٠ ج.م</strong> تلقائياً',
-    trackerUnlocked: '<strong>تم تفعيل خصم ١٬٠٠٠ ج.م!</strong> مطبق تلقائياً قبل الدفع',
-    trackerBtnCart: 'مراجعة الخصم',
+    trackerIdle: 'عرض رأس السنة: اختاري <strong>أي قطعتين</strong> &mdash; والثانية <strong>مجاناً ١٠٠٪</strong>',
+    trackerUnlocked: '<strong>تم تفعيل عرض رأس السنة!</strong> القطعة الثانية مجاناً',
+    trackerBtnCart: 'مراجعة الهدية المجانية',
     checkoutTitle: 'إتمام الطلب السريع',
     backToCart: 'العودة للسلة →',
     geoHeading: 'تحديد موقع التوصيل تلقائياً',
@@ -353,6 +340,9 @@ const I18N = {
     trustCod: 'الدفع عند الاستلام',
     trustExchange: 'استبدال سهل',
     trustQuality: 'جودة عالية',
+    marqueeTry: 'جرّبي قبل الدفع',
+    marqueeExchange: 'استبدال سهل',
+    marqueePhotos: 'صور حقيقية للمنتج',
     footerTagline: 'أحذية وشنط وسليبر',
     footerWaCta: 'كلمينا واتساب',
     footerShopTitle: 'تسوقي',
@@ -534,38 +524,40 @@ function buildSaveRibbonHTML(currentPrice, comparePrice) {
   `;
 }
 
-// ---------- Bundle Offer Engine ----------
+// ---------- New Year BOGO Engine (Buy 1 Get 1 Free — Lower-Priced Item Free, Once Per Order) ----------
 function computeCartMetrics() {
   let rawSubtotal = 0;
-  let hasSneaker = false;
-  const bagItems = [];
+  let totalQty = 0;
+  const unitList = [];
 
   state.cart.forEach((entry) => {
     const prod = getProduct(entry.productId);
     if (!prod) return;
     rawSubtotal += prod.price * entry.qty;
-    if (prod.role === 'sneaker') hasSneaker = true;
-    if (prod.role === 'bag') bagItems.push({ entry, prod });
+    totalQty += entry.qty;
+    for (let q = 0; q < entry.qty; q += 1) {
+      unitList.push({ entry, prod, price: prod.price });
+    }
   });
 
-  const hasBag = bagItems.length > 0;
-  let discountAmount = 0;
-  let discountedBagVariantId = null;
-
-  if (hasSneaker && hasBag) {
-    const sortedBags = [...bagItems].sort((a, b) => a.prod.price - b.prod.price);
-    const targetBag = sortedBags[0];
-    discountedBagVariantId = targetBag.entry.variantId;
-    discountAmount = Math.min(DISCOUNT_AMOUNT, targetBag.prod.price);
-  }
+  // Sort units by price ascending -> when 2+ items are in cart, lowest-priced unit is 100% FREE
+  unitList.sort((a, b) => a.price - b.price);
+  const bogoUnlocked = totalQty >= 2;
+  const freeUnit = bogoUnlocked ? unitList[0] : null;
+  const paidUnit = bogoUnlocked ? unitList[unitList.length - 1] : (unitList[0] || null);
+  const discountAmount = freeUnit ? freeUnit.price : 0;
+  const freeVariantKey = freeUnit ? `${freeUnit.entry.variantId}__${freeUnit.entry.size}` : null;
 
   return {
-    totalQty: state.cart.reduce((sum, i) => sum + i.qty, 0),
+    totalQty,
     rawSubtotal,
-    hasSneaker,
-    hasBag,
+    bogoUnlocked,
+    needSecond: totalQty === 1,
+    singleItemPrice: totalQty === 1 ? unitList[0].price : 0,
+    paidUnit,
+    freeUnit,
+    freeVariantKey,
     discountAmount,
-    discountedBagVariantId,
     finalTotal: Math.max(0, rawSubtotal - discountAmount)
   };
 }
@@ -589,6 +581,55 @@ function applyStaticTranslations() {
   });
 }
 
+// ---------- Live 2-Slot BOGO Pair Builder Dock ----------
+function renderBogoBuilderDock(metrics) {
+  const s1Btn = document.getElementById('bogoSlot1Btn');
+  const s1Media = document.getElementById('bogoSlot1Media');
+  const s1Eyebrow = document.getElementById('bogoSlot1Eyebrow');
+  const s1Title = document.getElementById('bogoSlot1Title');
+  const s1Sub = document.getElementById('bogoSlot1Sub');
+
+  const s2Btn = document.getElementById('bogoSlot2Btn');
+  const s2Media = document.getElementById('bogoSlot2Media');
+  const s2Eyebrow = document.getElementById('bogoSlot2Eyebrow');
+  const s2Title = document.getElementById('bogoSlot2Title');
+  const s2Sub = document.getElementById('bogoSlot2Sub');
+  const freePill = document.getElementById('bogoFreePill');
+
+  if (metrics.paidUnit) {
+    const v1 = metrics.paidUnit.prod.variants.find((v) => v.id === metrics.paidUnit.entry.variantId) || metrics.paidUnit.prod.variants[0];
+    s1Btn.classList.add('is-filled');
+    s1Media.innerHTML = `<img src="${v1.img}" alt="${metrics.paidUnit.prod.title[state.lang]}" />`;
+    s1Eyebrow.textContent = `✓ ${t('slot1Eyebrow')}`;
+    s1Title.textContent = metrics.paidUnit.prod.title[state.lang];
+    s1Sub.textContent = formatMoney(metrics.paidUnit.price);
+  } else {
+    s1Btn.classList.remove('is-filled');
+    s1Media.innerHTML = `<span class="bogo-slot__num">01</span>`;
+    s1Eyebrow.textContent = t('slot1Eyebrow');
+    s1Title.textContent = t('slot1Title');
+    s1Sub.textContent = t('slot1Sub');
+  }
+
+  s2Btn.classList.remove('is-filled', 'is-next-prompt');
+  if (metrics.freeUnit) {
+    const v2 = metrics.freeUnit.prod.variants.find((v) => v.id === metrics.freeUnit.entry.variantId) || metrics.freeUnit.prod.variants[0];
+    s2Btn.classList.add('is-filled');
+    s2Media.innerHTML = `<img src="${v2.img}" alt="${metrics.freeUnit.prod.title[state.lang]}" />`;
+    s2Eyebrow.textContent = `✓ ${t('slot2Eyebrow')}`;
+    s2Title.textContent = metrics.freeUnit.prod.title[state.lang];
+    s2Sub.innerHTML = `<span class="price-strike">${formatMoney(metrics.freeUnit.price)}</span> <strong style="color:var(--success);">${formatMoney(0)}</strong>`;
+    freePill.textContent = `100% ${t('freeWord')}`;
+  } else {
+    if (metrics.needSecond) s2Btn.classList.add('is-next-prompt');
+    s2Media.innerHTML = `<span class="bogo-slot__num">02</span>`;
+    s2Eyebrow.textContent = t('slot2Eyebrow');
+    s2Title.textContent = metrics.needSecond ? t('reminderNeed2ndCta') : t('slot2Title');
+    s2Sub.textContent = t('slot2Sub');
+    freePill.textContent = t('freeBadge');
+  }
+}
+
 // ---------- Catalog Cards ----------
 function sortList(items, mode) {
   const copy = [...items];
@@ -601,14 +642,13 @@ function renderCardHTML(product, metrics) {
   const activeIdx = state.selectedVariants[product.id] || 0;
   const activeVar = product.variants[activeIdx] || product.variants[0];
   const isSaved = state.wishlist.has(product.id);
-  const bagAfterOffer = Math.max(0, product.price - DISCOUNT_AMOUNT);
   const isPickingSize = state.pickingSizeId === product.id;
-  const showDynamicUnlockedBagPrice = product.role === 'bag' && metrics.hasSneaker;
 
-  const effectivePrice = showDynamicUnlockedBagPrice ? bagAfterOffer : product.price;
-  const effectiveCompare = showDynamicUnlockedBagPrice ? product.price : product.compareAtPrice;
-  const pctBadge = effectiveCompare > effectivePrice
-    ? Math.round(((effectiveCompare - effectivePrice) / effectiveCompare) * 100)
+  // Dynamic BOGO highlight when 1 item is in cart!
+  const isFreeCandidate = metrics.needSecond && product.price <= metrics.singleItemPrice;
+  const isHigherCandidate = metrics.needSecond && product.price > metrics.singleItemPrice;
+  const pctBadge = product.compareAtPrice > product.price
+    ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
     : 0;
 
   return `
@@ -621,9 +661,11 @@ function renderCardHTML(product, metrics) {
         </button>
 
         ${
-          pctBadge > 0
+          isFreeCandidate
+            ? `<span class="save-pill-badge is-free">${t('freeBadge')}</span>`
+            : pctBadge > 0
             ? `<span class="save-pill-badge">-${pctBadge}%</span>`
-            : `<span class="ayo-card__tag">${t('bundleTagSneaker')}</span>`
+            : `<span class="ayo-card__tag">${t('bogoTagEligible')}</span>`
         }
 
         <img src="${activeVar.img}" alt="${product.title[state.lang]} - ${activeVar.color[state.lang]}" />
@@ -654,19 +696,23 @@ function renderCardHTML(product, metrics) {
 
         <div class="ayo-card__price-row">
           ${
-            showDynamicUnlockedBagPrice
+            isFreeCandidate
               ? `<span class="ayo-card__price--strike">${formatMoney(product.price)}</span>
-                 <span class="ayo-card__price--unlocked">${formatMoney(bagAfterOffer)}</span>`
+                 <span class="ayo-card__price--unlocked">${formatMoney(0)} (${t('freeWord')})</span>`
               : `<p class="ayo-card__price">${formatMoney(product.price)}</p>
                  <span class="ayo-card__price--strike">${formatMoney(product.compareAtPrice)}</span>`
           }
         </div>
 
-        ${
-          product.role === 'bag' && !showDynamicUnlockedBagPrice
-            ? `<span class="ayo-card__offer-hint">${t('withSneakers')} <strong>${formatMoney(bagAfterOffer)}</strong></span>`
-            : ''
-        }
+        <span class="ayo-card__offer-hint">
+          ${
+            isFreeCandidate
+              ? `<strong>${t('bogoFreeWithPick')}</strong>`
+              : isHigherCandidate
+              ? `<strong>${t('bogoHigherHint')}</strong>`
+              : t('bogoTagEligible')
+          }
+        </span>
 
         <div class="ayo-card__swatches">
           ${product.variants
@@ -692,7 +738,15 @@ function renderCardHTML(product, metrics) {
           data-quick-atc="${product.id}"
           ${!activeVar.available ? 'disabled' : ''}
         >
-          ${!activeVar.available ? t('soldOutBtn') : product.role === 'sneaker' ? t('chooseSizeBtn') : t('addToCartBtn')}
+          ${
+            !activeVar.available
+              ? t('soldOutBtn')
+              : product.role === 'sneaker'
+              ? t('chooseSizeBtn')
+              : isFreeCandidate
+              ? t('claimFreeBtn')
+              : t('addToCartBtn')
+          }
         </button>
       </div>
     </article>
@@ -730,15 +784,14 @@ function renderProductPage() {
   if (!prod.sizes.includes(state.pdpSize)) state.pdpSize = prod.sizes[0];
 
   const metrics = computeCartMetrics();
-  const bagUnlocked = prod.role === 'bag' && metrics.hasSneaker;
-  const displayPrice = bagUnlocked ? Math.max(0, prod.price - DISCOUNT_AMOUNT) : prod.price;
-  const displayCompare = bagUnlocked ? prod.price : prod.compareAtPrice;
+  const isFree = metrics.needSecond && prod.price <= metrics.singleItemPrice;
+  const displayPrice = isFree ? 0 : prod.price;
+  const displayCompare = isFree ? prod.price : prod.compareAtPrice;
   const pct = displayCompare > displayPrice ? Math.round(((displayCompare - displayPrice) / displayCompare) * 100) : 0;
   const isSaved = state.wishlist.has(prod.id);
 
-  // Complementary pairing products ("Complete the Bundle")
-  const complementary = PRODUCTS.filter((p) => p.role !== prod.role).slice(0, 4);
-  const waMessage = encodeURIComponent(`Hi AYO Store, I'd like to order ${prod.title.en} (${activeVar.color.en}, Size ${state.pdpSize})`);
+  const complementary = PRODUCTS.filter((p) => p.id !== prod.id).slice(0, 4);
+  const waMessage = encodeURIComponent(`Hi AYO Store, I'd like to order ${prod.title.en} (${activeVar.color.en}, Size ${state.pdpSize}) — New Year BOGO`);
 
   document.getElementById('productPageContainer').innerHTML = `
     <div class="pdp-breadcrumb">
@@ -754,7 +807,7 @@ function renderProductPage() {
     <div class="pdp-full-grid">
       <div class="pdp-gallery">
         <div class="pdp-gallery__main">
-          ${pct > 0 ? `<span class="save-pill-badge">-${pct}%</span>` : ''}
+          ${isFree ? `<span class="save-pill-badge is-free">${t('freeBadge')}</span>` : pct > 0 ? `<span class="save-pill-badge">-${pct}%</span>` : ''}
           <div class="pdp-gallery__tools">
             <button type="button" class="ayo-card__wish ${isSaved ? 'is-saved' : ''}" style="position:static;" data-wish-id="${prod.id}" aria-label="Wishlist">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -787,10 +840,10 @@ function renderProductPage() {
 
       <div>
         <h1 class="pdp-title">${prod.title[state.lang]}</h1>
-        <div class="pdp-brand-line">AYO Store &bull; ${varIdx + 1} / ${prod.variants.length}</div>
+        <div class="pdp-brand-line">AYO Store &bull; ${t('bogoTagEligible')} &bull; ${varIdx + 1} / ${prod.variants.length}</div>
 
         <div style="display:flex; align-items:baseline; gap:10px; margin:8px 0 4px;">
-          <div class="pdp-price" style="margin:0;">${formatMoney(displayPrice)}</div>
+          <div class="pdp-price" style="margin:0;">${isFree ? `${formatMoney(0)} (${t('freeWord')})` : formatMoney(displayPrice)}</div>
           ${displayCompare > displayPrice ? `<span class="price-strike" style="font-size:15px;">${formatMoney(displayCompare)}</span>` : ''}
         </div>
 
@@ -834,7 +887,7 @@ function renderProductPage() {
             <button type="button" data-pdp-qty="1">+</button>
           </div>
           <button type="button" class="checkout-btn" style="flex:1;" id="pdpAddBtn" ${!activeVar.available ? 'disabled' : ''}>
-            ${!activeVar.available ? t('soldOutBtn') : t('addToCartBtn')}
+            ${!activeVar.available ? t('soldOutBtn') : isFree ? t('claimFreeBtn') : t('addToCartBtn')}
           </button>
         </div>
 
@@ -871,25 +924,16 @@ function buildReminderHTML(metrics, inDrawer) {
   const goAction = (targetId) =>
     inDrawer ? `data-reminder-jump="${targetId}"` : `data-cart-jump="${targetId}"`;
 
-  if (metrics.hasSneaker && !metrics.hasBag) {
+  if (metrics.needSecond) {
     return `
       <div class="reminder-box">
-        <div class="reminder-box__title">${t('reminderNeedBagTitle')}</div>
-        <div class="reminder-box__sub">${t('reminderNeedBagSub')}</div>
-        <button type="button" class="reminder-box__btn" ${goAction('bagsSection')}>${t('reminderNeedBagCta')}</button>
+        <div class="reminder-box__title">${t('reminderNeed2ndTitle')}</div>
+        <div class="reminder-box__sub">${t('reminderNeed2ndSub')}</div>
+        <button type="button" class="reminder-box__btn" ${goAction('bagsSection')}>${t('reminderNeed2ndCta')}</button>
       </div>`;
   }
 
-  if (metrics.hasBag && !metrics.hasSneaker) {
-    return `
-      <div class="reminder-box">
-        <div class="reminder-box__title">${t('reminderNeedSneakerTitle')}</div>
-        <div class="reminder-box__sub">${t('reminderNeedSneakerSub')}</div>
-        <button type="button" class="reminder-box__btn" ${goAction('sneakersSection')}>${t('reminderNeedSneakerCta')}</button>
-      </div>`;
-  }
-
-  if (metrics.hasSneaker && metrics.hasBag) {
+  if (metrics.bogoUnlocked) {
     return `
       <div class="reminder-box is-unlocked">
         <div class="reminder-box__title">${t('reminderUnlockedTitle')}</div>
@@ -908,10 +952,13 @@ function buildPeopleAlsoBuyHTML(metrics) {
   const inCartProductIds = new Set(state.cart.map((c) => c.productId));
   const candidates = PRODUCTS.filter((p) => !inCartProductIds.has(p.id));
 
-  if (metrics.hasSneaker && !metrics.hasBag) {
-    candidates.sort((a, b) => (a.role === 'bag' ? -1 : 1) - (b.role === 'bag' ? -1 : 1));
-  } else if (metrics.hasBag && !metrics.hasSneaker) {
-    candidates.sort((a, b) => (a.role === 'sneaker' ? -1 : 1) - (b.role === 'sneaker' ? -1 : 1));
+  if (metrics.needSecond) {
+    // Highlight items <= singleItemPrice first so user sees instant FREE choices!
+    candidates.sort((a, b) => {
+      const aFree = a.price <= metrics.singleItemPrice ? 0 : 1;
+      const bFree = b.price <= metrics.singleItemPrice ? 0 : 1;
+      return aFree - bFree || b.price - a.price;
+    });
   }
 
   const picks = candidates.slice(0, 4);
@@ -924,18 +971,17 @@ function buildPeopleAlsoBuyHTML(metrics) {
         ${picks
           .map((p) => {
             const v = p.variants[0];
-            const showBundlePrice = p.role === 'bag' && metrics.hasSneaker;
-            const displayPrice = showBundlePrice ? Math.max(0, p.price - DISCOUNT_AMOUNT) : p.price;
+            const isFree = metrics.needSecond && p.price <= metrics.singleItemPrice;
             return `
               <div class="upsell-card">
                 <img src="${v.img}" alt="${p.title[state.lang]}" class="upsell-card__img" />
                 <div class="upsell-card__name">${p.title[state.lang]}</div>
-                <div class="upsell-card__price">
-                  ${formatMoney(displayPrice)}
-                  ${showBundlePrice ? `<span class="price-strike" style="font-size:10px;">${formatMoney(p.price)}</span>` : ''}
+                <div class="upsell-card__price" style="${isFree ? 'color:var(--success);' : ''}">
+                  ${isFree ? `${formatMoney(0)} (${t('freeWord')})` : formatMoney(p.price)}
+                  ${isFree ? `<span class="price-strike" style="font-size:10px;">${formatMoney(p.price)}</span>` : ''}
                 </div>
                 <button type="button" class="upsell-card__btn" data-upsell-add="${p.id}">
-                  ${t('quickAddBtn')}
+                  ${isFree ? t('quickClaimFree') : t('quickAddBtn')}
                 </button>
               </div>
             `;
@@ -958,11 +1004,12 @@ function buildItemsHTML(metrics) {
       const prod = getProduct(entry.productId);
       const variant = prod.variants.find((v) => v.id === entry.variantId) || prod.variants[0];
       const lineBefore = prod.price * entry.qty;
-      let isDiscountedLine = false;
+      const entryKey = `${entry.variantId}__${entry.size}`;
+      let isFreeLine = false;
       let lineAfter = lineBefore;
 
-      if (!discountShown && metrics.discountAmount > 0 && entry.variantId === metrics.discountedBagVariantId) {
-        isDiscountedLine = true;
+      if (!discountShown && metrics.discountAmount > 0 && entryKey === metrics.freeVariantKey) {
+        isFreeLine = true;
         discountShown = true;
         lineAfter = Math.max(0, lineBefore - metrics.discountAmount);
       }
@@ -975,20 +1022,20 @@ function buildItemsHTML(metrics) {
             <div class="cart-item__meta">${variant.color[state.lang]} &bull; ${t('sizeWord')} ${entry.size}</div>
             <div class="cart-item__pricing">
               ${
-                isDiscountedLine
+                isFreeLine
                   ? `<span class="price-strike">${formatMoney(lineBefore)}</span>
-                     <span class="price-current">${formatMoney(lineAfter)}</span>
-                     <span class="price-auto-tag">-${formatMoney(metrics.discountAmount)}</span>`
+                     <span class="price-current" style="color:var(--success);">${formatMoney(lineAfter)}</span>
+                     <span class="price-auto-tag">${entry.qty === 1 ? t('freeWord') : `-${formatMoney(metrics.discountAmount)}`}</span>`
                   : `<span class="price-current">${formatMoney(lineBefore)}</span>`
               }
             </div>
             <div>
               <div class="cart-qty">
-                <button type="button" data-qty-delta="-1" data-entry-key="${entry.variantId}__${entry.size}">-</button>
+                <button type="button" data-qty-delta="-1" data-entry-key="${entryKey}">-</button>
                 <span>${entry.qty}</span>
-                <button type="button" data-qty-delta="1" data-entry-key="${entry.variantId}__${entry.size}">+</button>
+                <button type="button" data-qty-delta="1" data-entry-key="${entryKey}">+</button>
               </div>
-              <button type="button" class="cart-remove" data-remove-key="${entry.variantId}__${entry.size}">${t('removeBtn')}</button>
+              <button type="button" class="cart-remove" data-remove-key="${entryKey}">${t('removeBtn')}</button>
             </div>
           </div>
         </div>
@@ -1135,31 +1182,26 @@ function renderCartAndBundleState() {
     el.textContent = metrics.totalQty;
   });
 
-  document.getElementById('step1Check').hidden = !metrics.hasSneaker;
-  document.getElementById('step2Check').hidden = !metrics.hasBag;
-  document.getElementById('miniStep1').classList.toggle('is-done', metrics.hasSneaker);
-  document.getElementById('miniStep2').classList.toggle('is-done', metrics.hasBag);
+  renderBogoBuilderDock(metrics);
+
+  document.getElementById('miniStep1').classList.toggle('is-done', metrics.totalQty >= 1);
+  document.getElementById('miniStep2').classList.toggle('is-done', metrics.bogoUnlocked);
 
   const tracker = document.getElementById('bundleTracker');
   const trackerText = document.getElementById('bundleTrackerText');
   const trackerBtn = document.getElementById('bundleTrackerAction');
   tracker.classList.remove('is-unlocked', 'is-partial');
 
-  if (metrics.hasSneaker && metrics.hasBag) {
+  if (metrics.bogoUnlocked) {
     tracker.classList.add('is-unlocked');
     trackerText.innerHTML = `${t('trackerUnlocked')} (${formatMoney(metrics.rawSubtotal)} &rarr; <strong>${formatMoney(metrics.finalTotal)}</strong>)`;
     trackerBtn.hidden = false;
     trackerBtn.textContent = t('trackerBtnCart');
-  } else if (metrics.hasSneaker) {
+  } else if (metrics.needSecond) {
     tracker.classList.add('is-partial');
-    trackerText.innerHTML = `<strong>${t('reminderNeedBagTitle')}</strong>`;
+    trackerText.innerHTML = `<strong>${t('reminderNeed2ndTitle')}</strong>`;
     trackerBtn.hidden = false;
-    trackerBtn.textContent = t('reminderNeedBagCta');
-  } else if (metrics.hasBag) {
-    tracker.classList.add('is-partial');
-    trackerText.innerHTML = `<strong>${t('reminderNeedSneakerTitle')}</strong>`;
-    trackerBtn.hidden = false;
-    trackerBtn.textContent = t('reminderNeedSneakerCta');
+    trackerBtn.textContent = t('reminderNeed2ndCta');
   } else {
     trackerText.innerHTML = t('trackerIdle');
     trackerBtn.hidden = true;
@@ -1199,7 +1241,7 @@ function addToCart(productId, variantIdx, size, qty = 1, skipDrawer = false) {
   if (!skipDrawer) openCartDrawer();
 
   const metrics = computeCartMetrics();
-  if (metrics.hasSneaker && metrics.hasBag) {
+  if (metrics.bogoUnlocked) {
     showToast(t('reminderUnlockedTitle'));
   } else {
     showToast(`${prod.title[state.lang]} (${variant.color[state.lang]})`);
@@ -1248,7 +1290,7 @@ function setView(viewName) {
     renderCheckoutView();
   }
 
-  if (viewName === 'offer') window.location.hash = '#/pages/sneakers-bag-offer';
+  if (viewName === 'offer') window.location.hash = '#/pages/new-year-bogo';
   else if (viewName === 'product') window.location.hash = `#/products/${state.activeProductId}`;
   else if (viewName === 'cart') window.location.hash = '#/cart';
   else if (viewName === 'checkout') window.location.hash = '#/checkout';
@@ -1312,7 +1354,6 @@ function showToast(msg) {
 
 // ---------- Event Listeners ----------
 document.addEventListener('click', (e) => {
-  // Mobile Nav Drawer
   if (e.target.closest('[data-close-nav]')) closeMobileNav();
 
   const viewBtn = e.target.closest('[data-view-target]');
@@ -1323,7 +1364,6 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // Nav Scroll to collection (ensuring Home view first)
   const navScroll = e.target.closest('[data-nav-scroll]');
   if (navScroll) {
     e.preventDefault();
@@ -1333,7 +1373,6 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // Budget Filter links from live header
   const budgetLink = e.target.closest('[data-budget-max],[data-budget-min]');
   if (budgetLink) {
     e.preventDefault();
@@ -1343,7 +1382,6 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // Policy links
   const policyLink = e.target.closest('[data-policy-toast]');
   if (policyLink) {
     e.preventDefault();
@@ -1351,7 +1389,6 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // PDP Full Page Controls
   const pdpVar = e.target.closest('[data-pdp-var]');
   if (pdpVar) {
     state.selectedVariants[state.activeProductId] = Number(pdpVar.dataset.pdpVar);
@@ -1409,7 +1446,7 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // TikTok Hero Video Sound Toggle (with active glow ring)
+  // TikTok Hero Video Sound Toggle
   const muteBtn = e.target.closest('[data-mute-reel]');
   if (muteBtn) {
     const idx = Number(muteBtn.dataset.muteReel);
@@ -1443,7 +1480,6 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // TikTok Like + Live Counter Increment
   const likeBtn = e.target.closest('[data-like-reel]');
   if (likeBtn) {
     const liked = likeBtn.classList.toggle('is-liked');
@@ -1462,7 +1498,6 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // TikTok Tap-to-Play/Pause + Double-Tap Heart Burst on Video Surface
   const reelVideo = e.target.closest('.reel-video');
   if (reelVideo) {
     const card = reelVideo.closest('.reel-card');
@@ -1471,7 +1506,6 @@ document.addEventListener('click', (e) => {
     card.dataset.lastTap = String(now);
 
     if (now - lastTap < 290) {
-      // Double-tap -> floating TikTok heart burst + ensure liked
       const rect = card.getBoundingClientRect();
       const heart = document.createElement('span');
       heart.className = 'reel-heart-burst';
@@ -1520,7 +1554,6 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // Swatch switch
   const sw = e.target.closest('[data-swatch-product]');
   if (sw) {
     state.selectedVariants[sw.dataset.swatchProduct] = Number(sw.dataset.swatchIdx);
@@ -1528,7 +1561,6 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // Inline Quick Size Pick (Sneakers)
   const sizePill = e.target.closest('[data-pick-size]');
   if (sizePill) {
     addToCart(sizePill.dataset.pickProduct, state.selectedVariants[sizePill.dataset.pickProduct] || 0, sizePill.dataset.pickSize);
@@ -1541,7 +1573,6 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // Wishlist toggle
   const wish = e.target.closest('[data-wish-id]');
   if (wish) {
     e.stopPropagation();
@@ -1553,7 +1584,6 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // Card CTA
   const atc = e.target.closest('[data-quick-atc]');
   if (atc && !atc.disabled) {
     const pid = atc.dataset.quickAtc;
@@ -1567,7 +1597,6 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // Clicking Card Image, Title, or TikTok Shop Anchor opens the full Product Page!
   const pdpTrigger = e.target.closest('[data-open-pdp]');
   if (pdpTrigger && !e.target.closest('.ayo-size-drawer')) {
     const fsWrap = document.getElementById('tiktokFeedWrap');
@@ -1592,8 +1621,6 @@ document.addEventListener('click', (e) => {
   const scrollTrigger = e.target.closest('[data-scroll-target]');
   if (scrollTrigger) {
     e.preventDefault();
-    document.querySelectorAll('.step-btn').forEach((b) => b.classList.remove('is-active'));
-    if (scrollTrigger.classList.contains('step-btn')) scrollTrigger.classList.add('is-active');
     document.getElementById(scrollTrigger.dataset.scrollTarget)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   }
@@ -1648,7 +1675,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Header Nav / Drawer / Size Guide / Newsletter Events
 document.getElementById('openMobileDrawerBtn').addEventListener('click', openMobileNav);
 document.getElementById('desktopSizeGuideBtn').addEventListener('click', openSizeGuide);
 document.getElementById('mobileSizeGuideBtn').addEventListener('click', openSizeGuide);
@@ -1663,7 +1689,6 @@ document.getElementById('footerNewsletterForm').addEventListener('submit', (e) =
   showToast(state.lang === 'ar' ? 'تم اشتراكك بنجاح في نشرة AYO!' : 'Subscribed to AYO Store drops!');
 });
 
-// Checkout Location & Governorate
 document.getElementById('detectLocationBtn').addEventListener('click', detectCustomerLocation);
 document.getElementById('chkGov').addEventListener('change', (e) => {
   state.governorate = e.target.value;
@@ -1688,7 +1713,7 @@ document.getElementById('checkoutForm').addEventListener('submit', (e) => {
   orderBox.hidden = false;
   orderBox.innerHTML = `
     <h2 style="margin:0 0 8px; color:var(--success);">&#10003; ${state.lang === 'ar' ? 'تم استلام طلبك بنجاح!' : 'Order Confirmed!'}</h2>
-    <p style="margin:0 0 6px; font-weight:700;">${state.lang === 'ar' ? 'رقم الطلب:' : 'Order Reference:'} #AYO-8421</p>
+    <p style="margin:0 0 6px; font-weight:700;">${state.lang === 'ar' ? 'رقم الطلب:' : 'Order Reference:'} #AYO-2027</p>
     <p style="margin:0 0 14px; font-size:13.5px; color:var(--ink-soft);">
       ${state.lang === 'ar' ? rate.ar : rate.en} (${formatMoney(rate.fee)}) &bull; ${state.lang === 'ar' ? 'الإجمالي:' : 'Total:'} <strong>${formatMoney(total)}</strong>
     </p>
@@ -1696,7 +1721,6 @@ document.getElementById('checkoutForm').addEventListener('submit', (e) => {
   `;
 });
 
-// Sort & Filters
 document.getElementById('sneakersSortSelect').addEventListener('change', (e) => {
   state.sortSneakers = e.target.value;
   renderCatalogs();
@@ -1708,9 +1732,8 @@ document.getElementById('bagsSortSelect').addEventListener('change', (e) => {
 
 document.getElementById('bundleTrackerAction').addEventListener('click', () => {
   const metrics = computeCartMetrics();
-  if (metrics.hasSneaker && metrics.hasBag) openCartDrawer();
-  else if (metrics.hasSneaker) document.getElementById('bagsSection').scrollIntoView({ behavior: 'smooth' });
-  else if (metrics.hasBag) document.getElementById('sneakersSection').scrollIntoView({ behavior: 'smooth' });
+  if (metrics.bogoUnlocked) openCartDrawer();
+  else document.getElementById('bagsSection').scrollIntoView({ behavior: 'smooth' });
 });
 
 document.getElementById('headerWishBtn').addEventListener('click', () => {
@@ -1725,21 +1748,22 @@ document.getElementById('langToggleBtn').addEventListener('click', () => {
 });
 
 document.getElementById('copyAdsLinkBtn').addEventListener('click', () => {
-  navigator.clipboard?.writeText('https://ayostoreegypt.com/pages/sneakers-bag-offer').catch(() => {});
-  showToast('https://ayostoreegypt.com/pages/sneakers-bag-offer');
+  navigator.clipboard?.writeText('https://ayostoreegypt.com/pages/new-year-bogo').catch(() => {});
+  showToast('https://ayostoreegypt.com/pages/new-year-bogo');
 });
 
-// 5-day Countdown Ticker
-let remainingSeconds = 4 * 86400 + 23 * 3600 + 59 * 60 + 42;
-setInterval(() => {
-  remainingSeconds = Math.max(0, remainingSeconds - 1);
-  document.getElementById('cdDays').textContent = String(Math.floor(remainingSeconds / 86400)).padStart(2, '0');
-  document.getElementById('cdHours').textContent = String(Math.floor((remainingSeconds % 86400) / 3600)).padStart(2, '0');
-  document.getElementById('cdMins').textContent = String(Math.floor((remainingSeconds % 3600) / 60)).padStart(2, '0');
-  document.getElementById('cdSecs').textContent = String(remainingSeconds % 60).padStart(2, '0');
-}, 1000);
+// Live Countdown to New Year's Eve / Jan 1 2027
+function updateNewYearCountdown() {
+  const target = new Date('2027-01-01T00:00:00+02:00').getTime();
+  const diffSec = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  document.getElementById('cdDays').textContent = String(Math.floor(diffSec / 86400)).padStart(2, '0');
+  document.getElementById('cdHours').textContent = String(Math.floor((diffSec % 86400) / 3600)).padStart(2, '0');
+  document.getElementById('cdMins').textContent = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+  document.getElementById('cdSecs').textContent = String(diffSec % 60).padStart(2, '0');
+}
+updateNewYearCountdown();
+setInterval(updateNewYearCountdown, 1000);
 
-// Dynamic TikTok Video Progress Bars, Active-Reel Observer & Fullscreen Mode
 function initTikTokDynamics() {
   const feedWrap = document.getElementById('tiktokFeedWrap');
   const grid = document.getElementById('tiktokGrid');
@@ -1751,9 +1775,7 @@ function initTikTokDynamics() {
     const fill = card.querySelector('.reel-progress__fill');
     if (!vid || !fill) return;
     vid.addEventListener('timeupdate', () => {
-      if (vid.duration) {
-        fill.style.width = `${(vid.currentTime / vid.duration) * 100}%`;
-      }
+      if (vid.duration) fill.style.width = `${(vid.currentTime / vid.duration) * 100}%`;
     });
   });
 
@@ -1800,11 +1822,10 @@ function initTikTokDynamics() {
 initTikTokDynamics();
 applyStaticTranslations();
 renderCartAndBundleState();
-if (window.location.hash.includes('sneakers-bag-offer')) {
+if (window.location.hash.includes('new-year-bogo') || window.location.hash.includes('sneakers-bag-offer')) {
   setView('offer');
 } else if (window.location.hash.includes('/products/')) {
-  const pid = window.location.hash.split('/products/')[1];
-  openProductPage(pid);
+  openProductPage(window.location.hash.split('/products/')[1]);
 } else if (window.location.hash.includes('cart')) {
   setView('cart');
 } else if (window.location.hash.includes('checkout')) {

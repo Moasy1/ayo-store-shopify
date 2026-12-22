@@ -7,12 +7,11 @@
     "checkout": "Proceed to Checkout"
   },
   "offer": {
-    "urgency": "For 5 days only",
-    "headline": "BAGS STARTING FROM 200 EGP",
-    "subheading": "Get 1,000 EGP OFF any bag with selected sneakers",
-    "need_bag": "You’re one bag away from saving 1,000 EGP!",
-    "choose_bag": "Choose Your Bag",
-    "need_sneaker": "You’re one pair of sneakers away from saving 1,000 EGP!",
-    "choose_sneakers": "Choose Your Sneakers"
+    "urgency": "New Year's 2027 Offer • Limited Time",
+    "headline": "BUY ONE, GET ONE FREE",
+    "subheading": "Mix & match any 2 styles from Sneakers & Bags — your 2nd item is 100% FREE automatically",
+    "need_second": "Pick 1 more item to unlock your FREE item!",
+    "choose_second": "Pick Your FREE Item",
+    "unlocked": "New Year's BOGO Unlocked — Your 2nd item is FREE!"
   }
 }

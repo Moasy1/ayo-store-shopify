@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AYO Store — Luxury Sneakers &amp; Bag Bundle Experience</title>
+  <title>AYO Store — New Year 2027 BOGO Offer (Buy 1 Get 1 Free)</title>
   <link rel="icon" type="image/png" href="./assets/ayo-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,15 +37,15 @@
       </div>
       <div class="demo-bar__url">
         <span data-i18n="adsLinkLabel">Ads URL:</span>
-        <code>ayostoreegypt.com/pages/sneakers-bag-offer</code>
+        <code>ayostoreegypt.com/pages/new-year-bogo</code>
         <button type="button" class="demo-copy-btn" id="copyAdsLinkBtn" data-i18n="copyBtn">Copy</button>
       </div>
     </div>
   </div>
 
-  <!-- Live Storefront Announcement Bar (Matches ayostoreegypt.com + 5-day bundle) -->
+  <!-- Storefront Announcement Bar -->
   <div class="announcement-bar">
-    <span id="announcementText" data-i18n="announcement">FOR 5 DAYS ONLY &bull; 1,000 EGP OFF ANY BAG WITH SELECTED SNEAKERS &bull; PAY CASH WHEN YOUR ORDER ARRIVES</span>
+    <span id="announcementText" data-i18n="announcement">✨ NEW YEAR'S 2027 OFFER &bull; BUY 1 GET 1 FREE ON SNEAKERS &amp; BAGS &bull; AUTO-APPLIED IN CART</span>
   </div>
 
   <!-- Bespoke AYO Header with Live Website Navigation -->
@@ -155,11 +155,11 @@
     </div>
   </aside>
 
-  <!-- Sticky Live Bundle Power Bar -->
+  <!-- Sticky Live BOGO Pair Power Bar -->
   <div class="bundle-sticky-bar" id="bundleTracker">
     <div class="bundle-sticky-bar__inner">
       <div class="bundle-sticky-bar__status">
-        <span class="bundle-gem" aria-hidden="true">&#9670;</span>
+        <span class="bundle-gem" aria-hidden="true">&#10022;</span>
         <span id="bundleTrackerText"></span>
       </div>
       <div class="bundle-sticky-bar__actions">
@@ -177,62 +177,71 @@
       <div class="ads-route-banner" id="adsRouteBanner" hidden>
         <span>
           <span data-i18n="adsRouteLabel">Direct Ads Campaign Page:</span>
-          <strong dir="ltr">/pages/sneakers-bag-offer</strong>
+          <strong dir="ltr">/pages/new-year-bogo</strong>
         </span>
         <button type="button" class="ads-route-banner__back" data-view-target="home" data-i18n="backToHome">View Full Home Page</button>
       </div>
 
-      <!-- 1. MAIN OFFER HERO SECTION -->
-      <section class="offer-hero" aria-label="Sneakers and Bag Bundle Offer">
-        <div class="offer-banner">
+      <!-- 1. NEW YEAR'S BOGO HERO SECTION -->
+      <section class="offer-hero offer-hero--ny" aria-label="New Year Buy One Get One Free Offer">
+        <div class="offer-banner offer-banner--ny">
           <div class="offer-banner__media">
-            <img src="./assets/hero-offer-banner.jpg" alt="Selected Leather Sneakers and Crossbody Bag Bundle" />
-            <div class="offer-banner__gem-badge">
-              <span>AYO CURATED SET</span>
+            <img id="heroBannerImg" src="./assets/hero-newyear-bogo.jpg" alt="AYO Store New Year 2027 Buy One Get One Free Offer" />
+            <div class="offer-banner__gem-badge ny-shimmer-badge">
+              <span>&#10022; NEW YEAR 2027 DROP</span>
             </div>
           </div>
 
           <div class="offer-banner__content">
             <div class="offer-urgency-row">
-              <span class="offer-pill">
+              <span class="offer-pill offer-pill--ny">
                 <span class="offer-pill__dot"></span>
-                <span data-i18n="urgency">For 5 days only</span>
+                <span data-i18n="urgency">New Year's Event &bull; Limited Time</span>
               </span>
-              <span class="offer-inline-cd" dir="ltr" aria-label="Countdown">
-                <span id="cdDays">04</span>d : <span id="cdHours">23</span>h : <span id="cdMins">59</span>m : <span id="cdSecs">42</span>s
+              <span class="offer-inline-cd" dir="ltr" aria-label="Countdown to New Year">
+                <span id="cdDays">09</span>d : <span id="cdHours">06</span>h : <span id="cdMins">41</span>m : <span id="cdSecs">16</span>s
               </span>
             </div>
 
-            <h1 class="offer-title" data-i18n="heroTitle">BAGS STARTING FROM 200 EGP</h1>
+            <div class="ny-bogo-kicker" data-i18n="nyKicker">MIX &amp; MATCH SNEAKERS + BAGS</div>
+
+            <h1 class="offer-title ny-offer-title" data-i18n="heroTitle">BUY ONE, GET ONE FREE</h1>
 
             <p class="offer-subtitle" data-i18n="heroSub">
-              Get <strong>1,000 EGP OFF</strong> any bag with selected sneakers
+              Pick any <strong>2 styles</strong> &mdash; your 2nd item is <strong>100% FREE</strong> automatically at cart
             </p>
+
+            <div class="ny-bogo-formula" aria-hidden="true">
+              <span class="ny-chip">1st Item</span>
+              <span class="ny-plus">+</span>
+              <span class="ny-chip ny-chip--free">2nd Item FREE (0 EGP)</span>
+            </div>
           </div>
         </div>
 
-        <!-- 2. TWO STEP BUTTONS DIRECTLY UNDER BANNER -->
-        <div class="offer-steps" role="navigation" aria-label="Bundle Steps">
-          <button type="button" class="step-btn is-active" id="stepSneakersBtn" data-scroll-target="sneakersSection">
-            <span class="step-btn__top">
-              <span class="step-btn__eyebrow" data-i18n="step1Eyebrow">Step 01 — Pick Your Sneakers</span>
-              <span class="step-btn__check" id="step1Check" hidden data-i18n="addedBadge">&check; Added</span>
-            </span>
-            <span class="step-btn__main">
-              <span data-i18n="step1Title">Sneakers Collection</span>
-              <span class="step-btn__arrow" aria-hidden="true">&rarr;</span>
-            </span>
+        <!-- 2. INNOVATIVE LIVE 2-SLOT BOGO PAIR BUILDER DIRECTLY UNDER BANNER -->
+        <div class="bogo-builder" role="region" aria-label="New Year BOGO Pair Builder">
+          <button type="button" class="bogo-slot is-active" id="bogoSlot1Btn" data-scroll-target="sneakersSection">
+            <div class="bogo-slot__media" id="bogoSlot1Media">
+              <span class="bogo-slot__num">01</span>
+            </div>
+            <div class="bogo-slot__info">
+              <span class="bogo-slot__eyebrow" id="bogoSlot1Eyebrow" data-i18n="slot1Eyebrow">1st Pick &bull; Full Price</span>
+              <strong class="bogo-slot__title" id="bogoSlot1Title" data-i18n="slot1Title">Choose Sneakers or Bag</strong>
+              <span class="bogo-slot__sub" id="bogoSlot1Sub" data-i18n="slot1Sub">Browse Sneakers &rarr;</span>
+            </div>
           </button>
 
-          <button type="button" class="step-btn" id="stepBagsBtn" data-scroll-target="bagsSection">
-            <span class="step-btn__top">
-              <span class="step-btn__eyebrow" data-i18n="step2Eyebrow">Step 02 — Pick Your Bag</span>
-              <span class="step-btn__check" id="step2Check" hidden data-i18n="addedBadge">&check; Added</span>
-            </span>
-            <span class="step-btn__main">
-              <span data-i18n="step2Title">Bags Collection</span>
-              <span class="step-btn__arrow" aria-hidden="true">&rarr;</span>
-            </span>
+          <button type="button" class="bogo-slot bogo-slot--free" id="bogoSlot2Btn" data-scroll-target="bagsSection">
+            <div class="bogo-slot__media" id="bogoSlot2Media">
+              <span class="bogo-slot__num">02</span>
+            </div>
+            <div class="bogo-slot__info">
+              <span class="bogo-slot__eyebrow" id="bogoSlot2Eyebrow" data-i18n="slot2Eyebrow">2nd Pick &bull; 100% FREE</span>
+              <strong class="bogo-slot__title" id="bogoSlot2Title" data-i18n="slot2Title">Get Any Bag or Pair FREE</strong>
+              <span class="bogo-slot__sub" id="bogoSlot2Sub" data-i18n="slot2Sub">Browse Bags &rarr;</span>
+            </div>
+            <span class="bogo-free-pill" id="bogoFreePill" data-i18n="freeBadge">FREE</span>
           </button>
         </div>
 
@@ -436,7 +445,7 @@
                 <button type="button" class="reel-shop-anchor" data-open-pdp="snk-noir-03">
                   <img src="./assets/sneaker-black.jpg" alt="The Noir Low" />
                   <div>
-                    <span class="reel-anchor-tag" data-i18n="reel2Tag">1,000 EGP OFF AUTO</span>
+                    <span class="reel-anchor-tag" data-i18n="reel2Tag">BUY 1 GET 1 FREE</span>
                     <strong class="reel-anchor-name">The Noir Low + Inez Set</strong>
                   </div>
                   <span class="reel-anchor-arrow">&rsaquo;</span>
@@ -517,12 +526,12 @@
         </div>
       </section>
 
-      <!-- Collection Section 1: Selected Sneakers -->
+      <!-- Collection Section 1: Sneakers -->
       <section class="collection-section" id="sneakersSection">
         <div class="collection-header">
-          <span class="collection-header__step" data-i18n="col1Step">STEP 01</span>
-          <h2 class="collection-header__title" data-i18n="col1Title">SELECTED SNEAKERS</h2>
-          <p class="collection-header__desc" data-i18n="col1Desc">Pick your color swatch &amp; EU size to qualify for 1,000 EGP OFF any bag</p>
+          <span class="collection-header__step" data-i18n="col1Step">BOGO STEP 01</span>
+          <h2 class="collection-header__title" data-i18n="col1Title">SNEAKERS COLLECTION</h2>
+          <p class="collection-header__desc" data-i18n="col1Desc">Pick any sneaker — mix &amp; match with another sneaker or bag to get 1 FREE</p>
         </div>
 
         <div class="ayo-toolbar">
@@ -561,12 +570,12 @@
         <div class="ayo-grid" id="sneakersGrid"></div>
       </section>
 
-      <!-- Collection Section 2: Bags Collection -->
+      <!-- Collection Section 2: Bags -->
       <section class="collection-section" id="bagsSection">
         <div class="collection-header">
-          <span class="collection-header__step" data-i18n="col2Step">STEP 02</span>
+          <span class="collection-header__step" data-i18n="col2Step">BOGO STEP 02</span>
           <h2 class="collection-header__title" data-i18n="col2Title">BAGS COLLECTION</h2>
-          <p class="collection-header__desc" data-i18n="col2Desc">Starting from <strong>LE 200.00</strong> when paired with any selected sneaker</p>
+          <p class="collection-header__desc" data-i18n="col2Desc">Pair with any item to get the equal or lower-priced item <strong>100% FREE (LE 0.00)</strong></p>
         </div>
 
         <div class="ayo-toolbar">

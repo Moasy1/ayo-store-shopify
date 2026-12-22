@@ -30,7 +30,8 @@
             {%- for p in upsell_col.products limit: 6 -%}
               {%- assign v = p.selected_or_first_available_variant -%}
               <div class="ayo-upsell-card" data-upsell-product-id="{{ p.id }}">
-                <img src="{{ p.featured_image | image_url: width: 240 }}" alt="{{ p.title | escape }}" loading="lazy">
+                {%- assign upsell_img = p.images.first | default: p.featured_image -%}
+                <img src="{{ upsell_img | image_url: width: 240 }}" alt="{{ p.title | escape }}" loading="lazy">
                 <div class="ayo-upsell-card__title">{{ p.title }}</div>
                 <div class="ayo-upsell-card__price">LE {{ v.price | money_without_currency }}</div>
                 <button

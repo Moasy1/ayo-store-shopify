@@ -3,9 +3,9 @@
     "offer_hero": {
       "type": "ayo-offer-hero",
       "settings": {
-        "heading": "BAGS STARTING FROM 200 EGP",
-        "subheading": "Get <strong>1,000 EGP OFF</strong> any bag with selected sneakers",
-        "urgency_text": "For 5 days only",
+        "heading": "BUY ONE, GET ONE FREE",
+        "subheading": "Pick any <strong>2 styles</strong> — your 2nd item is <strong>100% FREE</strong> automatically at cart",
+        "urgency_text": "New Year's Event • Limited Time",
         "sneakers_url": "#sneakers-collection",
         "bags_url": "#bags-collection"
       }
