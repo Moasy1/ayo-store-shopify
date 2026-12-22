@@ -219,13 +219,13 @@
       }
     }
 
-    // Update Product Cards dynamically: when Sneakers are in Cart, every Bag flips to FREE (LE 0.00)!
+    // Update Product Cards dynamically: ONLY for products in the configured Sneakers/Bags collections
     document.querySelectorAll('[data-ayo-card]').forEach((card) => {
       const priceRow = card.querySelector('[data-ayo-price-row]');
       const badge = card.querySelector('[data-ayo-bogo-badge]');
       const hint = card.querySelector('[data-ayo-bogo-hint]');
-      const role = card.dataset.offerRole || 'bogo';
-      if (!priceRow) return;
+      const role = card.dataset.offerRole || '';
+      if (!priceRow || (role !== 'sneaker' && role !== 'bag')) return;
 
       const raw = Number(priceRow.dataset.rawPrice || 0);
       const isFreeCandidate = bogo.needBag && role === 'bag' && raw > 0;
