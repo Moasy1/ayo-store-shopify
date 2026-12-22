@@ -126,12 +126,29 @@
                       <img src="{{ swatch_img | image_url: width: 140 }}" alt="{{ value | escape }}" style="width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply;">
                     </button>
                   {%- else -%}
+                    {%- assign val_available = false -%}
+                    {%- for v in product.variants -%}
+                      {%- if v.available and v.options[opt_idx] == value -%}
+                        {%- assign other_match = true -%}
+                        {%- for ov in current_variant.options -%}
+                          {%- assign oi = forloop.index0 -%}
+                          {%- if oi != opt_idx and v.options[oi] != ov -%}
+                            {%- assign other_match = false -%}
+                          {%- endif -%}
+                        {%- endfor -%}
+                        {%- if other_match -%}
+                          {%- assign val_available = true -%}
+                          {%- break -%}
+                        {%- endif -%}
+                      {%- endif -%}
+                    {%- endfor -%}
                     <button
                       type="button"
                       data-ayo-opt-idx="{{ opt_idx }}"
                       data-ayo-opt-val="{{ value | escape }}"
+                      data-ayo-size-pill
                       class="ayo-size-pill{% if option.selected_value == value %} is-active{% endif %}"
-                      style="min-width:44px; padding:8px 12px;{% if option.selected_value == value %} border-color:#543a83; background:#f5f0fb; color:#543a83;{% endif %}"
+                      style="min-width:44px; padding:8px 12px;{% unless val_available %} display:none;{% endunless %}{% if option.selected_value == value %} border-color:#543a83; background:#f5f0fb; color:#543a83;{% endif %}"
                     >
                       {{ value }}
                     </button>
@@ -143,7 +160,15 @@
         </div>
       {%- endunless -%}
 
-      <div style="display:flex; gap:10px; align-items:stretch; margin-top:14px;">
+      <div id="ayoPdpStockBadge" style="margin:6px 0 4px; font-size:12.5px; font-weight:700; min-height:18px;">
+        {%- if current_variant.available and current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= 5 -%}
+          <span style="display:inline-flex;align-items:center;gap:5px;color:#c22d48;background:#fff0f3;border:1px solid #f7c2cc;padding:4px 10px;border-radius:999px;">
+            &#128293; {% if is_ar %}متبقي {{ current_variant.inventory_quantity }} فقط في المخزون!{% else %}Only {{ current_variant.inventory_quantity }} left in stock!{% endif %}
+          </span>
+        {%- endif -%}
+      </div>
+
+      <div style="display:flex; gap:10px; align-items:stretch; margin-top:10px;">
         <div style="display:inline-flex; align-items:center; border:1px solid #eae4dc; border-radius:5px; background:#fff;">
           <button type="button" data-ayo-pdp-qty="-1" aria-label="Decrease quantity" style="background:none; border:none; width:36px; height:44px; font-size:16px; cursor:pointer;">-</button>
           <span id="ayoPdpQtyVal" style="min-width:26px; text-align:center; font-size:13px; font-weight:700;">1</span>
@@ -227,11 +252,116 @@
     }, { passive: true });
 
     const selected = {{ current_variant.options | json }};
+    const isAr = {{ is_ar | json }};
+    const variantStock = {
+      {%- for v in product.variants -%}
+        "{{ v.id }}": {
+          qty: {{ v.inventory_quantity | default: 0 }},
+          tracked: {% if v.inventory_management == 'shopify' and v.inventory_policy == 'deny' %}true{% else %}false{% endif %}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    };
     const atcBtn = document.getElementById('ayoPdpAtcBtn');
     const priceEl = document.getElementById('ayoPdpPrice');
     const compareEl = document.getElementById('ayoPdpCompare');
+    const stockBadgeEl = document.getElementById('ayoPdpStockBadge');
     const qtyEl = document.getElementById('ayoPdpQtyVal');
     let qty = 1;
+
+    function findSelectedVariant() {
+      return variants.find((v) => v.options.every((opt, i) => opt === selected[i]));
+    }
+
+    function syncAvailableSizes() {
+      const sizePills = Array.from(root.querySelectorAll('[data-ayo-size-pill]'));
+      if (!sizePills.length) return;
+      const sizeIndices = Array.from(new Set(sizePills.map((b) => Number(b.dataset.ayoOptIdx))));
+
+      sizeIndices.forEach((sIdx) => {
+        const pillsForIdx = sizePills.filter((b) => Number(b.dataset.ayoOptIdx) === sIdx);
+        let firstAvailableVal = null;
+        let currentIsAvailable = false;
+
+        pillsForIdx.forEach((b) => {
+          const val = b.dataset.ayoOptVal;
+          const avail = variants.some((v) =>
+            v.available &&
+            v.options[sIdx] === val &&
+            v.options.every((opt, i) => i === sIdx || opt === selected[i])
+          );
+          b.style.display = avail ? '' : 'none';
+          if (avail && firstAvailableVal === null) firstAvailableVal = val;
+          if (avail && selected[sIdx] === val) currentIsAvailable = true;
+        });
+
+        if (!currentIsAvailable && firstAvailableVal !== null) {
+          selected[sIdx] = firstAvailableVal;
+        }
+
+        pillsForIdx.forEach((b) => {
+          const active = b.dataset.ayoOptVal === selected[sIdx];
+          b.classList.toggle('is-active', active);
+          b.style.borderColor = active ? '#543a83' : '';
+          b.style.background = active ? '#f5f0fb' : '';
+          b.style.color = active ? '#543a83' : '';
+        });
+
+        const lbl = root.querySelector(`[data-option-label="${sIdx}"]`);
+        if (lbl) lbl.textContent = selected[sIdx];
+      });
+    }
+
+    function updateVariantUI(match) {
+      if (!match) return;
+      const stock = variantStock[String(match.id)];
+      if (stock && stock.tracked && stock.qty > 0 && qty > stock.qty) {
+        qty = stock.qty;
+        if (qtyEl) qtyEl.textContent = String(qty);
+      }
+      if (atcBtn) {
+        atcBtn.dataset.variantId = match.id;
+        atcBtn.dataset.quantity = String(qty);
+        atcBtn.disabled = !match.available;
+        atcBtn.textContent = match.available
+          ? (isAr ? 'أضيفي للسلة' : 'Add To Cart')
+          : (isAr ? 'غير متوفر' : 'Sold Out');
+      }
+      if (stockBadgeEl) {
+        if (match.available && stock && stock.tracked && stock.qty > 0 && stock.qty <= 5) {
+          const msg = isAr ? `متبقي ${stock.qty} فقط في المخزون!` : `Only ${stock.qty} left in stock!`;
+          stockBadgeEl.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px;color:#c22d48;background:#fff0f3;border:1px solid #f7c2cc;padding:4px 10px;border-radius:999px;">&#128293; ${msg}</span>`;
+        } else {
+          stockBadgeEl.innerHTML = '';
+        }
+      }
+      if (priceEl) {
+        priceEl.textContent = `LE ${(match.price / 100).toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+      }
+      if (compareEl) {
+        if (match.compare_at_price && match.compare_at_price > match.price) {
+          compareEl.style.display = '';
+          compareEl.textContent = `LE ${(match.compare_at_price / 100).toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+        } else {
+          compareEl.style.display = 'none';
+        }
+      }
+      if (match.featured_image) {
+        const matchId = match.featured_image.id ? String(match.featured_image.id) : '';
+        let thumbIdx = matchId ? thumbs.findIndex((t) => t.dataset.ayoThumbId === matchId) : -1;
+        if (thumbIdx < 0 && match.featured_image.src) {
+          const matchFile = match.featured_image.src.split('?')[0].split('/').pop();
+          thumbIdx = thumbs.findIndex((t) => (t.dataset.ayoThumbSrc || '').includes(matchFile));
+        }
+        if (thumbIdx >= 0) {
+          setGalleryIndex(thumbIdx);
+        } else if (imgEl && match.featured_image.src) {
+          imgEl.src = match.featured_image.src;
+        }
+      }
+    }
+
+    syncAvailableSizes();
+    updateVariantUI(findSelectedVariant());
 
     root.addEventListener('click', (e) => {
       // Gallery thumbnail click
@@ -251,7 +381,10 @@
       // Quantity +/-
       const qtyBtn = e.target.closest('[data-ayo-pdp-qty]');
       if (qtyBtn) {
-        qty = Math.max(1, qty + Number(qtyBtn.dataset.ayoPdpQty));
+        const match = findSelectedVariant();
+        const stock = match ? variantStock[String(match.id)] : null;
+        const maxQty = stock && stock.tracked && stock.qty > 0 ? stock.qty : 99;
+        qty = Math.min(maxQty, Math.max(1, qty + Number(qtyBtn.dataset.ayoPdpQty)));
         if (qtyEl) qtyEl.textContent = String(qty);
         if (atcBtn) atcBtn.dataset.quantity = String(qty);
         return;
@@ -278,37 +411,8 @@
       const lbl = root.querySelector(`[data-option-label="${idx}"]`);
       if (lbl) lbl.textContent = val;
 
-      const match = variants.find((v) => v.options.every((opt, i) => opt === selected[i]));
-      if (match) {
-        if (atcBtn) {
-          atcBtn.dataset.variantId = match.id;
-          atcBtn.disabled = !match.available;
-        }
-        if (priceEl) {
-          priceEl.textContent = `LE ${(match.price / 100).toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-        }
-        if (compareEl) {
-          if (match.compare_at_price && match.compare_at_price > match.price) {
-            compareEl.style.display = '';
-            compareEl.textContent = `LE ${(match.compare_at_price / 100).toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-          } else {
-            compareEl.style.display = 'none';
-          }
-        }
-        if (match.featured_image) {
-          const matchId = match.featured_image.id ? String(match.featured_image.id) : '';
-          let thumbIdx = matchId ? thumbs.findIndex((t) => t.dataset.ayoThumbId === matchId) : -1;
-          if (thumbIdx < 0 && match.featured_image.src) {
-            const matchFile = match.featured_image.src.split('?')[0].split('/').pop();
-            thumbIdx = thumbs.findIndex((t) => (t.dataset.ayoThumbSrc || '').includes(matchFile));
-          }
-          if (thumbIdx >= 0) {
-            setGalleryIndex(thumbIdx);
-          } else if (imgEl && match.featured_image.src) {
-            imgEl.src = match.featured_image.src;
-          }
-        }
-      }
+      syncAvailableSizes();
+      updateVariantUI(findSelectedVariant());
     });
   })();
 </script>

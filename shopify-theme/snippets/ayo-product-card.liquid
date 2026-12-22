@@ -84,15 +84,16 @@
         </div>
         <div class="ayo-size-grid">
           {%- for variant in product.variants -%}
-            <button
-              type="button"
-              class="ayo-size-pill"
-              data-ayo-pick-variant="{{ variant.id }}"
-              data-variant-color="{% if color_option_index != nil %}{{ variant.options[color_option_index] | escape }}{% endif %}"
-              {% unless variant.available %}disabled{% endunless %}
-            >
-              {{ variant.options[size_option_index] }}
-            </button>
+            {%- if variant.available -%}
+              <button
+                type="button"
+                class="ayo-size-pill"
+                data-ayo-pick-variant="{{ variant.id }}"
+                data-variant-color="{% if color_option_index != nil %}{{ variant.options[color_option_index] | escape }}{% endif %}"
+              >
+                {{ variant.options[size_option_index] }}
+              </button>
+            {%- endif -%}
           {%- endfor -%}
         </div>
       </div>
