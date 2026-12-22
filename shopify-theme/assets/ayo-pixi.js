@@ -324,7 +324,31 @@
     }
   });
 
+  function initCountdowns() {
+    const els = document.querySelectorAll('[data-ayo-countdown]');
+    if (!els.length) return;
+    function tick() {
+      const now = Date.now();
+      els.forEach((el) => {
+        const raw = el.getAttribute('data-ayo-countdown') || '2027-01-01T00:00:00+02:00';
+        const target = new Date(raw).getTime();
+        const diffSec = Number.isFinite(target) ? Math.max(0, Math.floor((target - now) / 1000)) : 0;
+        const d = el.querySelector('[data-cd-days]');
+        const h = el.querySelector('[data-cd-hours]');
+        const m = el.querySelector('[data-cd-mins]');
+        const s = el.querySelector('[data-cd-secs]');
+        if (d) d.textContent = String(Math.floor(diffSec / 86400)).padStart(2, '0');
+        if (h) h.textContent = String(Math.floor((diffSec % 86400) / 3600)).padStart(2, '0');
+        if (m) m.textContent = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+        if (s) s.textContent = String(diffSec % 60).padStart(2, '0');
+      });
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    initCountdowns();
     refreshCartUI().catch(() => {});
   });
 })();

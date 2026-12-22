@@ -3215,13 +3215,69 @@ html[dir="rtl"] .save-ribbon::after {
   border-bottom: 1px solid rgba(223, 186, 141, 0.35);
 }
 
-.offer-banner--ny .offer-title,
-.offer-banner--ny .offer-subtitle {
+.offer-banner--ny .offer-title {
   color: #ffffff;
+  text-shadow: 0 2px 14px rgba(20, 9, 38, 0.38);
+}
+
+.offer-banner--ny .offer-subtitle {
+  color: rgba(255, 255, 255, 0.94);
 }
 
 .offer-banner--ny .offer-subtitle strong {
+  color: #ffe39e;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 227, 158, 0.5);
+  text-underline-offset: 3px;
+}
+
+.ny-countdown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 2px 0;
+}
+
+@media (min-width: 860px) {
+  .ny-countdown {
+    justify-content: flex-start;
+  }
+}
+
+.ny-cd-box {
+  min-width: 50px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(22, 11, 42, 0.55);
+  border: 1px solid rgba(246, 226, 179, 0.5);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+}
+
+.ny-cd-box span {
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.ny-cd-box small {
+  margin-top: 2px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   color: #f6e2b3;
+}
+
+.ny-cd-sep {
+  font-size: 16px;
+  font-weight: 800;
+  color: #f6e2b3;
+  padding-bottom: 10px;
 }
 
 .offer-pill--ny {
@@ -3243,7 +3299,7 @@ html[dir="rtl"] .save-ribbon::after {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.18em;
-  color: #dfba8d;
+  color: #f9e6be;
   text-transform: uppercase;
 }
 

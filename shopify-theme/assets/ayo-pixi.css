@@ -1259,9 +1259,134 @@ html[dir="rtl"] .ayo-step-arrow {
 
 /* ---------- New Year 2027 BOGO Hero & Live 2-Slot Pair Builder (Shopify Theme) ---------- */
 .ayo-offer-banner--ny {
-  background: radial-gradient(circle at 85% 20%, rgba(223, 186, 141, 0.32) 0%, transparent 45%),
-              linear-gradient(135deg, #2d1c4d 0%, #543a83 55%, #3d2863 100%);
-  border-bottom: 1px solid rgba(223, 186, 141, 0.35);
+  background: radial-gradient(circle at 85% 20%, rgba(223, 186, 141, 0.34) 0%, transparent 45%),
+              linear-gradient(135deg, #2b1a4a 0%, #543a83 56%, #3b2662 100%);
+  border-bottom: 1px solid rgba(223, 186, 141, 0.4);
+}
+
+.ayo-offer-banner--ny .ayo-offer-heading {
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(20, 9, 38, 0.38);
+}
+
+.ayo-offer-banner--ny .ayo-offer-subheading {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.ayo-offer-banner--ny .ayo-offer-subheading strong {
+  color: #ffe39e !important;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 227, 158, 0.5);
+  text-underline-offset: 3px;
+}
+
+.ayo-ny-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #f9e6be;
+  text-transform: uppercase;
+}
+
+.ayo-offer-urgency-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+@media (min-width: 860px) {
+  .ayo-offer-urgency-row {
+    justify-content: flex-start;
+  }
+}
+
+.ayo-ny-countdown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 2px 0;
+}
+
+@media (min-width: 860px) {
+  .ayo-ny-countdown {
+    justify-content: flex-start;
+  }
+}
+
+.ayo-ny-cd-box {
+  min-width: 50px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(22, 11, 42, 0.55);
+  border: 1px solid rgba(246, 226, 179, 0.5);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+}
+
+.ayo-ny-cd-box span {
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.ayo-ny-cd-box small {
+  margin-top: 2px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #f6e2b3;
+}
+
+.ayo-ny-cd-sep {
+  font-size: 16px;
+  font-weight: 800;
+  color: #f6e2b3;
+  padding-bottom: 10px;
+}
+
+.ayo-ny-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (min-width: 860px) {
+  .ayo-ny-formula {
+    justify-content: flex-start;
+  }
+}
+
+.ayo-ny-chip {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.ayo-ny-plus {
+  color: #ffe39e;
+  font-weight: 800;
+}
+
+.ayo-ny-chip--free {
+  background: linear-gradient(90deg, #dfba8d, #f8e5bf);
+  border-color: #f8e5bf;
+  color: #2b1a4a;
+  font-weight: 800;
 }
 
 .ayo-offer-pill--ny {
