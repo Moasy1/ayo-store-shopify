@@ -32,16 +32,16 @@ A complete, validated Shopify OS 2.0 package is ready at `AYO-Store-Theme.zip`:
 
 ---
 
-## 3. Setting Up the Automatic BOGO Discount (Buy 1 Get 1 100% Free, Once Per Order, No Stacking)
+## 3. Setting Up the Automatic BOGO Discount (Buy Sneakers, Get a Bag 100% Free)
 In **Shopify Admin → Discounts → Create discount → Buy X get Y**:
 - **Method:** `Automatic discount`
-- **Title:** `New Year BOGO — 2nd Item FREE` (displayed automatically in Cart & Checkout)
+- **Title:** `New Year Offer — Free Bag with Sneakers` (displayed automatically in Cart & Checkout)
 - **Customer buys:**
   - `Minimum quantity of items`: `1`
-  - `Any items from`: **Specific collections → Selected Sneakers & Bags** *(select both collections in the same picker so customers can pair 2 sneakers, 2 bags, or 1 sneaker + 1 bag — Shopify automatically discounts the equal or lower-priced item)*
+  - `Any items from`: **Specific collections → Selected Sneakers**
 - **Customer gets:**
   - `Quantity`: `1`
-  - `Any items from`: **Specific collections → Selected Sneakers & Bags**
+  - `Any items from`: **Specific collections → Bags Collection**
   - `At a discounted value`: **Free (`100% off`)**
 - **Maximum uses per order:** Check **Set a maximum number of uses per order** → `1`
 - **Combinations:** **Uncheck all** (`Product discounts`, `Order discounts`, `Shipping discounts`) so it cannot be combined with any other discount.

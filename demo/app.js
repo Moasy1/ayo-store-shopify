@@ -46,15 +46,15 @@ const I18N = {
     adsRouteLabel: 'Direct New Year Ads Page:',
     backToHome: 'View Full Home Page',
     urgency: "New Year's Event • Limited Time",
-    nyKicker: 'MIX & MATCH SNEAKERS + BAGS',
-    heroTitle: 'BUY ONE, GET ONE FREE',
-    heroSub: 'Pick any <strong>2 styles</strong> &mdash; your 2nd item is <strong>100% FREE</strong> automatically at cart',
-    slot1Eyebrow: '1st Pick • Full Price',
-    slot1Title: 'Choose Sneakers or Bag',
+    nyKicker: 'BUY SNEAKERS & GET A BAG FREE',
+    heroTitle: 'BUY SNEAKERS, GET A BAG FREE',
+    heroSub: 'Pick any <strong>Sneakers</strong> &mdash; and get any <strong>Bag 100% FREE</strong> automatically at cart',
+    slot1Eyebrow: '1st Pick • Sneakers',
+    slot1Title: 'Choose Your Sneakers',
     slot1Sub: 'Browse Sneakers →',
-    slot2Eyebrow: '2nd Pick • 100% FREE',
-    slot2Title: 'Get Any Bag or Pair FREE',
-    slot2Sub: 'Browse Bags →',
+    slot2Eyebrow: '2nd Pick • FREE Bag',
+    slot2Title: 'Get Any Bag 100% FREE',
+    slot2Sub: 'Browse Free Bags →',
     freeBadge: 'FREE',
     freeWord: 'FREE',
     miniStep1: '01. Sneakers',
@@ -76,12 +76,12 @@ const I18N = {
     reel2Tag: '2ND ITEM 0 EGP',
     reel3Tag: 'NEW YEAR DROP',
     swipeReelHint: 'Swipe up/down like TikTok • Double-tap to heart • Tap product tag to shop',
-    col1Step: 'BOGO STEP 01',
+    col1Step: 'STEP 01 • SNEAKERS',
     col1Title: 'SNEAKERS COLLECTION',
-    col1Desc: 'Pick any sneaker — mix & match with another sneaker or bag to get 1 FREE',
-    col2Step: 'BOGO STEP 02',
+    col1Desc: 'Pick any sneakers — and unlock any Bag below 100% FREE in cart',
+    col2Step: 'STEP 02 • FREE BAGS',
     col2Title: 'BAGS COLLECTION',
-    col2Desc: 'Pair with any item to get the equal or lower-priced item <strong>100% FREE (LE 0.00)</strong>',
+    col2Desc: 'Add any bag with your sneakers — it becomes <strong>100% FREE (LE 0.00)</strong> automatically',
     filterLabel: 'Filter',
     sortFeatured: 'Sort',
     sortLow: 'Price: Low to High',
@@ -111,10 +111,11 @@ const I18N = {
     tapYourSize: 'Tap your size',
     sizeGuideBtn: 'Not sure? Size guide ›',
     sizeGuideTitle: 'EU Footwear Size Guide',
-    completeBundleTitle: 'ADD A 2ND ITEM & GET IT FREE (NEW YEAR BOGO)',
-    bogoTagEligible: 'Buy 1 Get 1 FREE',
-    bogoFreeWithPick: 'FREE (LE 0.00) as 2nd item!',
-    bogoHigherHint: 'Makes your 1st item FREE!',
+    completeBundleTitle: 'ADD A BAG TO GET IT 100% FREE',
+    bogoTagEligible: 'Sneakers → Free Bag',
+    bogoTagBagEligible: 'FREE with Sneakers',
+    bogoFreeWithPick: 'FREE (LE 0.00) with your Sneakers!',
+    bogoHigherHint: 'Add Sneakers to get this FREE!',
     peopleAlsoBuy: 'People Also Buy',
     quickAddBtn: '+ Add',
     quickClaimFree: '+ Claim FREE',
@@ -124,29 +125,32 @@ const I18N = {
     nowWord: 'now',
     sellingFast: 'Selling fast',
     orderWhatsapp: 'Order on WhatsApp',
-    reminderNeed2ndTitle: '🎁 You’re 1 item away from getting it FREE!',
-    reminderNeed2ndSub: 'Pick any 2nd item (Sneaker or Bag) — the lower-priced one becomes 100% FREE.',
-    reminderNeed2ndCta: 'Pick Your FREE Item',
-    reminderUnlockedTitle: "✨ New Year's BOGO Unlocked! Your 2nd item is FREE",
-    reminderUnlockedSub: '100% OFF the lower-priced item applied automatically — no code needed.',
-    reminderEmptyTitle: "✨ New Year's Offer: Buy 1, Get 1 FREE",
-    reminderEmptySub: 'Add any 2 items from Sneakers & Bags — your 2nd item is 100% FREE automatically.',
-    emptyCart: 'Your bag is empty. Pick your 1st item to start your BOGO pair!',
-    subtotalLabel: 'Subtotal (Before BOGO)',
-    discountLabel: "New Year's BOGO (100% OFF)",
+    reminderNeedBagTitle: '🎁 You’re 1 bag away from getting it FREE!',
+    reminderNeedBagSub: 'Pick any Bag from the Bags Collection — it becomes 100% FREE (LE 0.00) automatically.',
+    reminderNeedBagCta: 'Choose Your FREE Bag',
+    reminderNeedSneakerTitle: '👟 Add Sneakers to get your Bag 100% FREE!',
+    reminderNeedSneakerSub: 'Pair your bag with any Sneakers and the bag price drops to LE 0.00 automatically.',
+    reminderNeedSneakerCta: 'Choose Your Sneakers',
+    reminderUnlockedTitle: "✨ New Year's Offer Unlocked! Your Bag is FREE",
+    reminderUnlockedSub: '100% OFF your Bag applied automatically — once per order, no code needed.',
+    reminderEmptyTitle: "✨ New Year's Offer: Buy Sneakers, Get a Bag FREE",
+    reminderEmptySub: 'Add any Sneakers + any Bag to get the Bag 100% FREE automatically.',
+    emptyCart: 'Your bag is empty. Pick your Sneakers first to unlock a FREE Bag!',
+    subtotalLabel: 'Subtotal (Before Offer)',
+    discountLabel: "New Year's Offer (FREE Bag)",
     deliveryLabel: 'Delivery Fee',
-    totalLabel: 'Total (After BOGO)',
+    totalLabel: 'Total (After Offer)',
     orderTotalLabel: 'Final Order Total',
-    ruleDisclaimer: 'Applies to equal or lower-priced item • Once per order • No code needed',
-    promoPlaceholder: 'Promo code (disabled during BOGO)',
+    ruleDisclaimer: 'Buy Sneakers + Get 1 Bag FREE • Once per order • No code needed',
+    promoPlaceholder: 'Promo code (disabled during offer)',
     applyBtn: 'Apply',
     checkoutBtn: 'Proceed to Checkout',
     removeBtn: 'Remove',
     sizeWord: 'Size',
     colorWord: 'Color',
-    trackerIdle: "New Year's BOGO: Pick <strong>any 2 items</strong> &mdash; get the 2nd <strong>100% FREE</strong>",
-    trackerUnlocked: "<strong>New Year's BOGO Unlocked!</strong> 2nd item is FREE",
-    trackerBtnCart: 'Review FREE Item',
+    trackerIdle: "New Year's Offer: Buy <strong>Sneakers</strong> &mdash; get any <strong>Bag 100% FREE</strong>",
+    trackerUnlocked: "<strong>Offer Unlocked!</strong> Your Bag is 100% FREE",
+    trackerBtnCart: 'Review FREE Bag',
     checkoutTitle: 'EXPRESS CHECKOUT',
     backToCart: '← Back to Cart',
     geoHeading: 'Auto-Detect Delivery Location',
@@ -220,14 +224,14 @@ const I18N = {
     adsRouteLabel: 'رابط إعلان رأس السنة المباشر:',
     backToHome: 'عرض الصفحة الرئيسية',
     urgency: 'عرض رأس السنة • لفترة محدودة',
-    nyKicker: 'اختاري من السنيكرز والشنط',
-    heroTitle: 'اشتري قطعة والثانية مجاناً',
-    heroSub: 'اختاري أي <strong>قطعتين</strong> &mdash; واحصلي على القطعة الثانية <strong>مجاناً ١٠٠٪</strong> تلقائياً في السلة',
-    slot1Eyebrow: 'القطعة الأولى • بالسعر الأصلي',
-    slot1Title: 'اختاري سنيكرز أو شنطة',
+    nyKicker: 'اشتري سنيكرز واحصلي على شنطة مجاناً',
+    heroTitle: 'اشتري سنيكرز والشنطة مجاناً',
+    heroSub: 'اختاري أي <strong>سنيكرز</strong> &mdash; واحصلي على أي <strong>شنطة مجاناً ١٠٠٪</strong> تلقائياً في السلة',
+    slot1Eyebrow: 'الخطوة ١ • السنيكرز',
+    slot1Title: 'اختاري السنيكرز',
     slot1Sub: 'تصفحي السنيكرز ←',
-    slot2Eyebrow: 'القطعة الثانية • مجاناً ١٠٠٪',
-    slot2Title: 'احصلي على الثانية مجاناً',
+    slot2Eyebrow: 'الخطوة ٢ • الشنطة مجاناً',
+    slot2Title: 'احصلي على أي شنطة مجاناً',
     slot2Sub: 'تصفحي الشنط ←',
     freeBadge: 'مجاناً',
     freeWord: 'مجاناً',
@@ -250,12 +254,12 @@ const I18N = {
     reel2Tag: 'الثانية بـ ٠ جنيه',
     reel3Tag: 'عرض رأس السنة',
     swipeReelHint: 'اسحبي لأعلى/أسفل مثل تيك توك • اضغطي مرتين للإعجاب',
-    col1Step: 'الخطوة ٠١',
+    col1Step: 'الخطوة ٠١ • السنيكرز',
     col1Title: 'كولكشن السنيكرز',
-    col1Desc: 'اختاري أي سنيكرز — واجمعيها مع شنطة أو سنيكرز آخر واحصلي على واحدة مجاناً',
-    col2Step: 'الخطوة ٠٢',
+    col1Desc: 'اختاري أي سنيكرز — واحصلي على أي شنطة مجاناً ١٠٠٪ في السلة',
+    col2Step: 'الخطوة ٠٢ • الشنط المجانية',
     col2Title: 'كولكشن الشنط',
-    col2Desc: 'القطعة الأقل سعراً تصبح <strong>مجاناً ١٠٠٪ (٠ ج.م)</strong> تلقائياً في السلة',
+    col2Desc: 'أضيفي أي شنطة مع السنيكرز لتصبح <strong>مجاناً ١٠٠٪ (٠ ج.م)</strong> تلقائياً',
     filterLabel: 'تصفية',
     sortFeatured: 'ترتيب',
     sortLow: 'السعر: من الأقل للأعلى',
@@ -285,10 +289,11 @@ const I18N = {
     tapYourSize: 'اضغطي على المقاس',
     sizeGuideBtn: 'غير متأكدة؟ دليل المقاسات ‹',
     sizeGuideTitle: 'دليل مقاسات الأحذية (EU)',
-    completeBundleTitle: 'أضيفي قطعة ثانية واحصلي عليها مجاناً',
-    bogoTagEligible: 'قطعة + قطعة مجاناً',
-    bogoFreeWithPick: 'مجاناً (٠ ج.م) كقطعة ثانية!',
-    bogoHigherHint: 'تجعل قطعتك الأولى مجاناً!',
+    completeBundleTitle: 'أضيفي شنطة واحصلي عليها مجاناً ١٠٠٪',
+    bogoTagEligible: 'سنيكرز ← شنطة مجاناً',
+    bogoTagBagEligible: 'مجاناً مع السنيكرز',
+    bogoFreeWithPick: 'مجاناً (٠ ج.م) مع السنيكرز!',
+    bogoHigherHint: 'أضيفي سنيكرز لتصبح مجاناً!',
     peopleAlsoBuy: 'يشتري العملاء أيضاً',
     quickAddBtn: '+ أضيفي',
     quickClaimFree: '+ مجاناً',
@@ -298,29 +303,32 @@ const I18N = {
     nowWord: 'الآن',
     sellingFast: 'يباع بسرعة',
     orderWhatsapp: 'اطلبي واتساب',
-    reminderNeed2ndTitle: '🎁 باقي لك قطعة واحدة وتحصلي عليها مجاناً!',
-    reminderNeed2ndSub: 'اختاري أي قطعة ثانية (سنيكرز أو شنطة) والأقل سعراً تصبح مجاناً ١٠٠٪.',
-    reminderNeed2ndCta: 'اختاري هديتك المجانية',
-    reminderUnlockedTitle: '✨ تم تفعيل عرض رأس السنة! القطعة الثانية مجاناً',
-    reminderUnlockedSub: 'خصم ١٠٠٪ على القطعة الأقل سعراً مطبق تلقائياً — بدون كود.',
-    reminderEmptyTitle: '✨ عرض رأس السنة: اشتري قطعة والثانية مجاناً',
-    reminderEmptySub: 'أضيفي أي قطعتين من السنيكرز والشنط لتحصلي على الثانية مجاناً تلقائياً.',
-    emptyCart: 'السلة فارغة حالياً. اختاري قطعتك الأولى لتبدأي عرض رأس السنة!',
+    reminderNeedBagTitle: '🎁 باقي لك شنطة واحدة وتحصلي عليها مجاناً!',
+    reminderNeedBagSub: 'اختاري أي شنطة من كولكشن الشنط لتصبح مجاناً ١٠٠٪ (٠ ج.م) تلقائياً.',
+    reminderNeedBagCta: 'اختاري الشنطة المجانية',
+    reminderNeedSneakerTitle: '👟 أضيفي سنيكرز لتحصلي على الشنطة مجاناً!',
+    reminderNeedSneakerSub: 'أضيفي أي سنيكرز مع الشنطة ليصبح سعر الشنطة ٠ ج.م تلقائياً.',
+    reminderNeedSneakerCta: 'اختاري السنيكرز',
+    reminderUnlockedTitle: '✨ تم تفعيل عرض رأس السنة! الشنطة مجاناً',
+    reminderUnlockedSub: 'خصم ١٠٠٪ على الشنطة مطبق تلقائياً — مرة واحدة لكل أوردر وبدون كود.',
+    reminderEmptyTitle: '✨ عرض رأس السنة: اشتري سنيكرز والشنطة مجاناً',
+    reminderEmptySub: 'أضيفي سنيكرز + شنطة لتحصلي على الشنطة مجاناً ١٠٠٪ تلقائياً.',
+    emptyCart: 'السلة فارغة حالياً. اختاري السنيكرز أولاً لتفتحي الشنطة المجانية!',
     subtotalLabel: 'الإجمالي قبل العرض',
-    discountLabel: 'عرض رأس السنة (الثانية مجاناً)',
+    discountLabel: 'عرض رأس السنة (الشنطة مجاناً)',
     deliveryLabel: 'مصاريف الشحن',
     totalLabel: 'الإجمالي بعد العرض',
     orderTotalLabel: 'الإجمالي النهائي للطلب',
-    ruleDisclaimer: 'يطبق على القطعة المساوية أو الأقل سعراً • مرة واحدة لكل أوردر • بدون كود',
+    ruleDisclaimer: 'اشتري سنيكرز + شنطة مجاناً • مرة واحدة لكل أوردر • بدون كود',
     promoPlaceholder: 'كود الخصم (غير متاح مع العرض)',
     applyBtn: 'تطبيق',
     checkoutBtn: 'إتمام الطلب',
     removeBtn: 'حذف',
     sizeWord: 'مقاس',
     colorWord: 'اللون',
-    trackerIdle: 'عرض رأس السنة: اختاري <strong>أي قطعتين</strong> &mdash; والثانية <strong>مجاناً ١٠٠٪</strong>',
-    trackerUnlocked: '<strong>تم تفعيل عرض رأس السنة!</strong> القطعة الثانية مجاناً',
-    trackerBtnCart: 'مراجعة الهدية المجانية',
+    trackerIdle: 'عرض رأس السنة: اشتري <strong>سنيكرز</strong> &mdash; واحصلي على <strong>شنطة مجاناً ١٠٠٪</strong>',
+    trackerUnlocked: '<strong>تم تفعيل العرض!</strong> الشنطة مجاناً ١٠٠٪',
+    trackerBtnCart: 'مراجعة الشنطة المجانية',
     checkoutTitle: 'إتمام الطلب السريع',
     backToCart: 'العودة للسلة →',
     geoHeading: 'تحديد موقع التوصيل تلقائياً',
@@ -524,11 +532,12 @@ function buildSaveRibbonHTML(currentPrice, comparePrice) {
   `;
 }
 
-// ---------- New Year BOGO Engine (Buy 1 Get 1 Free — Lower-Priced Item Free, Once Per Order) ----------
+// ---------- New Year BOGO Engine (Buy Sneakers, Get a Bag 100% FREE — Once Per Order) ----------
 function computeCartMetrics() {
   let rawSubtotal = 0;
   let totalQty = 0;
-  const unitList = [];
+  const sneakerUnits = [];
+  const bagUnits = [];
 
   state.cart.forEach((entry) => {
     const prod = getProduct(entry.productId);
@@ -536,26 +545,37 @@ function computeCartMetrics() {
     rawSubtotal += prod.price * entry.qty;
     totalQty += entry.qty;
     for (let q = 0; q < entry.qty; q += 1) {
-      unitList.push({ entry, prod, price: prod.price });
+      const unit = { entry, prod, price: prod.price };
+      if (prod.role === 'sneaker') sneakerUnits.push(unit);
+      else if (prod.role === 'bag') bagUnits.push(unit);
     }
   });
 
-  // Sort units by price ascending -> when 2+ items are in cart, lowest-priced unit is 100% FREE
-  unitList.sort((a, b) => a.price - b.price);
-  const bogoUnlocked = totalQty >= 2;
-  const freeUnit = bogoUnlocked ? unitList[0] : null;
-  const paidUnit = bogoUnlocked ? unitList[unitList.length - 1] : (unitList[0] || null);
+  sneakerUnits.sort((a, b) => b.price - a.price);
+  bagUnits.sort((a, b) => a.price - b.price);
+
+  const hasSneaker = sneakerUnits.length > 0;
+  const hasBag = bagUnits.length > 0;
+  const bogoUnlocked = hasSneaker && hasBag;
+  const needBag = hasSneaker && !hasBag;
+  const needSneaker = !hasSneaker && hasBag;
+  const paidUnit = sneakerUnits[0] || null;
+  const freeUnit = bogoUnlocked ? bagUnits[0] : null;
+  const pendingBagUnit = needSneaker ? bagUnits[0] : null;
   const discountAmount = freeUnit ? freeUnit.price : 0;
   const freeVariantKey = freeUnit ? `${freeUnit.entry.variantId}__${freeUnit.entry.size}` : null;
 
   return {
     totalQty,
     rawSubtotal,
+    hasSneaker,
+    hasBag,
     bogoUnlocked,
-    needSecond: totalQty === 1,
-    singleItemPrice: totalQty === 1 ? unitList[0].price : 0,
+    needBag,
+    needSneaker,
     paidUnit,
     freeUnit,
+    pendingBagUnit,
     freeVariantKey,
     discountAmount,
     finalTotal: Math.max(0, rawSubtotal - discountAmount)
@@ -607,7 +627,7 @@ function renderBogoBuilderDock(metrics) {
     s1Btn.classList.remove('is-filled');
     s1Media.innerHTML = `<span class="bogo-slot__num">01</span>`;
     s1Eyebrow.textContent = t('slot1Eyebrow');
-    s1Title.textContent = t('slot1Title');
+    s1Title.textContent = metrics.needSneaker ? t('reminderNeedSneakerCta') : t('slot1Title');
     s1Sub.textContent = t('slot1Sub');
   }
 
@@ -620,11 +640,18 @@ function renderBogoBuilderDock(metrics) {
     s2Title.textContent = metrics.freeUnit.prod.title[state.lang];
     s2Sub.innerHTML = `<span class="price-strike">${formatMoney(metrics.freeUnit.price)}</span> <strong style="color:var(--success);">${formatMoney(0)}</strong>`;
     freePill.textContent = `100% ${t('freeWord')}`;
+  } else if (metrics.pendingBagUnit) {
+    const v2 = metrics.pendingBagUnit.prod.variants.find((v) => v.id === metrics.pendingBagUnit.entry.variantId) || metrics.pendingBagUnit.prod.variants[0];
+    s2Media.innerHTML = `<img src="${v2.img}" alt="${metrics.pendingBagUnit.prod.title[state.lang]}" />`;
+    s2Eyebrow.textContent = t('slot2Eyebrow');
+    s2Title.textContent = metrics.pendingBagUnit.prod.title[state.lang];
+    s2Sub.textContent = t('reminderNeedSneakerCta');
+    freePill.textContent = t('freeBadge');
   } else {
-    if (metrics.needSecond) s2Btn.classList.add('is-next-prompt');
+    if (metrics.needBag) s2Btn.classList.add('is-next-prompt');
     s2Media.innerHTML = `<span class="bogo-slot__num">02</span>`;
     s2Eyebrow.textContent = t('slot2Eyebrow');
-    s2Title.textContent = metrics.needSecond ? t('reminderNeed2ndCta') : t('slot2Title');
+    s2Title.textContent = metrics.needBag ? t('reminderNeedBagCta') : t('slot2Title');
     s2Sub.textContent = t('slot2Sub');
     freePill.textContent = t('freeBadge');
   }
@@ -644,9 +671,10 @@ function renderCardHTML(product, metrics) {
   const isSaved = state.wishlist.has(product.id);
   const isPickingSize = state.pickingSizeId === product.id;
 
-  // Dynamic BOGO highlight when 1 item is in cart!
-  const isFreeCandidate = metrics.needSecond && product.price <= metrics.singleItemPrice;
-  const isHigherCandidate = metrics.needSecond && product.price > metrics.singleItemPrice;
+  // Dynamic BOGO highlight: when Sneakers are in cart, every Bag flips to FREE (LE 0.00)!
+  const isFreeCandidate = metrics.needBag && product.role === 'bag';
+  const isHigherCandidate = metrics.needSneaker && product.role === 'bag';
+  const defaultTag = product.role === 'bag' ? t('bogoTagBagEligible') : t('bogoTagEligible');
   const pctBadge = product.compareAtPrice > product.price
     ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
     : 0;
@@ -665,7 +693,7 @@ function renderCardHTML(product, metrics) {
             ? `<span class="save-pill-badge is-free">${t('freeBadge')}</span>`
             : pctBadge > 0
             ? `<span class="save-pill-badge">-${pctBadge}%</span>`
-            : `<span class="ayo-card__tag">${t('bogoTagEligible')}</span>`
+            : `<span class="ayo-card__tag">${defaultTag}</span>`
         }
 
         <img src="${activeVar.img}" alt="${product.title[state.lang]} - ${activeVar.color[state.lang]}" />
@@ -710,7 +738,7 @@ function renderCardHTML(product, metrics) {
               ? `<strong>${t('bogoFreeWithPick')}</strong>`
               : isHigherCandidate
               ? `<strong>${t('bogoHigherHint')}</strong>`
-              : t('bogoTagEligible')
+              : defaultTag
           }
         </span>
 
@@ -784,7 +812,7 @@ function renderProductPage() {
   if (!prod.sizes.includes(state.pdpSize)) state.pdpSize = prod.sizes[0];
 
   const metrics = computeCartMetrics();
-  const isFree = metrics.needSecond && prod.price <= metrics.singleItemPrice;
+  const isFree = metrics.needBag && prod.role === 'bag';
   const displayPrice = isFree ? 0 : prod.price;
   const displayCompare = isFree ? prod.price : prod.compareAtPrice;
   const pct = displayCompare > displayPrice ? Math.round(((displayCompare - displayPrice) / displayCompare) * 100) : 0;
@@ -924,12 +952,21 @@ function buildReminderHTML(metrics, inDrawer) {
   const goAction = (targetId) =>
     inDrawer ? `data-reminder-jump="${targetId}"` : `data-cart-jump="${targetId}"`;
 
-  if (metrics.needSecond) {
+  if (metrics.needBag) {
     return `
       <div class="reminder-box">
-        <div class="reminder-box__title">${t('reminderNeed2ndTitle')}</div>
-        <div class="reminder-box__sub">${t('reminderNeed2ndSub')}</div>
-        <button type="button" class="reminder-box__btn" ${goAction('bagsSection')}>${t('reminderNeed2ndCta')}</button>
+        <div class="reminder-box__title">${t('reminderNeedBagTitle')}</div>
+        <div class="reminder-box__sub">${t('reminderNeedBagSub')}</div>
+        <button type="button" class="reminder-box__btn" ${goAction('bagsSection')}>${t('reminderNeedBagCta')}</button>
+      </div>`;
+  }
+
+  if (metrics.needSneaker) {
+    return `
+      <div class="reminder-box">
+        <div class="reminder-box__title">${t('reminderNeedSneakerTitle')}</div>
+        <div class="reminder-box__sub">${t('reminderNeedSneakerSub')}</div>
+        <button type="button" class="reminder-box__btn" ${goAction('sneakersSection')}>${t('reminderNeedSneakerCta')}</button>
       </div>`;
   }
 
@@ -952,13 +989,10 @@ function buildPeopleAlsoBuyHTML(metrics) {
   const inCartProductIds = new Set(state.cart.map((c) => c.productId));
   const candidates = PRODUCTS.filter((p) => !inCartProductIds.has(p.id));
 
-  if (metrics.needSecond) {
-    // Highlight items <= singleItemPrice first so user sees instant FREE choices!
-    candidates.sort((a, b) => {
-      const aFree = a.price <= metrics.singleItemPrice ? 0 : 1;
-      const bFree = b.price <= metrics.singleItemPrice ? 0 : 1;
-      return aFree - bFree || b.price - a.price;
-    });
+  if (metrics.needBag) {
+    candidates.sort((a, b) => (a.role === 'bag' ? 0 : 1) - (b.role === 'bag' ? 0 : 1) || b.price - a.price);
+  } else if (metrics.needSneaker) {
+    candidates.sort((a, b) => (a.role === 'sneaker' ? 0 : 1) - (b.role === 'sneaker' ? 0 : 1) || a.price - b.price);
   }
 
   const picks = candidates.slice(0, 4);
@@ -971,7 +1005,7 @@ function buildPeopleAlsoBuyHTML(metrics) {
         ${picks
           .map((p) => {
             const v = p.variants[0];
-            const isFree = metrics.needSecond && p.price <= metrics.singleItemPrice;
+            const isFree = metrics.needBag && p.role === 'bag';
             return `
               <div class="upsell-card">
                 <img src="${v.img}" alt="${p.title[state.lang]}" class="upsell-card__img" />
@@ -1184,7 +1218,7 @@ function renderCartAndBundleState() {
 
   renderBogoBuilderDock(metrics);
 
-  document.getElementById('miniStep1').classList.toggle('is-done', metrics.totalQty >= 1);
+  document.getElementById('miniStep1').classList.toggle('is-done', metrics.hasSneaker);
   document.getElementById('miniStep2').classList.toggle('is-done', metrics.bogoUnlocked);
 
   const tracker = document.getElementById('bundleTracker');
@@ -1197,11 +1231,16 @@ function renderCartAndBundleState() {
     trackerText.innerHTML = `${t('trackerUnlocked')} (${formatMoney(metrics.rawSubtotal)} &rarr; <strong>${formatMoney(metrics.finalTotal)}</strong>)`;
     trackerBtn.hidden = false;
     trackerBtn.textContent = t('trackerBtnCart');
-  } else if (metrics.needSecond) {
+  } else if (metrics.needBag) {
     tracker.classList.add('is-partial');
-    trackerText.innerHTML = `<strong>${t('reminderNeed2ndTitle')}</strong>`;
+    trackerText.innerHTML = `<strong>${t('reminderNeedBagTitle')}</strong>`;
     trackerBtn.hidden = false;
-    trackerBtn.textContent = t('reminderNeed2ndCta');
+    trackerBtn.textContent = t('reminderNeedBagCta');
+  } else if (metrics.needSneaker) {
+    tracker.classList.add('is-partial');
+    trackerText.innerHTML = `<strong>${t('reminderNeedSneakerTitle')}</strong>`;
+    trackerBtn.hidden = false;
+    trackerBtn.textContent = t('reminderNeedSneakerCta');
   } else {
     trackerText.innerHTML = t('trackerIdle');
     trackerBtn.hidden = true;

@@ -3,8 +3,8 @@
     "offer_hero": {
       "type": "ayo-offer-hero",
       "settings": {
-        "heading": "BUY ONE, GET ONE FREE",
-        "subheading": "Pick any <strong>2 styles</strong> — your 2nd item is <strong>100% FREE</strong> automatically at cart",
+        "heading": "BUY SNEAKERS, GET A BAG FREE",
+        "subheading": "Pick any <strong>Sneakers</strong> — and get any <strong>Bag 100% FREE</strong> automatically at cart",
         "urgency_text": "New Year's Event • Limited Time",
         "sneakers_url": "#sneakers-collection",
         "bags_url": "#bags-collection"

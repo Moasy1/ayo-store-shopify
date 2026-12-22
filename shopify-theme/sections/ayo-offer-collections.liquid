@@ -14,7 +14,7 @@
 >
   <div id="sneakers-collection" class="ayo-collection-bar">
     <div>
-      <strong>{% if request.locale.iso_code == 'ar' %}الخطوة 01 — اختاري القطعة الأولى (سنيكرز){% else %}Step 01 — Sneakers Collection (Pick 1st or Free 2nd){% endif %}</strong>
+      <strong>{% if request.locale.iso_code == 'ar' %}الخطوة 01 — اختاري السنيكرز{% else %}Step 01 — Pick Your Sneakers{% endif %}</strong>
       {%- if sneakers_col != blank -%}
         <span> ({{ sneakers_col.products_count }} styles)</span>
       {%- endif -%}
@@ -38,7 +38,7 @@
 
   <div id="bags-collection" class="ayo-collection-bar">
     <div>
-      <strong>{% if request.locale.iso_code == 'ar' %}الخطوة 02 — اختاري القطعة الثانية (شنط مجاناً){% else %}Step 02 — Bags Collection (Pick 1st or Free 2nd){% endif %}</strong>
+      <strong>{% if request.locale.iso_code == 'ar' %}الخطوة 02 — اختاري الشنطة المجانية{% else %}Step 02 — Pick Your FREE Bag{% endif %}</strong>
       {%- if bags_col != blank -%}
         <span> ({{ bags_col.products_count }} styles)</span>
       {%- endif -%}

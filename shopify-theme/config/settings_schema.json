@@ -30,13 +30,13 @@
         "type": "text",
         "id": "announcement_en",
         "label": "Announcement Bar (English)",
-        "default": "✨ NEW YEAR 2027 • BUY ONE, GET ONE FREE — 2ND ITEM 100% FREE IN CART • NO CODE NEEDED"
+        "default": "✨ NEW YEAR 2027 • BUY SNEAKERS, GET A BAG 100% FREE IN CART • NO CODE NEEDED"
       },
       {
         "type": "text",
         "id": "announcement_ar",
         "label": "Announcement Bar (Arabic)",
-        "default": "✨ عرض رأس السنة ٢٠٢٧ • اشتري ١ واحصلي على ١ مجاناً (BOGO) تلقائياً في السلة • الدفع عند الاستلام"
+        "default": "✨ عرض رأس السنة ٢٠٢٧ • اشتري سنيكرز واحصلي على شنطة مجاناً ١٠٠٪ في السلة • بدون كود"
       }
     ]
   },

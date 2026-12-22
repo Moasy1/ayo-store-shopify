@@ -50,28 +50,28 @@
       </div>
 
       <div class="ayo-ny-kicker">
-        {%- if is_ar -%}اختاري من السنيكرز والشنط{%- else -%}MIX &amp; MATCH SNEAKERS + BAGS{%- endif -%}
+        {%- if is_ar -%}اشتري سنيكرز واحصلي على شنطة مجاناً{%- else -%}BUY SNEAKERS &amp; GET A BAG FREE{%- endif -%}
       </div>
 
       <h1 class="ayo-offer-heading">
-        {%- if is_ar -%}اشتري قطعة والثانية مجاناً{%- else -%}{{ section.settings.heading | default: 'BUY ONE, GET ONE FREE' }}{%- endif -%}
+        {%- if is_ar -%}اشتري سنيكرز والشنطة مجاناً{%- else -%}{{ section.settings.heading | default: 'BUY SNEAKERS, GET A BAG FREE' }}{%- endif -%}
       </h1>
 
       <p class="ayo-offer-subheading">
         {%- if is_ar -%}
-          اختاري أي <strong>قطعتين</strong> — واحصلي على القطعة الثانية <strong>مجاناً ١٠٠٪</strong> تلقائياً في السلة
+          اختاري أي <strong>سنيكرز</strong> — واحصلي على أي <strong>شنطة مجاناً ١٠٠٪</strong> تلقائياً في السلة
         {%- else -%}
-          {{ section.settings.subheading | default: 'Pick any <strong>2 styles</strong> — your 2nd item is <strong>100% FREE</strong> automatically at cart' }}
+          {{ section.settings.subheading | default: 'Pick any <strong>Sneakers</strong> — and get any <strong>Bag 100% FREE</strong> automatically at cart' }}
         {%- endif -%}
       </p>
 
       <div class="ayo-ny-formula">
         <span class="ayo-ny-chip">
-          {%- if is_ar -%}القطعة الأولى{%- else -%}1st Item{%- endif -%}
+          {%- if is_ar -%}٠١ اختاري سنيكرز{%- else -%}01 Pick Sneakers{%- endif -%}
         </span>
         <span class="ayo-ny-plus">+</span>
         <span class="ayo-ny-chip ayo-ny-chip--free">
-          {%- if is_ar -%}القطعة الثانية مجاناً (٠ ج.م){%- else -%}2nd Item FREE (0 EGP){%- endif -%}
+          {%- if is_ar -%}٠٢ الشنطة مجاناً (٠ ج.م){%- else -%}02 Bag FREE (0 EGP){%- endif -%}
         </span>
       </div>
     </div>
@@ -83,10 +83,10 @@
       <div class="ayo-bogo-slot__media" data-ayo-slot-1-media><span style="font-weight:800;color:#543a83;">01</span></div>
       <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
         <span style="font-size:10px;font-weight:700;text-transform:uppercase;color:#543a83;" data-ayo-slot-1-eyebrow>
-          {%- if is_ar -%}القطعة الأولى • بالسعر الأصلي{%- else -%}1st Pick • Full Price{%- endif -%}
+          {%- if is_ar -%}الخطوة ١ • السنيكرز{%- else -%}1st Pick • Sneakers{%- endif -%}
         </span>
         <strong style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" data-ayo-slot-1-title>
-          {%- if is_ar -%}اختاري سنيكرز أو شنطة{%- else -%}Choose Sneakers or Bag{%- endif -%}
+          {%- if is_ar -%}اختاري السنيكرز{%- else -%}Choose Your Sneakers{%- endif -%}
         </strong>
         <span style="font-size:11px;color:#5a5563;" data-ayo-slot-1-sub>
           {%- if is_ar -%}تصفحي السنيكرز ←{%- else -%}Browse Sneakers &rarr;{%- endif -%}
@@ -98,13 +98,13 @@
       <div class="ayo-bogo-slot__media" data-ayo-slot-2-media><span style="font-weight:800;color:#543a83;">02</span></div>
       <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
         <span style="font-size:10px;font-weight:700;text-transform:uppercase;color:#543a83;" data-ayo-slot-2-eyebrow>
-          {%- if is_ar -%}القطعة الثانية • مجاناً ١٠٠٪{%- else -%}2nd Pick • 100% FREE{%- endif -%}
+          {%- if is_ar -%}الخطوة ٢ • الشنطة مجاناً{%- else -%}2nd Pick • FREE Bag{%- endif -%}
         </span>
         <strong style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" data-ayo-slot-2-title>
-          {%- if is_ar -%}احصلي على الثانية مجاناً{%- else -%}Get Any Bag or Pair FREE{%- endif -%}
+          {%- if is_ar -%}احصلي على أي شنطة مجاناً{%- else -%}Get Any Bag 100% FREE{%- endif -%}
         </strong>
         <span style="font-size:11px;color:#5a5563;" data-ayo-slot-2-sub>
-          {%- if is_ar -%}تصفحي الشنط ←{%- else -%}Browse Bags &rarr;{%- endif -%}
+          {%- if is_ar -%}تصفحي الشنط ←{%- else -%}Browse Free Bags &rarr;{%- endif -%}
         </span>
       </div>
       <span class="ayo-bogo-free-pill" data-ayo-free-pill>{% if is_ar %}مجاناً{% else %}FREE{% endif %}</span>
@@ -154,13 +154,13 @@
       "type": "text",
       "id": "heading",
       "label": "Main Offer Headline",
-      "default": "BUY ONE, GET ONE FREE"
+      "default": "BUY SNEAKERS, GET A BAG FREE"
     },
     {
       "type": "inline_richtext",
       "id": "subheading",
       "label": "Offer Subheading",
-      "default": "Pick any <strong>2 styles</strong> — your 2nd item is <strong>100% FREE</strong> automatically at cart"
+      "default": "Pick any <strong>Sneakers</strong> — and get any <strong>Bag 100% FREE</strong> automatically at cart"
     },
     {
       "type": "text",

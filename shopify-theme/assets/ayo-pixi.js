@@ -119,37 +119,49 @@
     }
   });
 
-  // 4. BOGO Evaluator (Buy 1 Get 1 Free — Lower-Priced Eligible Unit is 100% Free)
+  // 4. BOGO Evaluator (Buy Sneakers, Get a Bag 100% Free — Once Per Order)
   function evaluateBogo(cart) {
-    const eligibleIds = new Set([...(cfg.sneakersProductIds || []), ...(cfg.bagsProductIds || [])]);
-    const useAllIfUnconfigured = eligibleIds.size === 0;
-    const units = [];
+    const sneakerIds = new Set(cfg.sneakersProductIds || []);
+    const bagIds = new Set(cfg.bagsProductIds || []);
+    const sneakerUnits = [];
+    const bagUnits = [];
 
     (cart.items || []).forEach((item) => {
-      if (useAllIfUnconfigured || eligibleIds.has(item.product_id)) {
-        for (let q = 0; q < item.quantity; q += 1) {
-          units.push({ item, price: item.original_price });
-        }
+      const isSneaker = sneakerIds.has(item.product_id);
+      const isBag = bagIds.has(item.product_id);
+      for (let q = 0; q < item.quantity; q += 1) {
+        const unit = { item, price: item.original_price };
+        if (isSneaker) sneakerUnits.push(unit);
+        else if (isBag) bagUnits.push(unit);
       }
     });
 
-    units.sort((a, b) => a.price - b.price);
-    const totalEligibleQty = units.length;
-    const bogoUnlocked = totalEligibleQty >= 2;
-    const freeUnit = bogoUnlocked ? units[0] : null;
-    const paidUnit = bogoUnlocked ? units[units.length - 1] : (units[0] || null);
+    sneakerUnits.sort((a, b) => b.price - a.price);
+    bagUnits.sort((a, b) => a.price - b.price);
+
+    const hasSneaker = sneakerUnits.length > 0;
+    const hasBag = bagUnits.length > 0;
+    const bogoUnlocked = hasSneaker && hasBag;
+    const needBag = hasSneaker && !hasBag;
+    const needSneaker = !hasSneaker && hasBag;
+    const paidUnit = sneakerUnits[0] || null;
+    const freeUnit = bogoUnlocked ? bagUnits[0] : null;
+    const pendingBagUnit = needSneaker ? bagUnits[0] : null;
+
     let estimatedDiscount = cart.total_discount || 0;
     if (estimatedDiscount === 0 && freeUnit) {
       estimatedDiscount = freeUnit.price;
     }
 
     return {
-      totalEligibleQty,
-      needSecond: totalEligibleQty === 1,
-      singlePrice: totalEligibleQty === 1 ? units[0].price : 0,
+      hasSneaker,
+      hasBag,
+      needBag,
+      needSneaker,
       bogoUnlocked,
       paidUnit,
       freeUnit,
+      pendingBagUnit,
       estimatedDiscount
     };
   }
@@ -176,7 +188,9 @@
       } else {
         s1.classList.remove('is-filled');
         s1Media.innerHTML = `<span style="font-weight:800;color:#543a83;">01</span>`;
-        s1Title.textContent = isAr ? 'اختاري سنيكرز أو شنطة' : 'Choose Sneakers or Bag';
+        s1Title.textContent = bogo.needSneaker
+          ? (isAr ? 'اختاري السنيكرز الآن' : 'Choose Your Sneakers')
+          : (isAr ? 'اختاري السنيكرز' : 'Choose Your Sneakers');
         s1Sub.textContent = isAr ? 'تصفحي السنيكرز ←' : 'Browse Sneakers →';
       }
     }
@@ -189,40 +203,52 @@
         s2Title.textContent = bogo.freeUnit.item.product_title;
         s2Sub.innerHTML = `<span style="text-decoration:line-through;color:#888;">${formatLE(bogo.freeUnit.price)}</span> <strong style="color:#15623a;">${formatLE(0)}</strong>`;
         if (freePill) freePill.textContent = isAr ? 'مجاناً ١٠٠٪' : '100% FREE';
+      } else if (bogo.pendingBagUnit) {
+        s2Media.innerHTML = `<img src="${bogo.pendingBagUnit.item.image}" alt="" style="width:100%;height:100%;object-fit:contain;">`;
+        s2Title.textContent = bogo.pendingBagUnit.item.product_title;
+        s2Sub.textContent = isAr ? 'أضيفي سنيكرز لتصبح مجاناً' : 'Add Sneakers → FREE';
+        if (freePill) freePill.textContent = isAr ? 'مجاناً' : 'FREE';
       } else {
-        if (bogo.needSecond) s2.classList.add('is-next-prompt');
+        if (bogo.needBag) s2.classList.add('is-next-prompt');
         s2Media.innerHTML = `<span style="font-weight:800;color:#543a83;">02</span>`;
-        s2Title.textContent = bogo.needSecond
-          ? (isAr ? 'اختاري القطعة المجانية' : 'Pick Your FREE Item')
-          : (isAr ? 'احصلي على الثانية مجاناً' : 'Get Any Bag or Pair FREE');
-        s2Sub.textContent = isAr ? 'تصفحي الشنط ←' : 'Browse Bags →';
+        s2Title.textContent = bogo.needBag
+          ? (isAr ? 'اختاري الشنطة المجانية!' : 'Pick Your FREE Bag!')
+          : (isAr ? 'احصلي على أي شنطة مجاناً' : 'Get Any Bag 100% FREE');
+        s2Sub.textContent = isAr ? 'تصفحي الشنط ←' : 'Browse Free Bags →';
         if (freePill) freePill.textContent = isAr ? 'مجاناً' : 'FREE';
       }
     }
 
-    // Update Product Cards dynamically when 1 item is in Cart
+    // Update Product Cards dynamically: when Sneakers are in Cart, every Bag flips to FREE (LE 0.00)!
     document.querySelectorAll('[data-ayo-card]').forEach((card) => {
       const priceRow = card.querySelector('[data-ayo-price-row]');
       const badge = card.querySelector('[data-ayo-bogo-badge]');
       const hint = card.querySelector('[data-ayo-bogo-hint]');
+      const role = card.dataset.offerRole || 'bogo';
       if (!priceRow) return;
 
       const raw = Number(priceRow.dataset.rawPrice || 0);
-      const isFreeCandidate = bogo.needSecond && raw > 0 && raw <= bogo.singlePrice;
+      const isFreeCandidate = bogo.needBag && role === 'bag' && raw > 0;
       if (isFreeCandidate) {
         priceRow.innerHTML = `<span class="ayo-card__price--strike">${formatLE(raw)}</span> <span class="ayo-card__price--unlocked">${formatLE(0)} (${isAr ? 'مجاناً' : 'FREE'})</span>`;
         if (badge) {
           badge.classList.add('is-unlocked');
-          badge.textContent = isAr ? 'مجاناً مع اختيارك' : 'FREE as 2nd Item';
+          badge.textContent = isAr ? 'مجاناً مع السنيكرز' : 'FREE with Sneakers';
         }
-        if (hint) hint.innerHTML = `<strong>${isAr ? 'مجاناً ١٠٠٪ كقطعة ثانية!' : 'FREE (LE 0.00) as 2nd item!'}</strong>`;
+        if (hint) hint.innerHTML = `<strong>${isAr ? 'مجاناً ١٠٠٪ (٠ ج.م) مع السنيكرز!' : 'FREE (LE 0.00) with your Sneakers!'}</strong>`;
       } else {
         priceRow.innerHTML = `<p class="ayo-card__price" data-ayo-card-price>${formatLE(raw)}</p>`;
         if (badge) {
           badge.classList.remove('is-unlocked');
-          badge.textContent = isAr ? 'قطعة + قطعة مجاناً' : 'Buy 1 Get 1 FREE';
+          badge.textContent = role === 'bag'
+            ? (isAr ? 'مجاناً مع السنيكرز' : 'FREE with Sneakers')
+            : (isAr ? 'سنيكرز ← شنطة مجاناً' : 'Sneakers → Free Bag');
         }
-        if (hint) hint.textContent = isAr ? 'عرض رأس السنة • قطعة والثانية مجاناً' : 'New Year BOGO • 2nd item FREE';
+        if (hint) {
+          hint.textContent = role === 'bag'
+            ? (isAr ? 'تتحول مجاناً عند إضافة سنيكرز' : 'Turns FREE (LE 0.00) with Sneakers')
+            : (isAr ? 'افتحي الشنطة المجانية مع هذا السنيكرز' : 'Unlocks a FREE Bag automatically');
+        }
       }
     });
   }
@@ -243,16 +269,22 @@
     const summarySlot = document.getElementById('ayo-cart-summary-slot');
     if (!reminderSlot || !itemsSlot || !summarySlot) return;
 
-    if (bogo.needSecond) {
+    if (bogo.needBag) {
       reminderSlot.innerHTML = `
         <div class="ayo-cart-reminder">
-          <div class="ayo-cart-reminder__text">${isAr ? '🎁 باقي لك قطعة واحدة وتحصلي عليها مجاناً!' : '🎁 You’re 1 item away from getting it FREE!'}</div>
-          <a href="${cfg.bagsUrl}" class="ayo-cart-reminder__cta">${isAr ? 'اختاري القطعة المجانية' : 'Pick Your FREE Item'}</a>
+          <div class="ayo-cart-reminder__text">${isAr ? '🎁 باقي لك شنطة واحدة وتحصلي عليها مجاناً!' : '🎁 You’re 1 bag away from getting it FREE!'}</div>
+          <a href="${cfg.bagsUrl}" class="ayo-cart-reminder__cta">${isAr ? 'اختاري الشنطة المجانية' : 'Choose Your FREE Bag'}</a>
+        </div>`;
+    } else if (bogo.needSneaker) {
+      reminderSlot.innerHTML = `
+        <div class="ayo-cart-reminder">
+          <div class="ayo-cart-reminder__text">${isAr ? '👟 أضيفي سنيكرز لتحصلي على الشنطة مجاناً ١٠٠٪!' : '👟 Add Sneakers to get your Bag 100% FREE!'}</div>
+          <a href="${cfg.sneakersUrl}" class="ayo-cart-reminder__cta">${isAr ? 'اختاري السنيكرز' : 'Choose Your Sneakers'}</a>
         </div>`;
     } else if (bogo.bogoUnlocked) {
       reminderSlot.innerHTML = `
         <div class="ayo-cart-reminder ayo-cart-reminder--unlocked">
-          <div class="ayo-cart-reminder__text">${isAr ? '✨ تم تفعيل عرض رأس السنة! القطعة الثانية مجاناً ١٠٠٪' : "✨ New Year's BOGO Unlocked — Your 2nd item is FREE!"}</div>
+          <div class="ayo-cart-reminder__text">${isAr ? '✨ تم تفعيل عرض رأس السنة! الشنطة مجاناً ١٠٠٪' : "✨ New Year's Offer Unlocked — Your Bag is FREE!"}</div>
         </div>`;
     } else {
       reminderSlot.innerHTML = '';
@@ -289,16 +321,16 @@
       ${
         bogo.estimatedDiscount > 0
           ? `<div class="ayo-cart-row ayo-cart-row--discount">
-              <span>${isAr ? 'عرض رأس السنة (الثانية مجاناً)' : "New Year's BOGO (100% OFF)"}</span>
+              <span>${isAr ? 'عرض رأس السنة (الشنطة مجاناً)' : "New Year's Offer (FREE Bag)"}</span>
               <span>-${formatLE(bogo.estimatedDiscount)}</span>
             </div>`
           : ''
       }
       <div class="ayo-cart-row ayo-cart-row--total">
-        <span>${isAr ? 'الإجمالي بعد العرض' : 'Total (After BOGO)'}</span>
+        <span>${isAr ? 'الإجمالي بعد العرض' : 'Total (After Offer)'}</span>
         <span>${formatLE(finalTotal)}</span>
       </div>
-      <p class="ayo-cart-rule-note">${isAr ? 'يطبق على القطعة الأقل سعراً • مرة واحدة لكل أوردر • بدون كود' : 'Applies to equal/lower-priced item • Once per order • No code needed'}</p>
+      <p class="ayo-cart-rule-note">${isAr ? 'اشتري سنيكرز + شنطة مجاناً • مرة واحدة لكل أوردر • بدون كود' : 'Buy Sneakers + Get 1 Bag FREE • Once per order • No code needed'}</p>
     `;
   }
 

@@ -41,7 +41,11 @@
     </button>
 
     <span class="ayo-card__badge" data-ayo-bogo-badge>
-      {%- if is_ar -%}قطعة + قطعة مجاناً{%- else -%}Buy 1 Get 1 FREE{%- endif -%}
+      {%- if offer_role == 'bag' -%}
+        {%- if is_ar -%}مجاناً مع السنيكرز{%- else -%}FREE with Sneakers{%- endif -%}
+      {%- else -%}
+        {%- if is_ar -%}سنيكرز ← شنطة مجاناً{%- else -%}Sneakers &rarr; Free Bag{%- endif -%}
+      {%- endif -%}
     </span>
 
     <a href="{{ product.url }}" class="ayo-card__link" aria-label="{{ product.title | escape }}">
@@ -95,7 +99,11 @@
     </div>
 
     <span class="ayo-card__price-offer" data-ayo-bogo-hint>
-      {%- if is_ar -%}عرض رأس السنة • قطعة والثانية مجاناً{%- else -%}New Year BOGO &bull; 2nd item FREE{%- endif -%}
+      {%- if offer_role == 'bag' -%}
+        {%- if is_ar -%}تتحول مجاناً عند إضافة سنيكرز{%- else -%}Turns FREE (LE 0.00) with Sneakers{%- endif -%}
+      {%- else -%}
+        {%- if is_ar -%}افتحي الشنطة المجانية مع هذا السنيكرز{%- else -%}Unlocks a FREE Bag automatically{%- endif -%}
+      {%- endif -%}
     </span>
 
     {%- if color_option_index != nil -%}
